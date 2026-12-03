@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
-  <title>WanderWood sketch frame — extended upper-left and broken lower-right</title>
-  <g fill="none" stroke="#38352e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
-    <path d="M45 120 Q180 92 360 103 L545 98 M610 96 Q790 87 944 110" vector-effect="non-scaling-stroke"/>
-    <path d="M58 137 Q220 112 390 119 L565 113 M635 111 Q820 101 930 128" vector-effect="non-scaling-stroke"/>
-    <path d="M45 120 L52 250 M49 302 L55 470 M58 520 L62 600 Q65 620 95 615 L330 603" vector-effect="non-scaling-stroke"/>
-    <path d="M74 135 L80 260 M78 310 L83 450 M88 520 L92 585 Q94 600 120 594 L345 584" vector-effect="non-scaling-stroke"/>
-    <path d="M944 110 Q960 130 950 170 L947 300 M945 350 L940 490" vector-effect="non-scaling-stroke"/>
-    <path d="M930 128 L932 245 M930 280 L927 390 M925 440 L920 535" vector-effect="non-scaling-stroke"/>
-    <path d="M940 490 L950 575 Q953 605 925 610 L820 613 M770 614 L610 608" vector-effect="non-scaling-stroke"/>
-    <path d="M920 535 L915 575 Q914 598 890 600 L820 601" vector-effect="non-scaling-stroke"/>
-    <path d="M22 98 L45 120 L74 135 M30 75 L65 93 L92 91" vector-effect="non-scaling-stroke"/>
-    <path d="M360 103 L420 101 M465 100 L545 98 M565 113 L600 112" vector-effect="non-scaling-stroke"/>
-    <path d="M52 250 L48 275 M49 302 L51 325" vector-effect="non-scaling-stroke"/>
-    <path d="M55 470 L52 495 M58 520 L62 600" vector-effect="non-scaling-stroke"/>
-    <path d="M930 128 L950 170 L967 185 M944 110 L970 96 L982 120" vector-effect="non-scaling-stroke"/>
-    <path d="M947 300 L951 325 M945 350 L941 380" vector-effect="non-scaling-stroke"/>
-    <path d="M950 575 L968 598 L945 630" vector-effect="non-scaling-stroke"/>
-    <path d="M95 615 L140 618 M180 615 L225 611 M270 608 L330 603" vector-effect="non-scaling-stroke"/>
-    <path d="M610 608 L670 612 M720 614 L770 614" vector-effect="non-scaling-stroke"/>
-    <path d="M75 150 L78 190 M77 220 L79 244" vector-effect="non-scaling-stroke"/>
-    <path d="M920 440 L916 470 M915 575 L908 590" vector-effect="non-scaling-stroke"/>
-    <path d="M105 128 L155 122 M180 120 L215 118" vector-effect="non-scaling-stroke"/>
-    <path d="M840 105 L875 105 M895 108 L920 112" vector-effect="non-scaling-stroke"/>
-    <path d="M35 185 L40 220 M39 238 L42 255" vector-effect="non-scaling-stroke"/>
-    <path d="M940 205 L942 235 M940 260 L938 278" vector-effect="non-scaling-stroke"/>
+  <title>WanderWood sketch frame — offset upper-left</title>
+  <g fill="none" stroke="#38352e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <path d="M42 116 Q210 92 390 101 L555 96 M620 95 Q810 83 948 108"/>
+    <path d="M57 136 Q230 115 405 121 L570 116 M640 114 Q820 102 932 128"/>
+    <path d="M42 116 L48 250 M46 300 L52 465 M56 520 L60 590 Q62 615 96 610 L325 600"/>
+    <path d="M67 136 L74 260 M72 310 L78 450 M84 520 L88 580 Q91 597 118 590 L345 580"/>
+    <path d="M948 108 Q965 125 954 174 L951 300 M948 350 L942 485"/>
+    <path d="M932 128 L935 245 M932 280 L929 390 M927 440 L922 535"/>
+    <path d="M942 485 L952 570 Q955 605 925 610 L820 614 M770 615 L610 608"/>
+    <path d="M922 535 L917 575 Q916 598 890 600 L820 602"/>
+    <path d="M20 92 L42 116 L67 136 M28 70 L65 94 L92 91"/>
+    <path d="M390 101 L430 98 M480 99 L555 96 M570 116 L605 114"/>
+    <path d="M48 250 L43 275 M46 300 L49 326"/>
+    <path d="M52 465 L48 492 M56 520 L60 590"/>
+    <path d="M948 108 L975 94 L985 120 M954 174 L972 194 L951 215"/>
+    <path d="M951 300 L958 326 M948 350 L944 382"/>
+    <path d="M952 570 L970 598 L945 630"/>
+    <path d="M96 610 L140 616 M180 612 L225 608 M270 605 L325 600"/>
+    <path d="M610 608 L670 613 M720 615 L770 615"/>
+    <path d="M75 150 L78 190 M77 220 L79 244"/>
+    <path d="M922 440 L918 470 M917 575 L908 590"/>
+    <path d="M105 128 L155 122 M180 120 L215 118"/>
+    <path d="M840 105 L875 105 M895 108 L920 112"/>
+    <path d="M35 185 L40 220 M39 238 L42 255"/>
+    <path d="M940 205 L942 235 M940 260 L938 278"/>
   </g>
 </svg>
