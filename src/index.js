@@ -166,6 +166,18 @@ async function handleOrder(request, env) {
   if (required.some((key) => !String(payload[key] || "").trim())) {
     return json({ ok: false, error: "חסרים פרטים בטופס ההזמנה." }, 400);
   }
+  const contactPreference = String(payload.contact_preference || "").trim();
+  const contactPreferenceLabels = {
+    email: "מייל",
+    phone: "שיחת טלפון",
+    whatsapp: "WhatsApp"
+  };
+  if (!Object.prototype.hasOwnProperty.call(contactPreferenceLabels, contactPreference)) {
+    return json({ ok: false, error: "יש לבחור דרך מועדפת ליצירת קשר." }, 400);
+  }
+  payload.contact_preference = contactPreference;
+  payload.order_details = String(payload.order_details).slice(0, 12000)
+    + "\\nאופן חזרה מועדף: " + contactPreferenceLabels[contactPreference];
   const body = new URLSearchParams();
   body.set("formData", JSON.stringify(payload));
   const upstream = await fetch(env.ORDERS_SCRIPT_URL, {
