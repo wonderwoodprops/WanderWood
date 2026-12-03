@@ -169,8 +169,7 @@ async function handleOrder(request, env) {
   const contactPreference = String(payload.contact_preference || "").trim();
   const contactPreferenceLabels = {
     email: "מייל",
-    phone: "שיחת טלפון",
-    whatsapp: "WhatsApp"
+    phone: "שיחת טלפון"
   };
   if (!Object.prototype.hasOwnProperty.call(contactPreferenceLabels, contactPreference)) {
     return json({ ok: false, error: "יש לבחור דרך מועדפת ליצירת קשר." }, 400);
