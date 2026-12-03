@@ -177,7 +177,7 @@ async function handleOrder(request, env) {
   }
   payload.contact_preference = contactPreference;
   payload.order_details = String(payload.order_details).slice(0, 12000)
-    + "\\nאופן חזרה מועדף: " + contactPreferenceLabels[contactPreference];
+    + "\nאופן חזרה מועדף: " + contactPreferenceLabels[contactPreference];
   const body = new URLSearchParams();
   body.set("formData", JSON.stringify(payload));
   const upstream = await fetch(env.ORDERS_SCRIPT_URL, {
