@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <title>WanderWood hand-drawn corner registration marks</title>
+  <g fill="none" stroke="#38352e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <g>
+      <path d="M18 53 Q17 34 34 31 L75 28 M20 58 Q21 42 36 39 L70 36"/>
+      <path d="M48 18 L49 34 M53 15 L54 31"/>
+      <path d="M28 31 L29 48"/>
+      <path d="M35 27 L43 26 M58 29 L70 28"/>
+    </g>
+    <g transform="translate(240 0) scale(-1 1)">
+      <path d="M18 53 Q17 34 34 31 L75 28 M20 58 Q21 42 36 39 L70 36"/>
+      <path d="M48 18 L49 34 M53 15 L54 31"/>
+      <path d="M28 31 L29 48"/>
+      <path d="M35 27 L43 26 M58 29 L70 28"/>
+    </g>
+    <g transform="translate(0 180) scale(1 -1)">
+      <path d="M18 53 Q17 34 34 31 L75 28 M20 58 Q21 42 36 39 L70 36"/>
+      <path d="M48 18 L49 34 M53 15 L54 31"/>
+      <path d="M28 31 L29 48"/>
+      <path d="M35 27 L43 26 M58 29 L70 28"/>
+    </g>
+    <g transform="translate(240 180) scale(-1 -1)">
+      <path d="M18 53 Q17 34 34 31 L75 28 M20 58 Q21 42 36 39 L70 36"/>
+      <path d="M48 18 L49 34 M53 15 L54 31"/>
+      <path d="M28 31 L29 48"/>
+      <path d="M35 27 L43 26 M58 29 L70 28"/>
+    </g>
+  </g>
+  <g stroke="#38352e" stroke-width="1.45" stroke-linecap="round" opacity=".58" vector-effect="non-scaling-stroke">
+    <path d="M23 61 Q40 43 73 42"/>
+    <path d="M167 42 Q199 43 217 61"/>
+    <path d="M23 119 Q40 137 73 138"/>
+    <path d="M167 138 Q199 137 217 119"/>
+  </g>
+</svg>
