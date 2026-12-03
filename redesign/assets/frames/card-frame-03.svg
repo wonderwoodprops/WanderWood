@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
+  <title>WanderWood sketch frame — rounded wandering corners and crossed tails</title>
+  <g fill="none" stroke="#38352e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+    <path d="M105 65 Q85 68 82 95 L88 220 M90 270 L94 390" vector-effect="non-scaling-stroke"/>
+    <path d="M125 80 Q105 84 104 110 L110 220 M112 270 L116 405" vector-effect="non-scaling-stroke"/>
+    <path d="M88 390 L83 535 Q78 585 112 590 L280 584 M330 582 L500 588" vector-effect="non-scaling-stroke"/>
+    <path d="M110 405 L106 540 Q103 570 130 572 L290 568" vector-effect="non-scaling-stroke"/>
+    <path d="M500 588 L680 595 M730 594 L880 590 Q925 588 918 550 L910 420" vector-effect="non-scaling-stroke"/>
+    <path d="M918 380 L925 250 M910 210 L915 110 Q915 75 880 78 L700 83" vector-effect="non-scaling-stroke"/>
+    <path d="M900 405 L905 270 M900 220 L905 115 Q905 94 880 96 L700 100" vector-effect="non-scaling-stroke"/>
+    <path d="M82 95 Q65 55 110 42 L185 38 M230 40 L330 42" vector-effect="non-scaling-stroke"/>
+    <path d="M105 110 L65 128 L58 185" vector-effect="non-scaling-stroke"/>
+    <path d="M88 220 L70 245 L92 270" vector-effect="non-scaling-stroke"/>
+    <path d="M910 110 Q950 75 965 115 L970 160" vector-effect="non-scaling-stroke"/>
+    <path d="M925 250 L950 280 L940 310" vector-effect="non-scaling-stroke"/>
+    <path d="M918 550 Q950 585 925 620 L875 645" vector-effect="non-scaling-stroke"/>
+    <path d="M880 590 L850 625 L810 620" vector-effect="non-scaling-stroke"/>
+    <path d="M112 590 L80 620 L120 635 L170 630" vector-effect="non-scaling-stroke"/>
+    <path d="M280 584 L310 600 L330 582" vector-effect="non-scaling-stroke"/>
+    <path d="M330 42 L390 45 M440 46 L520 44" vector-effect="non-scaling-stroke"/>
+    <path d="M700 83 L650 80 M610 82 L570 84" vector-effect="non-scaling-stroke"/>
+    <path d="M58 185 L55 210 M90 390 L85 420" vector-effect="non-scaling-stroke"/>
+    <path d="M910 420 L915 450 M910 380 L914 355" vector-effect="non-scaling-stroke"/>
+    <path d="M150 70 L190 68 M210 69 L250 70" vector-effect="non-scaling-stroke"/>
+    <path d="M760 92 L800 90 M825 90 L850 88" vector-effect="non-scaling-stroke"/>
+    <path d="M140 580 L190 578 M220 578 L250 580" vector-effect="non-scaling-stroke"/>
+    <path d="M680 595 L710 600 M745 598 L770 596" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>
