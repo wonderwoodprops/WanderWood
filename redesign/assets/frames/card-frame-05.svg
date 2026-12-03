@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
+  <title>WanderWood sketch frame — loose asymmetric loops and long pen strokes</title>
+  <g fill="none" stroke="#38352e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+    <path d="M90 52 Q130 35 180 48 L390 54 M450 56 L640 48 Q810 38 915 58" vector-effect="non-scaling-stroke"/>
+    <path d="M72 72 Q120 56 190 67 L400 72 M470 73 L650 65 Q815 55 930 78" vector-effect="non-scaling-stroke"/>
+    <path d="M90 52 Q65 70 70 130 L66 300 M68 350 L74 510 Q72 585 120 600" vector-effect="non-scaling-stroke"/>
+    <path d="M72 72 Q48 95 52 150 L50 305 M52 355 L58 515 Q60 570 105 580" vector-effect="non-scaling-stroke"/>
+    <path d="M120 600 Q240 615 360 610 M420 608 L590 615 M650 612 L830 605 Q925 610 930 550" vector-effect="non-scaling-stroke"/>
+    <path d="M105 580 Q240 592 360 588 M420 586 L590 593 M650 590 L820 585 Q900 590 908 540" vector-effect="non-scaling-stroke"/>
+    <path d="M915 58 Q945 80 940 145 L944 280 M940 330 L934 470" vector-effect="non-scaling-stroke"/>
+    <path d="M930 78 Q960 100 958 160 L960 285 M956 335 L950 470" vector-effect="non-scaling-stroke"/>
+    <path d="M934 470 Q940 540 915 575 L880 610 M950 470 Q970 545 940 590 L900 630" vector-effect="non-scaling-stroke"/>
+    <path d="M70 130 L45 155 L60 185 M66 300 L40 325 L68 350" vector-effect="non-scaling-stroke"/>
+    <path d="M915 145 L945 165 L940 195 M944 280 L970 300 L940 330" vector-effect="non-scaling-stroke"/>
+    <path d="M120 600 L145 630 L195 618 M360 610 L390 630 L420 608" vector-effect="non-scaling-stroke"/>
+    <path d="M830 605 L850 630 L880 610 M915 575 L940 590 L960 580" vector-effect="non-scaling-stroke"/>
+    <path d="M180 48 L215 35 L250 50 M390 54 L420 38 L450 56" vector-effect="non-scaling-stroke"/>
+    <path d="M640 48 L675 65 L710 45 M810 55 L845 38 L875 55" vector-effect="non-scaling-stroke"/>
+    <path d="M52 150 L48 190 M50 305 L47 330" vector-effect="non-scaling-stroke"/>
+    <path d="M940 195 L944 225 M960 285 L958 315" vector-effect="non-scaling-stroke"/>
+    <path d="M74 510 L70 540 M58 515 L55 545" vector-effect="non-scaling-stroke"/>
+    <path d="M934 470 L930 500 M950 470 L948 505" vector-effect="non-scaling-stroke"/>
+    <path d="M200 590 L250 595 M285 596 L325 594" vector-effect="non-scaling-stroke"/>
+    <path d="M690 600 L730 598 M760 595 L795 592" vector-effect="non-scaling-stroke"/>
+    <path d="M100 65 L130 60 M150 61 L170 63" vector-effect="non-scaling-stroke"/>
+    <path d="M850 65 L880 68 M895 70 L915 75" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>
