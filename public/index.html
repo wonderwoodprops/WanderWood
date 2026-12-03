@@ -1216,6 +1216,13 @@
 
         requiredFields.push(document.getElementById('selected-item'));
 
+        if (!form.querySelector('input[name="contact_preference"]:checked')) {
+            isValid = false;
+            generalError.textContent = 'יש לבחור דרך מועדפת ליצירת קשר';
+        } else {
+            generalError.textContent = 'נא לתקן את השדות המסומנים';
+        }
+
         requiredFields.forEach((field) => {
             if (!field || field.closest('.hidden')) return;
             const value = (field.value || '').trim();
