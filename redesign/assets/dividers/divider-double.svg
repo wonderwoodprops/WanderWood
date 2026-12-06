@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 1000 80"
-     fill="none">
-  <g stroke="#38352e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-    <path d="M18 25 C92 23 151 27 226 25 S356 23 431 25 S574 27 650 25 S802 23 876 25 L980 24"/>
-    <path d="M42 48 C119 47 183 50 259 48 S393 46 468 48 S603 50 680 48 S820 46 896 48 L958 49"/>
-  </g>
-  <g stroke="#38352e" stroke-width="1.5" stroke-linecap="round" opacity=".58" vector-effect="non-scaling-stroke">
-    <path d="M20 27 C98 25 153 29 229 27"/>
-    <path d="M680 50 C757 48 828 49 895 50"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 80" fill="none">
+  <title>WanderWood — single-line hand-drawn sketch divider</title>
+  <g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <path d="M72 40 C118 38 150 41 196 39 S276 37 321 40 S403 42 451 39 S535 37 580 39 S666 42 711 39 S794 37 839 40 S897 39 928 38" stroke-width="1.65"/>
+    <path d="M118 38 C160 37 193 39 228 38 M301 40 C342 39 369 41 411 40 M512 38 C548 37 577 39 610 38 M705 40 C742 39 774 40 805 39" stroke-width="1.05" opacity=".72"/>
+    <path d="M83 35 C125 34 154 36 190 35 M334 35 C365 34 391 36 420 35 M626 35 C657 34 681 35 708 35 M848 35 C873 34 895 35 915 34" stroke-width=".85" opacity=".55"/>
+    <path d="M76 45 L142 44 M154 44 L183 43 M257 43 L279 43 M431 44 L468 43 M486 43 L507 43 M612 44 L640 43 M758 44 L780 43 M820 44 L850 43 M900 44 L923 43" stroke-width=".75" opacity=".55"/>
+    <path d="M198 31 L226 30 M229 30 L243 30 M465 47 L487 46 M491 46 L505 46 M738 31 L762 30" stroke-width=".8" opacity=".48"/>
+    <path d="M95 27 L126 27 M131 27 L145 27 M282 52 L302 51 M308 51 L322 51 M550 25 L576 25 M581 25 L595 25 M866 53 L890 52" stroke-width=".7" stroke-dasharray="8 5 2 6" opacity=".58"/>
+    <path d="M175 24 L175 31 M171 28 L179 28 M418 49 L418 56 M414 53 L422 53 M690 23 L690 30 M686 27 L694 27 M830 48 L830 55" stroke-width=".8" opacity=".58"/>
+    <path d="M62 39 L70 38 M72 38 L77 38 M928 38 L936 37 M940 37 L946 37" stroke-width=".8" opacity=".45"/>
+    <path d="M70 40 C85 39 94 39 106 39" stroke-width="1.2" opacity=".28"/>
+    <path d="M897 39 C907 39 916 38 928 38" stroke-width="1.2" opacity=".28"/>
   </g>
 </svg>
