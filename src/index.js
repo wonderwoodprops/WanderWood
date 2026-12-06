@@ -28,7 +28,25 @@ function safeImages(raw) {
   } catch { return []; }
 }
 
-async function getProducts(env) {
+// Catalog images are public product assets. Rebuild their URLs on the current
+// Worker origin so old signed links and links from another environment keep working.
+function publicCatalogImageUrl(value, origin) {
+  try {
+    const url = new URL(value);
+    const pathname = decodeURIComponent(url.pathname);
+    if (!pathname.startsWith("/media/catalog/")) return value;
+    const key = pathname.slice("/media/".length);
+    return origin + "/media/" + key.split("/").map(encodeURIComponent).join("/");
+  } catch {
+    return value;
+  }
+}
+
+function displayImages(raw, origin) {
+  return safeImages(raw).map((value) => publicCatalogImageUrl(value, origin));
+}
+
+async function getProducts(env, origin) {
   const { results = [] } = await env.DB.prepare(
     "SELECT id, slug, name, price, description, images_json, is_available_now, availability_label FROM products WHERE is_active = 1 ORDER BY sort_order ASC, name ASC"
   ).all();
@@ -38,13 +56,13 @@ async function getProducts(env) {
     name: row.name,
     price: Number(row.price) || 0,
     description: row.description || "",
-    images: safeImages(row.images_json),
+    images: displayImages(row.images_json, origin),
     is_available_now: Boolean(row.is_available_now),
     availability_label: row.availability_label || "זמין במלאי"
   }));
 }
 
-async function getTestimonials(env) {
+async function getTestimonials(env, origin) {
   const { results = [] } = await env.DB.prepare(
     "SELECT id, name, contact, content, images_json FROM testimonials WHERE is_active = 1 ORDER BY sort_order ASC"
   ).all();
@@ -53,7 +71,7 @@ async function getTestimonials(env) {
     name: row.name,
     contact: row.contact || "",
     content: row.content || "",
-    images: safeImages(row.images_json)
+    images: displayImages(row.images_json, origin)
   }));
 }
 
@@ -145,10 +163,13 @@ async function handleUpload(request, env, url) {
 async function handleMedia(request, env, url) {
   if (!env.UPLOADS) return new Response("Not found", { status: 404 });
   const key = decodeURIComponent(url.pathname.slice("/media/".length));
-  const expires = url.searchParams.get("expires") || "";
-  const signature = url.searchParams.get("signature") || "";
-  if (!await verifyMedia(key, expires, signature, env.UPLOAD_SIGNING_SECRET)) {
-    return new Response("קישור התמונה אינו תקף או שפג תוקפו.", { status: 403 });
+  const isPublicCatalogImage = key.startsWith("catalog/") && !key.includes("..");
+  if (!isPublicCatalogImage) {
+    const expires = url.searchParams.get("expires") || "";
+    const signature = url.searchParams.get("signature") || "";
+    if (!await verifyMedia(key, expires, signature, env.UPLOAD_SIGNING_SECRET)) {
+      return new Response("קישור התמונה אינו תקף או שפג תוקפו.", { status: 403 });
+    }
   }
   const object = await env.UPLOADS.get(key);
   if (!object) return new Response("Not found", { status: 404 });
@@ -199,7 +220,7 @@ async function renderPage(request, env) {
   if (!asset.ok) return asset;
   let html = await asset.text();
 
-  const [products, testimonials] = await Promise.all([getProducts(env), getTestimonials(env)]);
+  const [products, testimonials] = await Promise.all([getProducts(env, url.origin), getTestimonials(env, url.origin)]);
   const productCards = products.map(renderProductCard).join("");
   const testimonialCards = testimonials.map(renderTestimonial).join("");
   html = html.replace(/<!-- SSR_PRODUCTS -->[\s\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
@@ -336,9 +357,9 @@ function parseImageList(value) {
   }).slice(0, 20);
 }
 
-async function adminListProducts(env) {
+async function adminListProducts(env, origin) {
   const { results = [] } = await env.DB.prepare("SELECT id, slug, name, price, description, images_json, sort_order, is_active, is_available_now, availability_label FROM products ORDER BY sort_order ASC, name ASC").all();
-  return results.map((row) => ({ ...row, price: Number(row.price) || 0, images: safeImages(row.images_json), is_active: Boolean(row.is_active), is_available_now: Boolean(row.is_available_now), availability_label: row.availability_label || "זמין במלאי" }));
+  return results.map((row) => ({ ...row, price: Number(row.price) || 0, images: displayImages(row.images_json, origin), is_active: Boolean(row.is_active), is_available_now: Boolean(row.is_available_now), availability_label: row.availability_label || "זמין במלאי" }));
 }
 
 async function adminSaveProduct(request, env, id = null) {
@@ -367,9 +388,9 @@ async function adminSaveProduct(request, env, id = null) {
   return json({ ok: true, id });
 }
 
-async function adminListTestimonials(env) {
+async function adminListTestimonials(env, origin) {
   const { results = [] } = await env.DB.prepare("SELECT id, name, contact, content, images_json, sort_order, is_active FROM testimonials ORDER BY sort_order ASC").all();
-  return results.map((row) => ({ ...row, images: safeImages(row.images_json), is_active: Boolean(row.is_active) }));
+  return results.map((row) => ({ ...row, images: displayImages(row.images_json, origin), is_active: Boolean(row.is_active) }));
 }
 
 async function adminSaveTestimonial(request, env, id = null) {
@@ -396,7 +417,7 @@ async function adminSaveTestimonial(request, env, id = null) {
 }
 
 async function adminUpload(request, env, url) {
-  if (!env.UPLOADS || !env.UPLOAD_SIGNING_SECRET) return json({ ok: false, error: "אחסון התמונות לא הוגדר במלואו." }, 503);
+  if (!env.UPLOADS) return json({ ok: false, error: "אחסון התמונות לא הוגדר במלואו." }, 503);
   const form = await request.formData();
   const file = form.get("image");
   if (!(file instanceof File)) return json({ ok: false, error: "לא נבחר קובץ תמונה." }, 400);
@@ -410,21 +431,17 @@ async function adminUpload(request, env, url) {
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const key = "catalog/" + crypto.randomUUID() + "." + ext;
   await env.UPLOADS.put(key, file.stream(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
-  const expires = String(Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 3650);
-  const signature = await signMedia(key, expires, env.UPLOAD_SIGNING_SECRET);
-  return json({ ok: true, url: url.origin + "/media/" + encodeURIComponent(key) + "?expires=" + expires + "&signature=" + signature });
+  return json({ ok: true, url: url.origin + "/media/" + key.split("/").map(encodeURIComponent).join("/") });
 }
 
 async function adminListImages(env, url) {
-  if (!env.UPLOADS || !env.UPLOAD_SIGNING_SECRET) return json({ ok: false, error: "אחסון התמונות לא הוגדר." }, 503);
+  if (!env.UPLOADS) return json({ ok: false, error: "אחסון התמונות לא הוגדר." }, 503);
   const images = [];
   let cursor;
   do {
     const page = await env.UPLOADS.list({ prefix: "catalog/", cursor, limit: 1000 });
     for (const object of page.objects || []) {
-      const expires = String(Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 3650);
-      const signature = await signMedia(object.key, expires, env.UPLOAD_SIGNING_SECRET);
-      images.push({ key: object.key, size: object.size, uploaded: object.uploaded?.toISOString?.() || null, url: url.origin + "/media/" + object.key.split("/").map(encodeURIComponent).join("/") + "?expires=" + expires + "&signature=" + signature });
+      images.push({ key: object.key, size: object.size, uploaded: object.uploaded?.toISOString?.() || null, url: url.origin + "/media/" + object.key.split("/").map(encodeURIComponent).join("/") });
     }
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
@@ -509,14 +526,14 @@ export default {
         if (auth.error) return auth.error;
         if (request.method !== "GET" && request.headers.get("Origin") !== url.origin) return json({ ok: false, error: "הבקשה נדחתה." }, 403);
         if (request.method === "GET" && url.pathname === "/api/admin/session") return json({ ok: true, email: auth.email });
-        if (url.pathname === "/api/admin/products" && request.method === "GET") return json(await adminListProducts(env));
+        if (url.pathname === "/api/admin/products" && request.method === "GET") return json(await adminListProducts(env, url.origin));
         if (url.pathname === "/api/admin/products" && request.method === "POST") return await adminSaveProduct(request, env);
         if (url.pathname.startsWith("/api/admin/products/")) {
           const id = decodeURIComponent(url.pathname.slice("/api/admin/products/".length));
           if (request.method === "PUT") return await adminSaveProduct(request, env, id);
           if (request.method === "DELETE") return json({ ok: false, error: "מחיקה קבועה אינה זמינה; אפשר להסתיר מוצר." }, 405);
         }
-        if (url.pathname === "/api/admin/testimonials" && request.method === "GET") return json(await adminListTestimonials(env));
+        if (url.pathname === "/api/admin/testimonials" && request.method === "GET") return json(await adminListTestimonials(env, url.origin));
         if (url.pathname === "/api/admin/testimonials" && request.method === "POST") return await adminSaveTestimonial(request, env);
         if (url.pathname.startsWith("/api/admin/testimonials/")) {
           const id = decodeURIComponent(url.pathname.slice("/api/admin/testimonials/".length));
@@ -536,10 +553,10 @@ export default {
         return json({ ok: false, error: "הנתיב לא נמצא." }, 404);
       }
       if (request.method === "GET" && url.pathname === "/api/products") {
-        return json(await getProducts(env), 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
+        return json(await getProducts(env, url.origin), 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
       }
       if (request.method === "GET" && url.pathname === "/api/testimonials") {
-        return json(await getTestimonials(env), 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
+        return json(await getTestimonials(env, url.origin), 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
       }
       if (request.method === "POST" && url.pathname === "/api/uploads") return await handleUpload(request, env, url);
       if (request.method === "GET" && url.pathname.startsWith("/media/")) return await handleMedia(request, env, url);
