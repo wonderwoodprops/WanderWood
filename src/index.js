@@ -31,6 +31,7 @@ function safeImages(raw) {
 // Catalog images are public product assets. Rebuild their URLs on the current
 // Worker origin so old signed links and links from another environment keep working.
 function publicCatalogImageUrl(value, origin) {
+  if (!origin) return value;
   try {
     const url = new URL(value);
     const pathname = decodeURIComponent(url.pathname);
@@ -175,7 +176,7 @@ async function handleMedia(request, env, url) {
   if (!object) return new Response("Not found", { status: 404 });
   const headers = new Headers();
   object.writeHttpMetadata(headers);
-  headers.set("cache-control", "private, max-age=3600");
+  headers.set("cache-control", isPublicCatalogImage ? "public, max-age=31536000, immutable" : "private, max-age=3600");
   headers.set("x-content-type-options", "nosniff");
   return new Response(object.body, { headers });
 }
