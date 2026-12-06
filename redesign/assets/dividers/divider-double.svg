@@ -1,16 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 80" fill="none">
-  <title>WanderWood — single-line hand-drawn sketch divider</title>
-  <g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-    <path d="M72 40 C118 38 150 41 196 39 S276 37 321 40 S403 42 451 39 S535 37 580 39 S666 42 711 39 S794 37 839 40 S897 39 928 38" stroke-width="1.65"/>
-    <path d="M118 38 C160 37 193 39 228 38 M301 40 C342 39 369 41 411 40 M512 38 C548 37 577 39 610 38 M705 40 C742 39 774 40 805 39" stroke-width="1.05" opacity=".72"/>
-    <path d="M83 35 C125 34 154 36 190 35 M334 35 C365 34 391 36 420 35 M626 35 C657 34 681 35 708 35 M848 35 C873 34 895 35 915 34" stroke-width=".85" opacity=".55"/>
-    <path d="M76 45 L142 44 M154 44 L183 43 M257 43 L279 43 M431 44 L468 43 M486 43 L507 43 M612 44 L640 43 M758 44 L780 43 M820 44 L850 43 M900 44 L923 43" stroke-width=".75" opacity=".55"/>
-    <path d="M198 31 L226 30 M229 30 L243 30 M465 47 L487 46 M491 46 L505 46 M738 31 L762 30" stroke-width=".8" opacity=".48"/>
-    <path d="M95 27 L126 27 M131 27 L145 27 M282 52 L302 51 M308 51 L322 51 M550 25 L576 25 M581 25 L595 25 M866 53 L890 52" stroke-width=".7" stroke-dasharray="8 5 2 6" opacity=".58"/>
-    <path d="M175 24 L175 31 M171 28 L179 28 M418 49 L418 56 M414 53 L422 53 M690 23 L690 30 M686 27 L694 27 M830 48 L830 55" stroke-width=".8" opacity=".58"/>
-    <path d="M62 39 L70 38 M72 38 L77 38 M928 38 L936 37 M940 37 L946 37" stroke-width=".8" opacity=".45"/>
-    <path d="M70 40 C85 39 94 39 106 39" stroke-width="1.2" opacity=".28"/>
-    <path d="M897 39 C907 39 916 38 928 38" stroke-width="1.2" opacity=".28"/>
-  </g>
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 80" width="1000" height="80">
+	<style>
+		.s0 { opacity: .72;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.1 } 
+		.s1 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.1 } 
+		.s2 { opacity: .55;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
+		.s3 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7;stroke-dasharray: 8,5,2,5.999999999999999 } 
+		.s4 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
+		.s5 { opacity: .45;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
+		.s6 { opacity: .28;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.2 } 
+		.s7 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.2 } 
+		.s8 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round } 
+	</style>
+	<g>
+		<path class="s0" d="m118 38c42-1 75 1 110 0m73 2c41-1 68 1 110 0m101-2c36-1 65 1 98 0m95 2c37-1 69 0 100-1"/>
+		<path id="צורה 1" fill-rule="evenodd" class="s1" d="m962.98 40.22l-919.57 1.89"/>
+		<path id="צורה 1 copy" fill-rule="evenodd" class="s1" d="m973.79 37l-952.38 2.11"/>
+		<path class="s2" d="m76 45l66-1m12 0l29-1m74 0h22m152 1l37-1m18 0h21m105 1l28-1m118 1l22-1m40 1l30-1m50 1l23-1"/>
+		<path class="s3" d="m38.21 34.93h35.43m5.72 0h16m156.57 11.61l22.86-0.47m6.85 0h16m260.57-12.07h29.72m5.71 0h16m309.72 13l27.43-0.46"/>
+		<path class="s4" d="m111.78 28.1v22.67m306.22-15.76v20.99m3.98-17.85l0.02 14.85m404.59-37.36v39.45m-4.29-22.58h8m0.03-1.89v12.67"/>
+		<path class="s5" d="m62 39l8-1m2 0h5m851 0l8-1m4 0h6"/>
+		<path class="s6" d="m70 40c15-1 24-1 36-1"/>
+		<path class="s6" d="m897 39c10 0 19-1 31-1"/>
+		<path id="צורה 2" fill-rule="evenodd" class="s7" d="m29.98 47.4l35.62 0.44z"/>
+		<path id="צורה 3" fill-rule="evenodd" class="s7" d="m13.71 44.91l104.37 1.02z"/>
+		<path id="צורה 4" fill-rule="evenodd" class="s8" d="m111.92 19.4v1.9z"/>
+		<path id="צורה 5" fill-rule="evenodd" class="s8" d="m977.02 37.19h5.96z"/>
+		<path id="צורה 6" fill-rule="evenodd" class="s8" d="m989.11 36.84l4.9-0.35z"/>
+		<path id="צורה 7" fill-rule="evenodd" class="s8" d="m792.87 40h119.07z"/>
+		<path id="צורה 8" fill-rule="evenodd" class="s8" d="m827.98 6.99l0.38 40.08z"/>
+	</g>
 </svg>
