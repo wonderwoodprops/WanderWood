@@ -1,29 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
-  <title>WanderWood sketch frame — asymmetric loose loops</title>
-  <g fill="none" stroke="#38352e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-    <path d="M90 52 Q130 35 180 48 L390 54 M450 56 L640 48 Q810 38 915 58"/>
-    <path d="M72 72 Q120 56 190 67 L400 72 M470 73 L650 65 Q815 55 930 78"/>
-    <path d="M90 52 Q65 70 70 130 L66 300 M68 350 L74 510 Q72 585 120 600"/>
-    <path d="M72 72 Q48 95 52 150 L50 305 M52 355 L58 515 Q60 570 105 580"/>
-    <path d="M120 600 Q240 615 360 610 M420 608 L590 615 M650 612 L830 605 Q925 610 930 550"/>
-    <path d="M105 580 Q240 592 360 588 M420 586 L590 593 M650 590 L820 585 Q900 590 908 540"/>
-    <path d="M915 58 Q945 80 940 145 L944 280 M940 330 L934 470"/>
-    <path d="M930 78 Q960 100 958 160 L960 285 M956 335 L950 470"/>
-    <path d="M934 470 Q940 540 915 575 L880 610 M950 470 Q970 545 940 590 L900 630"/>
-    <path d="M70 130 L45 155 L60 185 M66 300 L40 325 L68 350"/>
-    <path d="M915 145 L945 165 L940 195 M944 280 L970 300 L940 330"/>
-    <path d="M120 600 L145 630 L195 618 M360 610 L390 630 L420 608"/>
-    <path d="M830 605 L850 630 L880 610 M915 575 L940 590 L960 580"/>
-    <path d="M180 48 L215 35 L250 50 M390 54 L420 38 L450 56"/>
-    <path d="M640 48 L675 65 L710 45 M810 55 L845 38 L875 55"/>
-    <path d="M52 150 L48 190 M50 305 L47 330"/>
-    <path d="M940 195 L944 225 M960 285 L958 315"/>
-    <path d="M74 510 L70 540 M58 515 L55 545"/>
-    <path d="M934 470 L930 500 M950 470 L948 505"/>
-    <path d="M200 590 L250 595 M285 596 L325 594"/>
-    <path d="M690 600 L730 598 M760 595 L795 592"/>
-    <path d="M100 65 L130 60 M150 61 L170 63"/>
-    <path d="M850 65 L880 68 M895 70 L915 75"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
+<title>WanderWood sketch frame 05 — loose asymmetric sweep</title>
+<g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+ <path d="M94 66 C145 48 204 55 264 58 L394 64 M448 65 L586 60 M644 57 C745 48 838 53 910 72" stroke-width="1.7"/>
+ <path d="M78 84 C138 66 205 72 266 75 L398 81 M452 82 L588 77 M646 74 C746 65 836 70 896 88" stroke-width="1.05" opacity=".72"/>
+ <path d="M94 66 C72 90 75 138 72 190 M71 238 L69 330 M72 378 L77 492 M78 540 C78 576 91 596 126 600" stroke-width="1.7"/>
+ <path d="M78 84 C58 108 60 148 58 195 M57 240 L55 330 M58 380 L63 490 M64 536 C65 567 78 582 112 585" stroke-width="1.05" opacity=".72"/>
+ <path d="M910 72 C936 94 932 140 934 194 M934 242 L938 332 M936 380 L930 486 M930 532 C929 570 914 592 882 600" stroke-width="1.7"/>
+ <path d="M896 88 C918 109 916 150 918 197 M918 244 L922 332 M920 382 L914 484 M914 530 C912 562 899 579 870 586" stroke-width="1.05" opacity=".72"/>
+ <path d="M126 600 C220 612 304 605 374 606 M424 606 L554 610 M608 608 C700 604 798 608 882 600" stroke-width="1.7"/>
+ <path d="M112 585 C214 596 304 590 374 591 M424 591 L554 595 M608 593 C702 589 798 593 870 586" stroke-width="1.05" opacity=".72"/>
+ <path d="M94 66 L72 48 L58 69 M910 72 L934 54 L948 80 M77 492 L55 514 L78 540 M930 486 L950 507 L930 532" stroke-width="1.1"/>
+ <path d="M180 54 L210 52 M216 53 L242 55 M744 55 L776 56 M782 57 L810 59 M192 604 L226 607 M236 607 L264 607 M744 605 L776 606 M782 606 L812 605" stroke-width=".8" opacity=".55"/>
+ <path d="M58 160 L56 188 M56 202 L57 225 M946 164 L948 192 M945 207 L944 230 M70 420 L68 448 M934 414 L932 442" stroke-width=".8" stroke-dasharray="8 6 2 7" opacity=".58"/>
+ <path d="M300 57 L324 56 M330 56 L350 58 M586 69 L610 68 M615 68 L638 67 M356 613 L382 612 M388 612 L410 612" stroke-width=".75" opacity=".5"/>
+ <path d="M52 112 L61 119 L68 112 M940 120 L949 127 L941 134 M57 520 L66 514 L72 521 M934 514 L943 521 L936 528" stroke-width=".9" opacity=".6"/>
+</g></svg>
