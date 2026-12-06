@@ -115,10 +115,11 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .wood-card h4{font-family:var(--head)}
 .photo-toggle{position:absolute;z-index:30;bottom:8px;inset-inline-start:8px;background:var(--paper2);border:1px solid var(--ink);padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}
 @media(hover:hover) and (pointer:fine){.photo-toggle{display:none}}
-.gallery-container{position:relative;width:100%;height:18rem;overflow:hidden;background:var(--paper2);border:1px solid var(--hair);border-radius:0}
-.gallery-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.gallery-container{position:relative;width:100%;height:18rem;overflow:visible;background:transparent;border:0;border-radius:0}
+.gallery-img{position:absolute;inset:13% 11%;width:78%;height:74%;object-fit:cover;opacity:0;transition:opacity .8s;z-index:1}
 .gallery-img.active{opacity:1}
-.dots-container{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10}
+.gallery-frame{position:absolute;inset:0;display:block;width:100%;height:100%;background-repeat:no-repeat;background-position:center;background-size:100% 100%;z-index:5;pointer-events:none}
+.dots-container{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:7}
 .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid var(--ink);transition:.3s}
 .dot.active{background:var(--ink);width:18px;border-radius:4px}
 /* מוצר עם 2 תמונות ומעלה: תמונה ראשונה = איור סקיצה, תמונה שנייה = הצילום האמיתי.
@@ -130,7 +131,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .wood-card:focus-within .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2){clip-path:inset(0)}
 .wood-card.show-photo .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2){clip-path:inset(0)}
 .gallery-container:has(.gallery-img:nth-of-type(2)) .dots-container{display:none}
-.gallery-container .availability-ribbon{position:absolute;top:12px;right:12px;z-index:20;padding:6px 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper2);color:var(--ink);box-shadow:none;font-size:.78rem;font-weight:700;pointer-events:none}
+.gallery-container .availability-ribbon{position:absolute;top:15%;right:12%;z-index:8;padding:6px 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper2);color:var(--ink);box-shadow:none;font-size:.78rem;font-weight:700;pointer-events:none}
 .wood-card .add-to-order{background:var(--ink)!important;border-radius:0!important}
 .wood-card .add-to-order.bg-\[\#bc986a\]{background:var(--accent)!important}
 .wood-card .open-product-modal:not(.gallery-container){border-radius:0!important;border-color:var(--ink)!important}
