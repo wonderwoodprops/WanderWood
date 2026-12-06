@@ -85,7 +85,7 @@ function renderProductCard(product, index) {
     "card-frame-04.svg",
     "card-frame-05.svg"
   ];
-  const frameUrl = "/redesign/assets/frames/" + frameFiles[index % frameFiles.length];
+  const frameUrl = "/assets/frames/" + frameFiles[index % frameFiles.length];
   const imageHtml = images.map((url, i) =>
     `<img src="${escapeHtml(url)}" class="gallery-img ${i === 0 ? "active" : ""}" data-index="${i}" alt="${escapeHtml(product.name)}">`
   ).join("");
@@ -96,7 +96,7 @@ function renderProductCard(product, index) {
     <div class="wood-card p-4 cursor-pointer" data-aos="zoom-in" data-product-index="${index}">
       <div class="gallery-container mb-5 open-product-modal cursor-pointer" data-product-index="${index}">
         ${imageHtml}
-        <img class="gallery-frame" src="${frameUrl}" alt="" aria-hidden="true">
+        <span class="gallery-frame" style="background-image:url(${frameUrl})" aria-hidden="true"></span>
         ${product.is_available_now ? `<span class="availability-ribbon">${escapeHtml(product.availability_label || "זמין במלאי")}</span>` : ""}
         <div class="dots-container">${dots}</div>
       </div>
