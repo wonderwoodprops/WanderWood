@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
-<title>WanderWood sketch frame 03 — softened irregular corners</title>
-<g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
- <path d="M112 70 C96 76 91 91 94 124 L98 240 M100 286 L103 402 M105 448 L101 548 Q99 585 132 590 L300 586" stroke-width="1.7"/>
- <path d="M128 85 C113 91 109 105 111 132 L115 239 M117 286 L120 398 M121 447 L117 542 Q115 570 143 574 L303 571" stroke-width="1.05" opacity=".72"/>
- <path d="M112 70 C190 59 257 63 338 65 M388 66 C458 69 510 65 580 66 M636 66 C725 63 812 66 886 78 Q915 83 912 115 L908 235" stroke-width="1.7"/>
- <path d="M128 85 C204 75 264 78 340 80 M390 81 C460 84 514 80 580 81 M640 81 C724 78 807 81 879 92 Q897 96 896 121 L892 235" stroke-width="1.05" opacity=".72"/>
- <path d="M908 235 L905 282 M904 324 L910 430 M910 478 L915 548 Q918 583 886 590 L730 596 M682 596 L530 591" stroke-width="1.7"/>
- <path d="M892 235 L890 282 M889 324 L895 429 M895 478 L900 542 Q902 570 876 575 L730 582 M682 582 L530 577" stroke-width="1.05" opacity=".72"/>
- <path d="M300 586 L356 582 M397 582 L452 584 M530 591 L485 590" stroke-width="1.4"/>
- <path d="M112 70 L89 54 L77 82 M886 78 L910 58 L930 83 M101 548 L82 568 L104 590 M915 548 L936 566 L920 594" stroke-width="1.1"/>
- <path d="M145 65 L178 63 M190 63 L215 64 M764 68 L798 69 M812 69 L842 72 M170 582 L198 580 M205 580 L229 581" stroke-width=".8" opacity=".55"/>
- <path d="M88 175 L86 202 M88 214 L90 237 M919 160 L921 190 M917 204 L916 226 M98 470 L96 495 M911 450 L914 472" stroke-width=".8" stroke-dasharray="8 6 2 7" opacity=".58"/>
- <path d="M330 61 L353 60 M359 60 L380 61 M586 71 L609 70 M614 70 L632 70 M750 600 L778 602 M784 602 L810 601" stroke-width=".75" opacity=".5"/>
- <path d="M68 118 L77 124 L84 117 M927 126 L936 133 L928 140 M83 520 L91 514 L96 521 M925 515 L934 522 L926 529" stroke-width=".9" opacity=".6"/>
-</g></svg>
+<title>WanderWood unified technical sketch frame 03</title>
+<!-- Complete, straight inner card boundary; transparent interior. -->
+<rect x="90" y="64" width="820" height="572" stroke="#171614" stroke-width="1.8" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+<!-- Broken parallel construction strokes, all outside the clean inner rectangle. -->
+<g stroke="#171614" stroke-linecap="round" stroke-linejoin="miter" vector-effect="non-scaling-stroke" fill="none">
+ <path d="M72 42 L180 42 M216 42 L386 42 M424 42 L580 42 M616 42 L760 42 M798 42 L930 42" stroke-width="1.45"/>
+ <path d="M950 82 L950 164 M950 204 L950 340 M950 380 L950 510 M950 548 L950 612" stroke-width="1.45"/>
+ <path d="M930 658 L820 658 M780 658 L642 658 M604 658 L440 658 M400 658 L250 658 M212 658 L72 658" stroke-width="1.45"/>
+ <path d="M50 612 L50 520 M50 480 L50 360 M50 320 L50 210 M50 170 L50 82" stroke-width="1.45"/>
+ <path d="M72 42 L54 24 L38 46 M930 42 L950 22 L970 44 M50 612 L32 594 L44 570 M950 612 L970 592 L956 568 M160 38 L186 38 M194 38 L218 38 M760 662 L788 662 M796 662 L820 662 M38 120 L38 146 M962 286 L962 312 M962 320 L962 342 M484 34 L510 34 M516 34 L538 34" stroke-width="1.05"/>
+ <path d="M90 76 L90 58 M98 54 L122 54 M878 54 L902 54 M910 76 L910 58 M90 624 L90 644 M98 646 L126 646 M874 646 L902 646 M910 624 L910 644" stroke-width=".85" opacity=".72"/>
+ <path d="M58 126 L58 152 M58 160 L58 178 M942 250 L942 274 M942 282 L942 300 M58 492 L58 516 M942 474 L942 498" stroke-width=".8" stroke-dasharray="9 6 2 7" opacity=".68"/>
+ <path d="M68 88 L80 100 M80 100 L68 112 M920 112 L932 100 M932 100 L920 88 M68 588 L80 576 M80 576 L68 564 M920 564 L932 576 M932 576 L920 588" stroke-width=".85" opacity=".72"/>
+ <path d="M150 42 L150 50 M146 46 L154 46 M844 658 L844 650 M840 654 L848 654 M50 366 L58 366 M54 362 L54 370 M942 388 L950 388 M946 384 L946 392" stroke-width=".85"/>
+</g>
+</svg>
