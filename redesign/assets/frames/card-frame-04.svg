@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
-<title>WanderWood sketch frame 04 — broken angular strokes</title>
-<g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
- <path d="M62 82 L242 76 M286 75 L448 78 M500 78 L662 73 M710 72 L918 83" stroke-width="1.7"/>
- <path d="M76 99 L245 93 M290 92 L450 95 M504 95 L665 90 M716 89 L904 100" stroke-width="1.05" opacity=".72"/>
- <path d="M62 82 L67 222 M65 268 L71 410 M70 458 L74 578" stroke-width="1.7"/>
- <path d="M76 99 L81 225 M79 270 L85 412 M84 458 L88 568" stroke-width="1.05" opacity=".72"/>
- <path d="M918 83 L910 222 M914 270 L907 412 M910 460 L904 578" stroke-width="1.7"/>
- <path d="M904 100 L897 225 M900 270 L893 412 M896 460 L890 568" stroke-width="1.05" opacity=".72"/>
- <path d="M74 578 L204 584 L340 580 M390 582 L518 578 M570 580 L700 576 M748 578 L904 578" stroke-width="1.7"/>
- <path d="M88 568 L208 573 L342 569 M392 571 L520 567 M572 569 L702 565 M750 567 L890 568" stroke-width="1.05" opacity=".72"/>
- <path d="M62 82 L48 62 L58 49 M918 83 L940 64 L950 88 M74 578 L55 600 L91 619 M904 578 L928 600 L907 621" stroke-width="1.1"/>
- <path d="M130 76 L160 73 M166 73 L192 73 M782 77 L812 78 M820 78 L848 80 M250 582 L278 579 M285 579 L310 579" stroke-width=".8" opacity=".55"/>
- <path d="M48 176 L46 204 M47 216 L49 239 M934 174 L936 202 M932 214 L930 240 M70 470 L68 496 M908 468 L906 494" stroke-width=".8" stroke-dasharray="9 6 2 7" opacity=".58"/>
- <path d="M448 69 L470 68 M474 68 L493 69 M664 83 L686 82 M691 82 L708 82 M578 589 L606 588 M612 588 L638 587" stroke-width=".75" opacity=".5"/>
- <path d="M38 122 L47 129 L54 122 M944 124 L952 131 L944 138 M48 530 L57 524 L63 531 M930 526 L939 533 L932 540" stroke-width=".9" opacity=".6"/>
-</g></svg>
+<title>WanderWood unified technical sketch frame 04</title>
+<!-- Complete, straight inner card boundary; transparent interior. -->
+<rect x="90" y="64" width="820" height="572" stroke="#171614" stroke-width="1.8" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+<!-- Broken parallel construction strokes, all outside the clean inner rectangle. -->
+<g stroke="#171614" stroke-linecap="round" stroke-linejoin="miter" vector-effect="non-scaling-stroke" fill="none">
+ <path d="M72 42 L260 42 M298 42 L470 42 M508 42 L702 42 M740 42 L930 42" stroke-width="1.45"/>
+ <path d="M950 82 L950 270 M950 306 L950 430 M950 466 L950 612" stroke-width="1.45"/>
+ <path d="M930 658 L742 658 M704 658 L526 658 M488 658 L330 658 M292 658 L72 658" stroke-width="1.45"/>
+ <path d="M50 612 L50 430 M50 392 L50 270 M50 232 L50 82" stroke-width="1.45"/>
+ <path d="M72 42 L52 24 L38 44 M930 42 L950 24 L968 46 M50 612 L30 634 L54 652 M950 612 L972 632 L948 652 M104 38 L134 38 M142 38 L168 38 M826 662 L852 662 M860 662 L888 662 M38 332 L38 356 M962 144 L962 168 M962 176 L962 196 M584 34 L610 34 M616 34 L640 34" stroke-width="1.05"/>
+ <path d="M90 76 L90 58 M98 54 L122 54 M878 54 L902 54 M910 76 L910 58 M90 624 L90 644 M98 646 L126 646 M874 646 L902 646 M910 624 L910 644" stroke-width=".85" opacity=".72"/>
+ <path d="M58 126 L58 152 M58 160 L58 178 M942 250 L942 274 M942 282 L942 300 M58 492 L58 516 M942 474 L942 498" stroke-width=".8" stroke-dasharray="9 6 2 7" opacity=".68"/>
+ <path d="M68 88 L80 100 M80 100 L68 112 M920 112 L932 100 M932 100 L920 88 M68 588 L80 576 M80 576 L68 564 M920 564 L932 576 M932 576 L920 588" stroke-width=".85" opacity=".72"/>
+ <path d="M150 42 L150 50 M146 46 L154 46 M844 658 L844 650 M840 654 L848 654 M50 366 L58 366 M54 362 L54 370 M942 388 L950 388 M946 384 L946 392" stroke-width=".85"/>
+</g>
+</svg>
