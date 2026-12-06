@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
-<title>WanderWood sketch frame 05 — loose asymmetric sweep</title>
-<g stroke="#171614" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
- <path d="M94 66 C145 48 204 55 264 58 L394 64 M448 65 L586 60 M644 57 C745 48 838 53 910 72" stroke-width="1.7"/>
- <path d="M78 84 C138 66 205 72 266 75 L398 81 M452 82 L588 77 M646 74 C746 65 836 70 896 88" stroke-width="1.05" opacity=".72"/>
- <path d="M94 66 C72 90 75 138 72 190 M71 238 L69 330 M72 378 L77 492 M78 540 C78 576 91 596 126 600" stroke-width="1.7"/>
- <path d="M78 84 C58 108 60 148 58 195 M57 240 L55 330 M58 380 L63 490 M64 536 C65 567 78 582 112 585" stroke-width="1.05" opacity=".72"/>
- <path d="M910 72 C936 94 932 140 934 194 M934 242 L938 332 M936 380 L930 486 M930 532 C929 570 914 592 882 600" stroke-width="1.7"/>
- <path d="M896 88 C918 109 916 150 918 197 M918 244 L922 332 M920 382 L914 484 M914 530 C912 562 899 579 870 586" stroke-width="1.05" opacity=".72"/>
- <path d="M126 600 C220 612 304 605 374 606 M424 606 L554 610 M608 608 C700 604 798 608 882 600" stroke-width="1.7"/>
- <path d="M112 585 C214 596 304 590 374 591 M424 591 L554 595 M608 593 C702 589 798 593 870 586" stroke-width="1.05" opacity=".72"/>
- <path d="M94 66 L72 48 L58 69 M910 72 L934 54 L948 80 M77 492 L55 514 L78 540 M930 486 L950 507 L930 532" stroke-width="1.1"/>
- <path d="M180 54 L210 52 M216 53 L242 55 M744 55 L776 56 M782 57 L810 59 M192 604 L226 607 M236 607 L264 607 M744 605 L776 606 M782 606 L812 605" stroke-width=".8" opacity=".55"/>
- <path d="M58 160 L56 188 M56 202 L57 225 M946 164 L948 192 M945 207 L944 230 M70 420 L68 448 M934 414 L932 442" stroke-width=".8" stroke-dasharray="8 6 2 7" opacity=".58"/>
- <path d="M300 57 L324 56 M330 56 L350 58 M586 69 L610 68 M615 68 L638 67 M356 613 L382 612 M388 612 L410 612" stroke-width=".75" opacity=".5"/>
- <path d="M52 112 L61 119 L68 112 M940 120 L949 127 L941 134 M57 520 L66 514 L72 521 M934 514 L943 521 L936 528" stroke-width=".9" opacity=".6"/>
-</g></svg>
+<title>WanderWood unified technical sketch frame 05</title>
+<!-- Complete, straight inner card boundary; transparent interior. -->
+<rect x="90" y="64" width="820" height="572" stroke="#171614" stroke-width="1.8" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+<!-- Broken parallel construction strokes, all outside the clean inner rectangle. -->
+<g stroke="#171614" stroke-linecap="round" stroke-linejoin="miter" vector-effect="non-scaling-stroke" fill="none">
+ <path d="M72 42 L214 42 M250 42 L438 42 M476 42 L626 42 M664 42 L930 42" stroke-width="1.45"/>
+ <path d="M950 82 L950 220 M950 258 L950 392 M950 430 L950 612" stroke-width="1.45"/>
+ <path d="M930 658 L820 658 M780 658 L640 658 M602 658 L420 658 M382 658 L72 658" stroke-width="1.45"/>
+ <path d="M50 612 L50 520 M50 482 L50 340 M50 302 L50 82" stroke-width="1.45"/>
+ <path d="M72 42 L48 24 L38 52 M930 42 L952 24 L968 52 M50 612 L32 632 L58 652 M950 612 L972 632 L944 652 M188 38 L216 38 M224 38 L246 38 M748 662 L776 662 M784 662 L810 662 M38 206 L38 230 M962 496 L962 520 M962 528 L962 548 M516 34 L540 34 M546 34 L570 34" stroke-width="1.05"/>
+ <path d="M90 76 L90 58 M98 54 L122 54 M878 54 L902 54 M910 76 L910 58 M90 624 L90 644 M98 646 L126 646 M874 646 L902 646 M910 624 L910 644" stroke-width=".85" opacity=".72"/>
+ <path d="M58 126 L58 152 M58 160 L58 178 M942 250 L942 274 M942 282 L942 300 M58 492 L58 516 M942 474 L942 498" stroke-width=".8" stroke-dasharray="9 6 2 7" opacity=".68"/>
+ <path d="M68 88 L80 100 M80 100 L68 112 M920 112 L932 100 M932 100 L920 88 M68 588 L80 576 M80 576 L68 564 M920 564 L932 576 M932 576 L920 588" stroke-width=".85" opacity=".72"/>
+ <path d="M150 42 L150 50 M146 46 L154 46 M844 658 L844 650 M840 654 L848 654 M50 366 L58 366 M54 362 L54 370 M942 388 L950 388 M946 384 L946 392" stroke-width=".85"/>
+</g>
+</svg>
