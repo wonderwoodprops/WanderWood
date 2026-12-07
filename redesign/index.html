@@ -42,6 +42,27 @@ document.documentElement.classList.add('js');
 function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySelector('.draft-tag')){img.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<div><b>'+name+'</b><br>תמונה זמנית עד להכנת הנכס הסופי</div>'}))}else if(f){f.remove()}}
 </script>
 <style>
+        @font-face {
+            font-family: 'FtPilKahol';
+            src: url('FtPilKahol2.woff2') format('woff2');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+        /* כתב היד מיועד לטקסטים תיאוריים בלבד; כותרות, ניווט, טפסים וכפתורים נשארים בגופן הממשק. */
+        .lead,
+        .section-intro,
+        .modal-description,
+        .faq-answer p,
+        .story-card p,
+        .feature-card p,
+        .about-copy p,
+        #testimonials-grid article > p,
+        #testimonials-grid article > p span {
+            font-family: 'FtPilKahol', 'IBM Plex Sans Hebrew', sans-serif;
+            font-weight: 400;
+        }
+
 :root{--paper:#f7f3eb;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:#8a653f;--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
 html.js .top-nav{--p:0}
 h1,h2,h3,.brand{font-family:var(--head)}
