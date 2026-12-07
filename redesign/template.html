@@ -38,6 +38,13 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
 </script>
 <style>
         @font-face {
+            font-family: 'Eldarg';
+            src: url('ELDARG__.TTF') format('truetype');
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
             font-family: 'FtPilKahol';
             src: url('FtPilKahol2.woff2') format('woff2');
             font-style: normal;
@@ -70,7 +77,8 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
 
 :root{--paper:#f2e8d8;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:#8a653f;--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
 html.js .top-nav{--p:0}
-h1,h2,h3,.brand{font-family:var(--head)}
+h1,h2,h3,h4,h5,h6{font-family:'Eldarg',var(--head)}
+.brand{font-family:var(--head)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(188,152,106,.45)}
 .skip-link{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper2);padding:10px 16px;z-index:200}.skip-link:focus{top:12px}
 html{scroll-behavior:smooth}
