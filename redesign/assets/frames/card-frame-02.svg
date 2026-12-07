@@ -1,18 +1,51 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" fill="none">
-<title>WanderWood unified technical sketch frame 02</title>
-<!-- Complete, straight inner card boundary; transparent interior. -->
-<rect x="90" y="64" width="820" height="572" stroke="#171614" stroke-width="1.8" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
-<!-- Broken parallel construction strokes, all outside the clean inner rectangle. -->
-<g stroke="#171614" stroke-linecap="round" stroke-linejoin="miter" vector-effect="non-scaling-stroke" fill="none">
- <path d="M72 42 L236 42 M270 42 L420 42 M458 42 L640 42 M676 42 L930 42" stroke-width="1.45"/>
- <path d="M950 82 L950 196 M950 232 L950 374 M950 410 L950 612" stroke-width="1.45"/>
- <path d="M930 658 L790 658 M750 658 L600 658 M560 658 L382 658 M344 658 L72 658" stroke-width="1.45"/>
- <path d="M50 612 L50 492 M50 452 L50 318 M50 278 L50 82" stroke-width="1.45"/>
- <path d="M72 42 L50 58 L38 38 M930 42 L952 58 L968 36 M50 612 L70 632 L46 652 M950 612 L930 634 L956 652 M120 38 L150 38 M158 38 L184 38 M812 662 L840 662 M848 662 L876 662 M38 250 L38 270 M962 176 L962 202 M962 210 L962 228 M270 34 L300 34 M306 34 L328 34" stroke-width="1.05"/>
- <path d="M90 76 L90 58 M98 54 L122 54 M878 54 L902 54 M910 76 L910 58 M90 624 L90 644 M98 646 L126 646 M874 646 L902 646 M910 624 L910 644" stroke-width=".85" opacity=".72"/>
- <path d="M58 126 L58 152 M58 160 L58 178 M942 250 L942 274 M942 282 L942 300 M58 492 L58 516 M942 474 L942 498" stroke-width=".8" stroke-dasharray="9 6 2 7" opacity=".68"/>
- <path d="M68 88 L80 100 M80 100 L68 112 M920 112 L932 100 M932 100 L920 88 M68 588 L80 576 M80 576 L68 564 M920 564 L932 576 M932 576 L920 588" stroke-width=".85" opacity=".72"/>
- <path d="M150 42 L150 50 M146 46 L154 46 M844 658 L844 650 M840 654 L848 654 M50 366 L58 366 M54 362 L54 370 M942 388 L950 388 M946 384 L946 392" stroke-width=".85"/>
-</g>
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+	<defs>
+		<filter x="-50%" y="-50%" width="200%" height="200%" id="f1"> <feGaussianBlur stdDeviation="NaN"/> </filter>
+	</defs>
+	<style>
+		.s0 { fill: none;stroke: #171614;stroke-width: 1.8 } 
+		.s1 { filter: url(#f1);fill: none;stroke: #171614;stroke-width: 1.8 } 
+	</style>
+	<g id="Layer 1">
+		<path class="s0" d="m90 64h820v572h-820z"/>
+		<path id="צורה 1" fill-rule="evenodd" class="s0" d="m89.43 97.57v-76.99z"/>
+		<path id="צורה 2" fill-rule="evenodd" class="s0" d="m106.41 63.7l-87.16 1.46z"/>
+		<path id="צורה 3" fill-rule="evenodd" class="s0" d="m68.64 56.89l297.07-1.45z"/>
+		<path id="צורה 4" fill-rule="evenodd" class="s0" d="m900.3 38.73l-1.45 222.99z"/>
+		<path id="צורה 5" fill-rule="evenodd" class="s0" d="m908.29 61.98h58.84z"/>
+		<path id="צורה 6" fill-rule="evenodd" class="s0" d="m969.31 57.62l-149.63-0.73z"/>
+		<path id="צורה 7" fill-rule="evenodd" class="s0" d="m816.77 63.7l174.33 1.46z"/>
+		<path id="צורה 8" fill-rule="evenodd" class="s0" d="m66.46 38.01q27.24 0 54.48 0"/>
+		<path id="צורה 9" fill-rule="evenodd" class="s0" d="m43.94 627.07c22.14-0.22 44.68-2.28 66.78-3.76 8.12-0.55 15.84-2.77 24.02-2.77"/>
+		<path id="צורה 10" fill-rule="evenodd" class="s0" d="m37.41 613.27q22.8 0 45.6 0 8.64 0 17.28 0c2.04 0 8.16 0 6.12 0"/>
+		<path id="צורה 11" fill-rule="evenodd" class="s0" d="m118.03 612.55q4.36 0 8.72 0"/>
+		<path id="צורה 12" fill-rule="evenodd" class="s0" d="m25.79 615.45c-3.71 0-7.23-0.72-10.9-0.72"/>
+		<path id="צורה 13" fill-rule="evenodd" class="s0" d="m84.62 573.32c-0.01 13.28 0.36 26.66-0.35 39.92-0.6 11.43-3.21 22.61-3.75 34.08-0.44 9.13 0.46 18.49-0.56 27.58-0.45 4.03-1.71 7.65-1.88 11.73"/>
+		<path id="צורה 14" fill-rule="evenodd" class="s0" d="m89.7 635.06c0 11.1 0.46 21.85 2.18 32.69"/>
+		<path id="צורה 15" fill-rule="evenodd" class="s1" d="m0 0z"/>
+		<path id="צורה 17" fill-rule="evenodd" class="s0" d="m909.09 635.9l220.61 0.43z"/>
+		<path id="צורה 18" fill-rule="evenodd" class="s0" d="m46.82 493.14l211.24-2.91z"/>
+		<path id="צורה 19" fill-rule="evenodd" class="s0" d="m1158.93 628.88h-196z"/>
+		<path id="צורה 20" fill-rule="evenodd" class="s0" d="m348.08 40.16c0 8.93-0.69 17.89-0.73 26.72-0.01 3.57 1.21 10.03-0.72 13.21"/>
+		<path id="צורה 21" fill-rule="evenodd" class="s0" d="m346.63 30q0-3.27 0-6.53"/>
+		<path id="צורה 22" fill-rule="evenodd" class="s0" d="m899.05 0q0 9.92 0 19.84"/>
+		<path id="צורה 23" fill-rule="evenodd" class="s0" d="m56.26 663c8.17 0.74 16.22 2.51 24.41 3.08 10.08 0.71 20.32 0.24 30.42 0.4q4.3 0.07 8.59 0.11c2.88 0.03 13.31-2.21 14.98 2.22"/>
+		<path id="צורה 24" fill-rule="evenodd" class="s0" d="m90.64 635.72c-17.92-0.09-35.87 0.18-53.8 0.18"/>
+		<path id="צורה 25" fill-rule="evenodd" class="s0" d="m38.54 626.86c-3.89-0.84-8.92 0.8-12.98 0.8"/>
+		<path id="צורה 26" fill-rule="evenodd" class="s0" d="m89.81 646.45c-0.59 11.31-1.04 22.78-1.04 34.1"/>
+		<path id="צורה 27" fill-rule="evenodd" class="s0" d="m81.55 375.31q7.55 0 15.09 0"/>
+		<path id="צורה 28" fill-rule="evenodd" class="s0" d="m909.94 654.22q0 1.72 0 3.43"/>
+		<path id="צורה 29" fill-rule="evenodd" class="s0" d="m909.94 679.6q0 4.49 0 8.99"/>
+		<path id="צורה 30" fill-rule="evenodd" class="s0" d="m900.55 650.85c0-11.68-0.21-23.37 0-35.05 0.05-2.34 0.93-4.35 0.97-6.7"/>
+		<path id="צורה 31" fill-rule="evenodd" class="s0" d="m898.61 370.25c0.06 5.8 0.06 9.99 0.4 16.03 0.95 17.04 2.51 33.68 2.51 50.74 0 2.27 1.36 12.57-0.97 13.81"/>
+		<path id="צורה 32" fill-rule="evenodd" class="s0" d="m899.58 326.55c0 2.34 0 11.36 0 9.71"/>
+		<path id="צורה 33" fill-rule="evenodd" class="s0" d="m95.64 0l1.94 592.59z"/>
+		<path id="צורה 34" fill-rule="evenodd" class="s0" d="m53.89 618.81l351.48-1.94z"/>
+		<path id="צורה 35" fill-rule="evenodd" class="s0" d="m20.88 625.6l222.34 2.92z"/>
+		<path id="צורה 36" fill-rule="evenodd" class="s0" d="m909.29 66.34v-39.81z"/>
+		<path id="צורה 37" fill-rule="evenodd" class="s0" d="m68.45 72.17l864.14-3.89z"/>
+		<path id="צורה 38" fill-rule="evenodd" class="s0" d="m943.27 627.55l-679.66 0.97z"/>
+		<path id="צורה 39" fill-rule="evenodd" class="s0" d="m899.58 459.57v119.43z"/>
+		<path id="צורה 16" fill-rule="evenodd" class="s0" d="m909.81 626.22l0.14 21.52z"/>
+	</g>
 </svg>
