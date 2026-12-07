@@ -118,7 +118,26 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .sketch-frame:before,.contact-box:before,.wood-card:before{content:"";position:absolute;inset:-2.5%;z-index:-1;pointer-events:none;background:url(assets/frames/card-frame-03.svg) 0 0/100% 100% no-repeat}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
-@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:110px 0 60px}}
+
+/* Scroll-driven hero logo: drawing and final mark share one fixed SVG coordinate system. */
+#home.hero-logo-scroll{min-height:170vh;align-items:start;grid-template-columns:1fr 1fr}
+.hero-logo-scroll>.hero-copy{position:sticky;top:16vh;align-self:start;margin-top:16vh}
+.hero-logo-stage{position:sticky;top:13vh;align-self:start;margin-top:13vh;display:grid;place-items:center;min-width:0}
+.hero-logo-canvas{position:relative;width:min(100%,min(43vw,620px));aspect-ratio:1;isolation:isolate}
+.hero-logo-drawing,.hero-logo-final{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-logo-drawing{z-index:2;overflow:visible}
+.hero-logo-final{z-index:1;object-fit:contain;opacity:0}
+.hero-logo-drawing path{fill:none;stroke:#24231f;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:800px){
+  #home.hero-logo-scroll{grid-template-columns:1fr;min-height:190vh;padding:105px 0 60px;gap:24px}
+  .hero-logo-scroll>.hero-copy{position:relative;top:auto;margin-top:0;grid-row:2}
+  .hero-logo-stage{top:12vh;margin-top:0;grid-row:1;z-index:2}
+  .hero-logo-canvas{width:min(78vw,420px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-logo-drawing{display:none!important}
+  .hero-logo-final{opacity:1!important}
+}
 
 /* sections */
 .section{position:relative;padding:92px 0}
@@ -247,14 +266,19 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 </nav>
 
 <main>
-<section id="home" class="wrap hero">
-  <div>
+<section id="home" class="wrap hero hero-logo-scroll">
+  <div class="hero-copy">
     <div class="eyebrow">WOODEN PHOTOGRAPHY PROPS · HANDMADE</div>
     <h1>כל פריט מתחיל<br>ברעיון ובקו.</h1>
     <p class="lead" style="font-size:2.5rem">אביזרי עץ לצילום, בתכנון מוקפד ובעבודת יד. פריטים מוכנים לצד פתרונות שנבנים במיוחד לפי הצורך.</p>
     <div class="actions"><a class="btn primary smooth-link" href="#collection">לצפייה במוצרים</a><a class="btn smooth-link" href="#order-form">הזמנה לפי מידה</a></div>
   </div>
-  <div class="sketch-frame"><img src="assets/hero.webp" alt="איור סטודיו WanderWood" onerror="this.onerror=null;this.src='assets/hero-placeholder.svg'"></div>
+  <div class="hero-logo-stage" aria-label="לוגו WanderWood מצויר בהדרגה">
+    <div class="hero-logo-canvas">
+      <svg class="hero-logo-drawing" viewBox="0 0 128 128" role="img" aria-label="סקיצת הלוגו של WanderWood"></svg>
+      <img class="hero-logo-final" src="/favicon.png" alt="הלוגו הסופי של WanderWood">
+    </div>
+  </div>
 </section>
 
 <section id="features" class="section"><div class="wrap">
@@ -1609,6 +1633,82 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   var f=new URLSearchParams(location.search).get('font');
   if(f==='assistant')document.documentElement.style.setProperty('--head','Assistant,Arial,sans-serif');
   if(f==='amatic'){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap';document.head.appendChild(l);document.documentElement.style.setProperty('--head','"Amatic SC",Assistant,Arial,sans-serif')}
+})();
+</script>
+<script>
+/* Hero logo: each SVG path is drawn in document order, with progress bound to page scroll. */
+(function(){
+  const section=document.getElementById('home');
+  const drawing=document.querySelector('.hero-logo-drawing');
+  const finalLogo=document.querySelector('.hero-logo-final');
+  if(!section||!drawing||!finalLogo)return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion){finalLogo.style.opacity='1';return;}
+
+  const source='logo-sketch%20.svg';
+  let paths=[],lengths=[],totalLength=0,ready=false,framePending=false;
+
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function loadSketch(){
+    fetch(source).then(r=>{if(!r.ok)throw new Error('Sketch SVG unavailable');return r.text();})
+      .then(markup=>{
+        const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
+        const sourceSvg=doc.documentElement;
+        const viewBox=sourceSvg.getAttribute('viewBox')||'0 0 128 128';
+        drawing.setAttribute('viewBox',viewBox);
+        const style=sourceSvg.querySelector('style');
+        if(style)drawing.appendChild(document.importNode(style,true));
+        paths=Array.from(sourceSvg.querySelectorAll('path')).map(p=>document.importNode(p,true));
+        paths.forEach(path=>{
+          path.removeAttribute('id');
+          path.style.fill='none';
+          drawing.appendChild(path);
+        });
+        lengths=paths.map(path=>{
+          const length=path.getTotalLength();
+          path.style.strokeDasharray=length+' '+length;
+          path.style.strokeDashoffset=length;
+          return length;
+        });
+        totalLength=lengths.reduce((a,b)=>a+b,0);
+        ready=totalLength>0;
+        update();
+      }).catch(error=>{console.error('Hero logo animation:',error);drawing.style.display='none';finalLogo.style.opacity='1';});
+  }
+
+  function progressFromScroll(){
+    const start=section.getBoundingClientRect().top+window.scrollY;
+    const distance=Math.max(1,section.offsetHeight-window.innerHeight);
+    return clamp((window.scrollY-start)/distance);
+  }
+
+  function update(){
+    framePending=false;
+    if(!ready)return;
+    const progress=progressFromScroll();
+    const drawWindow=.82;
+    const drawDistance=clamp(progress/drawWindow)*totalLength;
+    let consumed=0;
+    paths.forEach((path,index)=>{
+      const length=lengths[index];
+      const visible=clamp((drawDistance-consumed)/length);
+      path.style.strokeDashoffset=String(length*(1-visible));
+      consumed+=length;
+    });
+    const fade=clamp((progress-drawWindow)/(1-drawWindow));
+    drawing.style.opacity=String(1-fade);
+    finalLogo.style.opacity=String(fade);
+  }
+
+  function requestUpdate(){
+    if(framePending)return;
+    framePending=true;
+    requestAnimationFrame(update);
+  }
+  loadSketch();
+  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('resize',requestUpdate,{passive:true});
+  window.addEventListener('pageshow',requestUpdate);
 })();
 </script>
 </body>
