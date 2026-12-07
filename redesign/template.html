@@ -140,11 +140,12 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 /* product cards (classes produced by the existing JS / SSR) */
 .wood-card{background:transparent!important;border:0!important;border-radius:0!important;padding:24px 22px 22px!important;transition:transform .3s;position:relative;isolation:isolate}
-.wood-card:before{background-image:url(assets/frames/card-frame.svg)}
-.wood-card:nth-child(5n+2):before{background-image:url("assets/frames/card-frame%20(2)%20(1).svg")}
-.wood-card:nth-child(5n+3):before{background-image:url(assets/frames/card-frame-03.svg)}
-.wood-card:nth-child(5n+4):before{background-image:url(assets/frames/card-frame-04.svg)}
-.wood-card:nth-child(5n+5):before{background-image:url(assets/frames/card-frame-05.svg)}
+.wood-card:before{background-image:url("assets/frames/card-frame-base%20(2)%20(1).svg")}
+
+
+
+
+
 .wood-card:hover{transform:translateY(-4px)}
 .wood-card h4{font-family:var(--head)}
 .photo-toggle{position:absolute;z-index:30;bottom:8px;inset-inline-start:8px;background:var(--paper2);border:1px solid var(--ink);padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}
