@@ -74,9 +74,6 @@ h1,h2,h3,.brand{font-family:var(--head)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(188,152,106,.45)}
 .skip-link{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper2);padding:10px 16px;z-index:200}.skip-link:focus{top:12px}
 html{scroll-behavior:smooth}
-/* שכבת נייר בהירה לאזורים שהיו לבנים — טקסטורה עדינה ואחידה */
-.top-nav,.sketch-frame,.form-input,.contact-box,.photo-toggle,.gallery-container,.gallery-container .availability-ribbon,.modal-image-frame,.modal-side-nav,.modal-info-card,.modal-share-btn,.modal-close-btn,.order-chip,.qty-btn,.faq-item,.mb-4.p-4.border{background-image:url(assets/backgrounds/paper-surface.svg);background-repeat:repeat;background-size:400px 400px}
-
 body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);color:var(--ink);font-family:Assistant,Arial,sans-serif}
 .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
 .eyebrow{font-size:.82rem;letter-spacing:.13em;color:var(--accent);font-weight:700}
@@ -207,6 +204,13 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-aos]{opacity:1!important;transform:none!important;transition:none!important}.gallery-img,.wood-card,.faq-answer{transition:none!important}.loader{animation:none}}
 .draft-tag{position:fixed;bottom:16px;left:16px;background:var(--ink);color:#fff;padding:8px 12px;font-size:.78rem;z-index:20}
+
+/* שכבת נייר בהירה לאזורים שהיו לבנים — טקסטורה עדינה ואחידה */
+.top-nav,.sketch-frame,.form-input,.contact-box,.photo-toggle,.gallery-container,.gallery-container .availability-ribbon,.modal-image-frame,.modal-side-nav,.modal-info-card,.modal-share-btn,.modal-close-btn,.order-chip,.qty-btn,.faq-item,.mb-4.p-4.border{
+  background-image:url(assets/backgrounds/paper-surface.svg);
+  background-repeat:repeat;
+  background-size:400px 400px;
+}
 </style>
 </head>
 <body>
