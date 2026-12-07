@@ -61,6 +61,13 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
             letter-spacing: 0.011em;
         }
 
+        /* המלצות: טקסט הלקוחה קטן וקל יותר מהטקסטים התיאוריים באתר. */
+        #testimonials-grid article > p,
+        #testimonials-grid article > p span {
+            font-size: 1.36045rem;
+            font-weight: 300;
+        }
+
 :root{--paper:#f7f3eb;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:#8a653f;--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
 html.js .top-nav{--p:0}
 h1,h2,h3,.brand{font-family:var(--head)}
@@ -220,7 +227,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   <div>
     <div class="eyebrow">WOODEN PHOTOGRAPHY PROPS · HANDMADE</div>
     <h1>כל פריט מתחיל<br>ברעיון ובקו.</h1>
-    <p class="lead">אביזרי עץ לצילום, בתכנון מוקפד ובעבודת יד. פריטים מוכנים לצד פתרונות שנבנים במיוחד לפי הצורך.</p>
+    <p class="lead" style="font-size:2.5rem">אביזרי עץ לצילום, בתכנון מוקפד ובעבודת יד. פריטים מוכנים לצד פתרונות שנבנים במיוחד לפי הצורך.</p>
     <div class="actions"><a class="btn primary smooth-link" href="#collection">לצפייה במוצרים</a><a class="btn smooth-link" href="#order-form">הזמנה לפי מידה</a></div>
   </div>
   <div class="sketch-frame"><img src="assets/hero.webp" alt="איור סטודיו WanderWood" onerror="this.onerror=null;this.src='assets/hero-placeholder.svg'"></div>
@@ -228,12 +235,12 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 
 <section id="seo-intro" class="section"><div class="wrap" style="max-width:960px">
   <h2>אביזרי עץ לצילום בהתאמה אישית לצלמות מקצועיות</h2>
-  <p class="section-intro" style="max-width:none;font-size:1.15rem;line-height:1.95;margin-top:20px">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — עם איזון מדויק בין אסתטיקה, פונקציונליות ועמידות.</p>
-  <p class="section-intro" style="max-width:none;font-size:1.15rem;line-height:1.95;margin-top:10px">כל פריט מתוכנן לעבודה אמיתית בשטח: קל לנשיאה, נוח לתפעול ומותאם לסגנון הצילום שלך.</p>
+  <p class="section-intro" style="max-width:none;font-size:1.725rem;line-height:1.95;margin-top:20px">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — עם איזון מדויק בין אסתטיקה, פונקציונליות ועמידות.</p>
+  <p class="section-intro" style="max-width:none;font-size:1.725rem;line-height:1.95;margin-top:10px">כל פריט מתוכנן לעבודה אמיתית בשטח: קל לנשיאה, נוח לתפעול ומותאם לסגנון הצילום שלך.</p>
 </div></section>
 
 <section id="features" class="section"><div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">WHY WANDERWOOD</div><h2>למה אנחנו?</h2></div><p class="section-intro">אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — איזון בין אסתטיקה, פונקציונליות ועמידות.</p></div>
+  <div class="section-head"><div><div class="eyebrow">WHY WANDERWOOD</div><h2>למה אנחנו?</h2></div><p class="section-intro" style="font-size:1.5548rem;font-weight:450">אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — איזון בין אסתטיקה, פונקציונליות ועמידות.</p></div>
   <div class="features">
     <div class="feature" data-aos="fade-up"><div class="eyebrow">01</div><b>עץ מלא נבחר</b><span>אנחנו בונים את המוצרים שלנו מעץ אורן איכותי וחזק וצובעים אותם בצבע עמיד ואיכותי.</span></div>
     <div class="feature" data-aos="fade-up" data-aos-delay="120"><div class="eyebrow">02</div><b>התאמה אישית</b><span>יש לכם משהו בראש? אנחנו נגשים לכם את החלום עם הסטנדרטים של WanderWood.</span></div>
@@ -246,7 +253,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   <div>
     <div class="eyebrow">THE STUDIO</div><h2>קצת עליי</h2>
     <p class="font-semibold" style="color:var(--accent-ink);font-size:1.2rem;margin-top:12px">עיצוב פרקטי, גימור מוקפד, והתאמה אישית לכל יוצרת.</p>
-    <p class="section-intro" style="max-width:none;margin-top:14px">ב-WanderWood אני מפתחת פתרונות עץ לצלמות ויוצרות שמחפשות שילוב של אסתטיקה, ניידות ועמידות בעבודה אמיתית בשטח.</p>
+    <p class="section-intro" style="max-width:none;margin-top:14px;font-size:1.5548rem;font-weight:450">ב-WanderWood אני מפתחת פתרונות עץ לצלמות ויוצרות שמחפשות שילוב של אסתטיקה, ניידות ועמידות בעבודה אמיתית בשטח.</p>
     <div class="values">
       <div class="value"><b>פתרון חכם לשטח</b><span>מנגנוני קיפול מהירים ותכנון קל לנשיאה.</span></div>
       <div class="value"><b>איכות חומר וגימור</b><span>עץ מלא נבחר, צביעה עמידה ובקרת איכות קפדנית.</span></div>
