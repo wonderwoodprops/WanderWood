@@ -245,15 +245,17 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   background-size:400px 400px;
 }
 
-/* מפרידים מתחלפים: שימוש בווריאנטים שנוספו לענף כדי לשבור חזרתיות */
-#about.section:before,
-#order-form.section:before{
+/* פיזור מפרידים: שלושת הסגנונות מתחלפים לאורך הדף, ללא חזרה רצופה */
+#features.section:before,
+#testimonials.section:before,
+.site-footer:before{
   background-image:url("assets/dividers/divider-double%201.svg");
 }
-#collection.section:before,
-#testimonials.section:before{
+#about.section:before,
+#order-form.section:before{
   background-image:url("assets/dividers/divider-double%202.svg");
 }
+/* #collection ו-#faq נשארים עם המפריד הבסיסי */
 </style>
 </head>
 <body>
