@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1500" height="700"
+     viewBox="0 0 1500 700"
+     preserveAspectRatio="none"
+     fill="none">
+  <title>WanderWood — Responsive card frame base</title>
+  <desc>
+    Transparent SVG base for a product card.
+    Full canvas: 1500 x 700.
+    Card region: x=250..1250, y=0..700.
+    Main frame opening: x=340..1160, y=64..636.
+    Add sketch extensions in this same coordinate system.
+    Keep the viewBox unchanged when exporting from Vectorpea.
+  </desc>
+
+  <!-- Coordinate guide:
+       Full canvas: 1500 x 700
+       Card region: x=250..1250 (1000 wide), y=0..700
+       Main frame: x=340..1160 (820 wide), y=64..636 (572 high)
+       Side extension zones: x=0..250 and x=1250..1500
+       Do not crop or change the viewBox when adding sketch lines.
+  -->
+
+  <rect id="main-card-frame"
+        x="340" y="64" width="820" height="572"
+        stroke="#171614"
+        stroke-width="1.8"
+        stroke-linejoin="miter"
+        vector-effect="non-scaling-stroke"/>
+</svg>
