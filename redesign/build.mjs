@@ -45,6 +45,8 @@ console.log('נכתב:', out, `(${(html.length / 1024).toFixed(1)}KB)`);
 if (live) {
   // נכסי העיצוב נטענים בנתיב יחסי assets/..., לכן מעתיקים אותם לצד index.html הפעיל.
   // קובץ ה-PNG הכבד של מרקם הנייר (2.6MB) לא נדרש: האתר משתמש ב-paper-texture.svg.
+  // גופן הכותרות נשמר בשורש public כדי שכתובת ה-CSS היחסית תעבוד גם באתר הפעיל.
+  cpSync('redesign/ELDARG__.TTF', 'public/ELDARG__.TTF');
   mkdirSync('public/assets', { recursive: true });
   cpSync('redesign/assets', 'public/assets', {
     recursive: true,
