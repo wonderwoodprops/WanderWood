@@ -1,10 +1,6 @@
-<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
-	<defs>
-		<filter x="-50%" y="-50%" width="200%" height="200%" id="f1"> <feGaussianBlur stdDeviation="NaN"/> </filter>
-	</defs>
-	<style>
-		.s0 { fill: none;stroke: #171614;stroke-width: 1.8 } 
-		.s1 { filter: url(#f1);fill: none;stroke: #171614;stroke-width: 1.8 } 
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" preserveAspectRatio="none">
+<style>
+		.s0 { fill: none; stroke: #171614; stroke-width: 1.8; vector-effect: non-scaling-stroke }
 	</style>
 	<g id="Layer 1">
 		<path class="s0" d="m90 64h820v572h-820z"/>
@@ -22,7 +18,7 @@
 		<path id="צורה 12" fill-rule="evenodd" class="s0" d="m25.79 615.45c-3.71 0-7.23-0.72-10.9-0.72"/>
 		<path id="צורה 13" fill-rule="evenodd" class="s0" d="m84.62 573.32c-0.01 13.28 0.36 26.66-0.35 39.92-0.6 11.43-3.21 22.61-3.75 34.08-0.44 9.13 0.46 18.49-0.56 27.58-0.45 4.03-1.71 7.65-1.88 11.73"/>
 		<path id="צורה 14" fill-rule="evenodd" class="s0" d="m89.7 635.06c0 11.1 0.46 21.85 2.18 32.69"/>
-		<path id="צורה 15" fill-rule="evenodd" class="s1" d="m0 0z"/>
+		<path id="צורה 15" fill-rule="evenodd" class="s0" d="m0 0z"/>
 		<path id="צורה 17" fill-rule="evenodd" class="s0" d="m909.09 635.9l220.61 0.43z"/>
 		<path id="צורה 18" fill-rule="evenodd" class="s0" d="m46.82 493.14l211.24-2.91z"/>
 		<path id="צורה 19" fill-rule="evenodd" class="s0" d="m1158.93 628.88h-196z"/>
