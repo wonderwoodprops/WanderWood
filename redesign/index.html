@@ -164,7 +164,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 /* product cards (classes produced by the existing JS / SSR) */
 .wood-card{background-color:#f7efdf!important;border:0!important;border-radius:0!important;padding:24px 22px 22px!important;transition:transform .3s;position:relative;isolation:isolate}
-.wood-card:before{inset:auto;width:var(--card-frame-width,182.9268%);height:var(--card-frame-height,122.3776%);left:var(--card-frame-left,-41.4634%);top:var(--card-frame-top,-11.1888%);transform:none;z-index:20;pointer-events:none;background-image:url("assets/frames/card-frame-base%20(2)%20(1).svg");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.wood-card:before{inset:auto;width:var(--card-frame-width,182.9268%);height:var(--card-frame-height,122.3776%);left:var(--card-frame-left,-41.4634%);top:var(--card-frame-top,-11.1888%);transform:none;z-index:20;pointer-events:none;background-image:var(--card-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
 .wood-card>*{position:relative;z-index:1}
 
 
@@ -1644,13 +1644,15 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   var frameObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(function(entries){
     entries.forEach(function(entry){setCardFrame(entry.target)});
   }):null;
-  function fitCardFrame(c){
+  var cardFrames=[1,2,3,4];
+  function fitCardFrame(c,index){
+    c.style.setProperty('--card-frame-image','url("assets/frames/FRAME'+cardFrames[index%cardFrames.length]+'.svg")');
     setCardFrame(c);
     if(frameObserver&&!c.dataset.frameObserved){frameObserver.observe(c);c.dataset.frameObserved='true'}
   }
   if(!frameObserver)window.addEventListener('resize',function(){grid.querySelectorAll('.wood-card').forEach(setCardFrame)});
-  function addToggles(){grid.querySelectorAll('.wood-card').forEach(function(c){
-    fitCardFrame(c);
+  function addToggles(){grid.querySelectorAll('.wood-card').forEach(function(c,index){
+    fitCardFrame(c,index);
     if(c.querySelector('.photo-toggle'))return;var g=c.querySelector('.gallery-container');
     if(!g||g.querySelectorAll('.gallery-img').length<2)return;
     var b=document.createElement('button');b.type='button';b.className='photo-toggle';b.textContent='צילום';b.setAttribute('aria-pressed','false');
