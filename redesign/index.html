@@ -124,6 +124,9 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .sketch-frame{position:relative;isolation:isolate;background:rgba(255,253,248,.55);padding:clamp(18px,3vw,30px)}
 .sketch-frame:before,.contact-box:before,.wood-card:before{content:"";position:absolute;inset:-2.5%;z-index:-1;pointer-events:none;background:url(assets/frames/card-frame-03.svg) 0 0/100% 100% no-repeat}
+/* Responsive illustrated frames: fit the SVG inner rectangle to each target element. */
+.fit-frame:before{inset:auto;width:var(--fit-frame-width,100%);height:var(--fit-frame-height,100%);left:var(--fit-frame-left,0);top:var(--fit-frame-top,0);background-image:var(--fit-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none}
+.fit-frame{position:relative;isolation:isolate}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
 
@@ -303,7 +306,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 </div></section>
 
 <section id="about" class="section"><div class="wrap split">
-  <div class="sketch-frame" style="transform:rotate(1deg)"><img src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"></div>
+  <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><img src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"></div>
   <div>
     <div class="eyebrow">MADE FOR YOUR WORK</div><h2>יותר נוח לעבוד. קל יותר ליצור.</h2>
     <p class="font-semibold" style="color:var(--accent-ink);font-size:1.2rem;margin-top:12px">אביזרים שמתאימים לאופן שבו את מצלמת, מפיקה ומשכירה.</p>
@@ -332,7 +335,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 </div></section>
 
 <section id="order-form" class="section"><div class="wrap split" style="align-items:start">
-  <div class="contact-box">
+  <div class="contact-box fit-frame" data-fit-frame="2">
     <form id="order-request-form" novalidate>
       <div class="mb-2"><label class="block text-sm font-bold mb-2">שם מלא</label><input type="text" name="name" class="form-input" placeholder="ישראל ישראלי" required><p class="hidden mt-1 text-xs text-red-600"></p></div>
       <div class="mb-2"><label class="block text-sm font-bold mb-2">טלפון</label><input type="tel" name="phone" class="form-input" placeholder="050-0000000" minlength="9" required><p class="hidden mt-1 text-xs text-red-600"></p></div>
@@ -367,7 +370,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     <div class="eyebrow">CUSTOM WORK</div><h2>הזמנה אישית</h2>
     <p class="section-intro" style="max-width:none;margin:14px 0 24px">חולמים על מוצר שלא קיים? זקוקים לצבע או גודל מסוימים או לפתרון אחסון ספציפי? השאירו פרטים ונחזור אליכם עם כל מה שיהיה לנו בראש.</p>
     <p class="font-semibold">איסוף מנתיבות, בני ברק ובית שמש, משלוחים בתוספת תשלום</p>
-    <div class="sketch-frame mt-8"><img src="assets/process.webp" alt="מסקיצה למוצר" onerror="__ph(this,'assets/process.webp')"></div>
+    <div class="sketch-frame fit-frame mt-8" data-fit-frame="3"><img src="assets/process.webp" alt="מסקיצה למוצר" onerror="__ph(this,'assets/process.webp')"></div>
   </div>
 </div></section>
 
@@ -1630,6 +1633,36 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   t.addEventListener('click',function(){var o=nav.classList.toggle('nav-open');t.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('nav-open');t.setAttribute('aria-expanded','false')})});
   /* touch devices: explicit button to reveal the photo (hover is not available) */
+  /* Fit the hand-drawn SVG frames to the actual image/form bounds. */
+  (function(){
+    var targets=[
+      {id:'1',selector:'img',file:'FRAME1.svg'},
+      {id:'2',selector:'form',file:'FRAME2.svg'},
+      {id:'3',selector:'img',file:'FRAME3.svg'}
+    ];
+    var inner={x:340,y:64,width:820,height:572,svgWidth:1500,svgHeight:700};
+    function fit(item){
+      var host=document.querySelector('[data-fit-frame="'+item.id+'"]');
+      var target=host&&host.querySelector(item.selector);
+      if(!host||!target)return;
+      var w=target.offsetWidth,h=target.offsetHeight;
+      if(!w||!h)return;
+      var sx=w/inner.width,sy=h/inner.height;
+      host.style.setProperty('--fit-frame-width',(inner.svgWidth*sx)+'px');
+      host.style.setProperty('--fit-frame-height',(inner.svgHeight*sy)+'px');
+      host.style.setProperty('--fit-frame-left',(target.offsetLeft-inner.x*sx)+'px');
+      host.style.setProperty('--fit-frame-top',(target.offsetTop-inner.y*sy)+'px');
+      host.style.setProperty('--fit-frame-image','url("assets/frames/'+item.file+'")');
+    }
+    var observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(function(){targets.forEach(fit)}):null;
+    targets.forEach(function(item){
+      var host=document.querySelector('[data-fit-frame="'+item.id+'"]');
+      var target=host&&host.querySelector(item.selector);
+      if(host&&target){fit(item);if(observer){observer.observe(host);observer.observe(target)}}
+    });
+    if(!observer)window.addEventListener('resize',function(){targets.forEach(fit)});
+    window.addEventListener('load',function(){targets.forEach(fit)});
+  })();
   var grid=document.getElementById('product-grid');
   /* Fit the SVG's inner rectangle (x:340..1160, y:64..636) to each card's exact outer bounds. */
   function setCardFrame(c){
