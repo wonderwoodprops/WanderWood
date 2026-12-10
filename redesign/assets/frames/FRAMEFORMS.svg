@@ -1,5 +1,6 @@
-<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 700" width="1500" height="700">
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 700" width="1500" height="700" preserveAspectRatio="none">
 	<style>
+		* { vector-effect: non-scaling-stroke; }
 		.s0 { fill: none;stroke: #171614;stroke-width: 1.8 } 
 		.s1 { fill: none;stroke: #171614;stroke-miterlimit:40;stroke-width: 1.8;stroke-dasharray: 2,,1343.6 } 
 		.s2 { fill: none;stroke: #171614;stroke-miterlimit:8;stroke-width: 1.8;stroke-dasharray: ,,45 } 
