@@ -231,10 +231,17 @@ async function renderPage(request, env) {
   let html = await asset.text();
 
   const [products, testimonials] = await Promise.all([getProducts(env, url.origin), getTestimonials(env, url.origin)]);
-  const productCards = products.map(renderProductCard).join("");
+  const productCards = products.length
+    ? products.map(renderProductCard).join("")
+    : '<div class="col-span-full text-center text-gray-500">לא נמצאו מוצרים כרגע.</div>';
   const testimonialCards = testimonials.map(renderTestimonial).join("");
-  html = html.replace(/<!-- SSR_PRODUCTS -->[\s\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
-  html = html.replace(/<!-- SSR_TESTIMONIALS -->[\s\S]*?<!-- \/SSR_TESTIMONIALS -->/, testimonialCards);
+  const productData = JSON.stringify(products)
+    .replace(/</g, "\\u003c")
+    .replace(/\\u2028/g, "\\u2028")
+    .replace(/\\u2029/g, "\\u2029");
+  html = html.replace(/<!-- SSR_PRODUCTS -->[\\s\\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
+  html = html.replace("<!-- SSR_PRODUCT_DATA -->", `<script id="ssr-product-data" type="application/json">${productData}</script>`);
+  html = html.replace(/<!-- SSR_TESTIMONIALS -->[\\s\\S]*?<!-- \/SSR_TESTIMONIALS -->/, testimonialCards);
 
   const requestedProduct = url.searchParams.get("product");
   const product = requestedProduct
