@@ -237,11 +237,11 @@ async function renderPage(request, env) {
   const testimonialCards = testimonials.map(renderTestimonial).join("");
   const productData = JSON.stringify(products)
     .replace(/</g, "\\u003c")
-    .replace(/\\u2028/g, "\\u2028")
-    .replace(/\\u2029/g, "\\u2029");
-  html = html.replace(/<!-- SSR_PRODUCTS -->[\\s\\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029")
+  html = html.replace(/<!-- SSR_PRODUCTS -->[\s\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
   html = html.replace("<!-- SSR_PRODUCT_DATA -->", `<script id="ssr-product-data" type="application/json">${productData}</script>`);
-  html = html.replace(/<!-- SSR_TESTIMONIALS -->[\\s\\S]*?<!-- \/SSR_TESTIMONIALS -->/, testimonialCards);
+  html = html.replace(/<!-- SSR_TESTIMONIALS -->[\s\S]*?<!-- \/SSR_TESTIMONIALS -->/, testimonialCards);
 
   const requestedProduct = url.searchParams.get("product");
   const product = requestedProduct
