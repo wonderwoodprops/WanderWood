@@ -576,7 +576,7 @@ export default {
         });
       }
       if (request.method === "GET" && url.pathname === "/sitemap.xml") {
-        const products = await getProducts(env);
+        const products = await getProducts(env, url.origin);
         const urls = [`${url.origin}/`, ...products.map((p) => `${url.origin}/?product=${encodeURIComponent(p.slug)}`)];
         const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((loc) => `<url><loc>${escapeHtml(loc)}</loc></url>`).join("")}</urlset>`;
         return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
