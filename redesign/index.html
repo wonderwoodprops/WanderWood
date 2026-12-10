@@ -315,6 +315,12 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   </div>
 </section>
 
+<section id="seo-intro" class="section"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">ABOUT THE WORK</div><h2>אביזרי עץ לצילום בהתאמה אישית</h2></div>
+    <p class="section-intro">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ לצלמות חוץ, ילדים וסטודיו — תוך שילוב בין אסתטיקה, שימושיות ועמידות. כל פריט מתוכנן לעבודה אמיתית: נוח לתפעול, קל לנשיאה ומותאם לצורת העבודה ולסגנון הצילום שלך.</p>
+  </div>
+</div></section>
+
 <section id="features" class="section"><div class="wrap">
   <div class="section-head"><div><div class="eyebrow">WHY WANDERWOOD</div><h2>למה אנחנו?</h2></div><p class="section-intro" style="font-size:1.725rem;line-height:1.95;font-weight:450">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — עם איזון מדויק בין אסתטיקה, פונקציונליות ועמידות. כל פריט מתוכנן לעבודה אמיתית בשטח: קל לנשיאה, נוח לתפעול ומותאם לסגנון הצילום שלך.</p></div>
   <div class="features">
@@ -448,7 +454,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     <div class="flex items-center justify-between mb-4"><h3 class="text-2xl font-bold">הוספת מוצר מותאם אישית</h3><button id="close-custom-product-modal" type="button" class="modal-close-btn" aria-label="סגור">&times;</button></div>
     <div class="mb-3"><label class="block text-sm font-bold mb-2">סוג המוצר</label><input type="text" id="custom-modal-product-type" class="form-input" placeholder="לדוגמה: רקע לצילום מוצרים"><p id="custom-modal-type-error" class="hidden text-xs text-red-600">שדה חובה</p></div>
     <div class="mb-3"><label class="block text-sm font-bold mb-2">תיאור וייעוד</label><textarea id="custom-modal-description" rows="3" class="form-input" placeholder="מה המוצר צריך לעשות, מידות, שימושים וכו׳"></textarea><p id="custom-modal-description-error" class="hidden text-xs text-red-600">שדה חובה</p></div>
-    <div class="mb-3"><label class="block text-sm font-bold mb-2">תמונות השראה</label><input type="file" id="custom-modal-reference-files" class="form-input" accept="image/*" multiple><p class="text-xs mb-2" style="color:var(--muted)">קבצי תמונה בלבד (JPG / PNG / WEBP), עד 32MB לקובץ.</p><div id="custom-modal-image-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div></div>
+    <div class="mb-3"><label class="block text-sm font-bold mb-2">תמונות השראה</label><input type="file" id="custom-modal-reference-files" class="form-input" accept="image/jpeg,image/png,image/webp" multiple><p class="text-xs mb-2" style="color:var(--muted)">קבצי תמונה בלבד (JPG / PNG / WEBP), עד 32MB לקובץ.</p><div id="custom-modal-image-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div></div>
     <div class="mb-5"><label class="block text-sm font-bold mb-2">ציפיית מחיר (אופציונלי)</label><input type="number" min="0" id="custom-modal-price" class="form-input" placeholder="0"></div>
     <div class="flex flex-col sm:flex-row gap-3"><button id="save-custom-product" type="button" class="flex-1 btn-gold py-3 font-bold">הוספה להזמנה</button><button id="cancel-custom-product" type="button" class="flex-1 btn py-3">ביטול</button></div>
   </div>
@@ -1175,7 +1181,17 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 
         document.getElementById('custom-modal-reference-files').addEventListener('change', (event) => {
             const selectedFiles = Array.from(event.target.files || []);
+            const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+            const maxSize = 32 * 1024 * 1024;
             selectedFiles.forEach((file) => {
+                if (!allowedTypes.has(file.type)) {
+                    console.warn('קובץ שלא נתמך לא צורף:', file.name);
+                    return;
+                }
+                if (file.size > maxSize) {
+                    console.warn('התמונה גדולה מ־32MB ולא צורפה:', file.name);
+                    return;
+                }
                 customDraftImages.push({
                     id: `draft-${Date.now()}-${Math.random().toString(16).slice(2)}`,
                     file,
