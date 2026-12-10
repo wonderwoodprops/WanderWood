@@ -1772,7 +1772,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
       svg.setAttribute('preserveAspectRatio','none');
       svg.setAttribute('class','card-frame-draw');
       var style=source.querySelector('style');
-      if(style)svg.appendChild(document.importNode(style,true));
+      if(style){const scoped=document.createElementNS('http://www.w3.org/2000/svg','style');scoped.textContent=style.textContent.replace(/(^|})\s*([^{}]+)\s*\{/g,(match,boundary,selectors)=>boundary+selectors.split(',').map(selector=>'.card-frame-draw '+selector.trim()).join(', ')+' {');svg.appendChild(scoped);}
       var layer=source.querySelector('g');
       if(layer)svg.appendChild(document.importNode(layer,true));
       else Array.from(source.children).forEach(function(node){
@@ -1874,7 +1874,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
         const sourceSvg=doc.documentElement;
         drawing.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 128 128');
         const style=sourceSvg.querySelector('style');
-        if(style)drawing.appendChild(document.importNode(style,true));
+        if(style){const scoped=document.createElementNS('http://www.w3.org/2000/svg','style');scoped.textContent=style.textContent.replace(/(^|})\s*([^{}]+)\s*\{/g,(match,boundary,selectors)=>boundary+selectors.split(',').map(selector=>'.hero-logo-drawing '+selector.trim()).join(', ')+' {');drawing.appendChild(scoped);}
         paths=Array.from(sourceSvg.querySelectorAll('path')).map(path=>document.importNode(path,true));
         paths.forEach(path=>{
           path.removeAttribute('id');
@@ -1911,7 +1911,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
         const sourceSvg=doc.documentElement;
         orderDrawing.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 128 128');
         const style=sourceSvg.querySelector('style');
-        if(style)orderDrawing.appendChild(document.importNode(style,true));
+        if(style){const scoped=document.createElementNS('http://www.w3.org/2000/svg','style');scoped.textContent=style.textContent.replace(/(^|})\s*([^{}]+)\s*\{/g,(match,boundary,selectors)=>boundary+selectors.split(',').map(selector=>'.hero-logo-drawing '+selector.trim()).join(', ')+' {');orderDrawing.appendChild(scoped);}
         sourceSvg.querySelectorAll('path').forEach(path=>{
           const copy=document.importNode(path,true);
           copy.removeAttribute('id');
