@@ -79,6 +79,10 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
             font-size: 1.36045rem;
             font-weight: 300;
         }
+        .modal-description {
+            font-size: 1.36045rem;
+            font-weight: 300;
+        }
 
 :root{--paper:#f2e8d8;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:#8a653f;--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
 html.js .top-nav{--p:0}
@@ -125,7 +129,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .sketch-frame{position:relative;isolation:isolate;background:rgba(255,253,248,.55);padding:clamp(18px,3vw,30px)}
 .sketch-frame:before,.contact-box:before,.wood-card:before{content:"";position:absolute;inset:-2.5%;z-index:-1;pointer-events:none;background:url(assets/frames/card-frame-03.svg) 0 0/100% 100% no-repeat}
 /* Responsive illustrated frames: fit the SVG inner rectangle to each target element. */
-.fit-frame:before{inset:auto;width:var(--fit-frame-width,100%);height:var(--fit-frame-height,100%);left:var(--fit-frame-left,0);top:var(--fit-frame-top,0);background-image:var(--fit-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none}
+.fit-frame:before{content:"";position:absolute;inset:auto;width:var(--fit-frame-width,100%);height:var(--fit-frame-height,100%);left:var(--fit-frame-left,0);top:var(--fit-frame-top,0);z-index:-1;pointer-events:none;background-image:var(--fit-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none}
 .fit-frame{position:relative;isolation:isolate}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
@@ -139,14 +143,18 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .hero-logo-drawing{z-index:2;overflow:visible}
 .hero-logo-final{z-index:1;object-fit:contain;opacity:0}
 .hero-logo-drawing path{fill:none;stroke:#24231f;stroke-linecap:round;stroke-linejoin:round}
+.order-logo-stage{position:relative;display:grid;place-items:center;min-height:clamp(280px,32vw,390px);margin-top:2rem}
+.order-logo-canvas{position:relative;width:min(100%,min(30vw,390px));aspect-ratio:1;isolation:isolate}
 @media(max-width:800px){
   #home.hero-logo-scroll{grid-template-columns:1fr;min-height:190vh;padding:105px 0 60px;gap:24px}
   .hero-logo-scroll>.hero-copy{position:relative;top:auto;margin-top:0;grid-row:2}
   .hero-logo-stage{top:12vh;margin-top:0;grid-row:1;z-index:2}
   .hero-logo-canvas{width:min(78vw,420px)}
+  .order-logo-stage{min-height:clamp(240px,65vw,340px)}
+  .order-logo-canvas{width:min(68vw,340px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-logo-drawing{display:none!important}
+  .hero-logo-drawing{opacity:.52!important}
   .hero-logo-final{opacity:1!important}
 }
 
@@ -202,6 +210,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 /* modals */
 .modal-overlay{background:rgba(36,35,31,.7);backdrop-filter:blur(4px)}
 .modal-panel{max-height:92vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 rgba(36,35,31,.35);overflow:hidden;border-radius:0!important}
+.modal-panel.fit-frame{overflow:visible}
 .modal-content-grid{min-height:0;overflow-y:auto}
 .modal-product-title{font-size:clamp(1.35rem,2vw,2rem);font-weight:800}
 .modal-image-frame{position:relative;width:100%;aspect-ratio:1/1;background:var(--paper2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:.8rem}
@@ -241,7 +250,6 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-aos]{opacity:1!important;transform:none!important;transition:none!important}.gallery-img,.wood-card,.faq-answer{transition:none!important}.loader{animation:none}}
-.draft-tag{position:fixed;bottom:16px;left:16px;background:var(--ink);color:#fff;padding:8px 12px;font-size:.78rem;z-index:20}
 
 /* שכבת נייר בהירה לאזורים שהיו לבנים — טקסטורה עדינה ואחידה */
 .top-nav,.sketch-frame,.form-input,.contact-box,.photo-toggle,.gallery-container,.gallery-container .availability-ribbon,.modal-image-frame,.modal-side-nav,.modal-info-card,.modal-share-btn,.modal-close-btn,.order-chip,.qty-btn,.faq-item,.mb-4.p-4.border{
@@ -265,7 +273,6 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 </head>
 <body>
 <a class="skip-link" href="#collection">דלגו לתוכן</a>
-<div class="draft-tag">תצוגת עבודה — לא האתר הפעיל</div>
 
 <nav id="top-nav" class="top-nav">
   <a href="#home" class="smooth-link brand" aria-label="WanderWood"><span class="logo-mark" aria-hidden="true"><img class="logo-sketch" src="/logo-sketch.svg" alt=""><img class="logo-final" src="/favicon.png" alt=""></span><span class="brand-word">Wander<b>Wood</b></span></a>
@@ -370,7 +377,12 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     <div class="eyebrow">CUSTOM WORK</div><h2>הזמנה אישית</h2>
     <p class="section-intro" style="max-width:none;margin:14px 0 24px">חולמים על מוצר שלא קיים? זקוקים לצבע או גודל מסוימים או לפתרון אחסון ספציפי? השאירו פרטים ונחזור אליכם עם כל מה שיהיה לנו בראש.</p>
     <p class="font-semibold">איסוף מנתיבות, בני ברק ובית שמש, משלוחים בתוספת תשלום</p>
-    <div class="sketch-frame fit-frame mt-8" data-fit-frame="3"><img src="assets/process.webp" alt="מסקיצה למוצר" onerror="__ph(this,'assets/process.webp')"></div>
+    <div id="order-logo" class="order-logo-stage mt-8" aria-label="לוגו WanderWood מצויר בהדרגה">
+      <div class="order-logo-canvas">
+        <svg class="hero-logo-drawing" viewBox="0 0 128 128" role="img" aria-label="סקיצת הלוגו של WanderWood"></svg>
+        <img class="hero-logo-final" src="/favicon.svg" alt="הלוגו הסופי של WanderWood">
+      </div>
+    </div>
   </div>
 </div></section>
 
@@ -397,7 +409,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 
 <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
   <div class="modal-overlay absolute inset-0"></div>
-  <div class="relative w-full max-w-5xl p-4 md:p-6 z-10 modal-panel">
+  <div class="relative w-full max-w-5xl p-4 md:p-6 z-10 modal-panel fit-frame" data-fit-frame="4">
     <div class="flex items-center justify-between gap-3 mb-3"><h3 id="modal-title" class="modal-product-title"></h3><button id="close-modal" class="modal-close-btn" aria-label="סגור חלון">&times;</button></div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch modal-content-grid">
       <div>
@@ -1633,32 +1645,35 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   t.addEventListener('click',function(){var o=nav.classList.toggle('nav-open');t.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('nav-open');t.setAttribute('aria-expanded','false')})});
   /* touch devices: explicit button to reveal the photo (hover is not available) */
-  /* Fit the hand-drawn SVG frames to the actual image/form bounds. */
+  /* Fit FRAMEFORMS inner bounds (820x572 at 340,64) to each target element. */
   (function(){
     var targets=[
-      {id:'1',selector:'img',file:'FRAME1.svg'},
-      {id:'2',selector:'form',file:'FRAME2.svg'},
-      {id:'3',selector:'img',file:'FRAME3.svg'}
+      {id:'1',selector:'img'},
+      {id:'2',selector:'form'},
+      {id:'4',self:true}
     ];
     var inner={x:340,y:64,width:820,height:572,svgWidth:1500,svgHeight:700};
     function fit(item){
       var host=document.querySelector('[data-fit-frame="'+item.id+'"]');
-      var target=host&&host.querySelector(item.selector);
+      var target=host&&(item.self?host:host.querySelector(item.selector));
       if(!host||!target)return;
       var w=target.offsetWidth,h=target.offsetHeight;
       if(!w||!h)return;
       var sx=w/inner.width,sy=h/inner.height;
       host.style.setProperty('--fit-frame-width',(inner.svgWidth*sx)+'px');
       host.style.setProperty('--fit-frame-height',(inner.svgHeight*sy)+'px');
-      host.style.setProperty('--fit-frame-left',(target.offsetLeft-inner.x*sx)+'px');
-      host.style.setProperty('--fit-frame-top',(target.offsetTop-inner.y*sy)+'px');
-      host.style.setProperty('--fit-frame-image','url("assets/frames/'+item.file+'")');
+      host.style.setProperty('--fit-frame-left',((item.self?0:target.offsetLeft)-inner.x*sx)+'px');
+      host.style.setProperty('--fit-frame-top',((item.self?0:target.offsetTop)-inner.y*sy)+'px');
+      host.style.setProperty('--fit-frame-image','url("assets/frames/FRAMEFORMS.svg")');
     }
     var observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(function(){targets.forEach(fit)}):null;
     targets.forEach(function(item){
       var host=document.querySelector('[data-fit-frame="'+item.id+'"]');
-      var target=host&&host.querySelector(item.selector);
-      if(host&&target){fit(item);if(observer){observer.observe(host);observer.observe(target)}}
+      var target=host&&(item.self?host:host.querySelector(item.selector));
+      if(host&&target){
+        fit(item);
+        if(observer){observer.observe(host);if(target!==host)observer.observe(target)}
+      }
     });
     if(!observer)window.addEventListener('resize',function(){targets.forEach(fit)});
     window.addEventListener('load',function(){targets.forEach(fit)});
@@ -1702,29 +1717,59 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 })();
 </script>
 <script>
-/* Hero logo: each SVG path is drawn in document order, with progress bound to page scroll. */
+/* Scroll-driven logo drawing: sketch paths remain visible beneath the finished logo. */
 (function(){
-  const section=document.getElementById('home');
-  const drawing=document.querySelector('.hero-logo-drawing');
-  const finalLogo=document.querySelector('.hero-logo-final');
-  if(!section||!drawing||!finalLogo)return;
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduceMotion){finalLogo.style.opacity='1';return;}
-
   const source='logo-sketch%20.svg';
-  let paths=[],lengths=[],totalLength=0,ready=false,framePending=false;
-
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v){return Math.max(0,Math.min(1,v));}
-  function loadSketch(){
+
+  function bindLogo(section,drawing,finalLogo,isOrder){
+    if(!section||!drawing||!finalLogo)return;
+    let paths=[],lengths=[],totalLength=0,ready=false,framePending=false;
+
+    function progressFromScroll(){
+      const start=section.getBoundingClientRect().top+window.scrollY-(isOrder?window.innerHeight*.55:0);
+      const distance=isOrder
+        ? section.offsetHeight+window.innerHeight*.2
+        : Math.max(1,section.offsetHeight-window.innerHeight);
+      return clamp((window.scrollY-start)/Math.max(1,distance));
+    }
+    function update(){
+      framePending=false;
+      if(!ready)return;
+      if(reduceMotion){
+        paths.forEach(path=>path.style.strokeDashoffset='0');
+        drawing.style.opacity='.52';
+        finalLogo.style.opacity='1';
+        return;
+      }
+      const progress=progressFromScroll();
+      const drawWindow=.82;
+      const drawDistance=clamp(progress/drawWindow)*totalLength;
+      let consumed=0;
+      paths.forEach((path,index)=>{
+        const length=lengths[index];
+        const visible=clamp((drawDistance-consumed)/length);
+        path.style.strokeDashoffset=String(length*(1-visible));
+        consumed+=length;
+      });
+      const fade=clamp((progress-drawWindow)/(1-drawWindow));
+      drawing.style.opacity=String(1-fade*.48);
+      finalLogo.style.opacity=String(fade);
+    }
+    function requestUpdate(){
+      if(framePending)return;
+      framePending=true;
+      requestAnimationFrame(update);
+    }
     fetch(source).then(r=>{if(!r.ok)throw new Error('Sketch SVG unavailable');return r.text();})
       .then(markup=>{
         const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
         const sourceSvg=doc.documentElement;
-        const viewBox=sourceSvg.getAttribute('viewBox')||'0 0 128 128';
-        drawing.setAttribute('viewBox',viewBox);
+        drawing.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 128 128');
         const style=sourceSvg.querySelector('style');
         if(style)drawing.appendChild(document.importNode(style,true));
-        paths=Array.from(sourceSvg.querySelectorAll('path')).map(p=>document.importNode(p,true));
+        paths=Array.from(sourceSvg.querySelectorAll('path')).map(path=>document.importNode(path,true));
         paths.forEach(path=>{
           path.removeAttribute('id');
           path.style.fill='none';
@@ -1739,42 +1784,20 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
         totalLength=lengths.reduce((a,b)=>a+b,0);
         ready=totalLength>0;
         update();
-      }).catch(error=>{console.error('Hero logo animation:',error);drawing.style.display='none';finalLogo.style.opacity='1';});
+      }).catch(error=>{
+        console.error('Logo animation:',error);
+        drawing.style.display='none';
+        finalLogo.style.opacity='1';
+      });
+    if(!reduceMotion){
+      window.addEventListener('scroll',requestUpdate,{passive:true});
+      window.addEventListener('resize',requestUpdate,{passive:true});
+      window.addEventListener('pageshow',requestUpdate);
+    }
   }
 
-  function progressFromScroll(){
-    const start=section.getBoundingClientRect().top+window.scrollY;
-    const distance=Math.max(1,section.offsetHeight-window.innerHeight);
-    return clamp((window.scrollY-start)/distance);
-  }
-
-  function update(){
-    framePending=false;
-    if(!ready)return;
-    const progress=progressFromScroll();
-    const drawWindow=.82;
-    const drawDistance=clamp(progress/drawWindow)*totalLength;
-    let consumed=0;
-    paths.forEach((path,index)=>{
-      const length=lengths[index];
-      const visible=clamp((drawDistance-consumed)/length);
-      path.style.strokeDashoffset=String(length*(1-visible));
-      consumed+=length;
-    });
-    const fade=clamp((progress-drawWindow)/(1-drawWindow));
-    drawing.style.opacity=String(1-fade);
-    finalLogo.style.opacity=String(fade);
-  }
-
-  function requestUpdate(){
-    if(framePending)return;
-    framePending=true;
-    requestAnimationFrame(update);
-  }
-  loadSketch();
-  window.addEventListener('scroll',requestUpdate,{passive:true});
-  window.addEventListener('resize',requestUpdate,{passive:true});
-  window.addEventListener('pageshow',requestUpdate);
+  bindLogo(document.getElementById('home'),document.querySelector('#home .hero-logo-drawing'),document.querySelector('#home .hero-logo-final'),false);
+  bindLogo(document.getElementById('order-form'),document.querySelector('#order-logo .hero-logo-drawing'),document.querySelector('#order-logo .hero-logo-final'),true);
 })();
 </script>
 </body>
