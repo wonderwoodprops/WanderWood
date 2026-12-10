@@ -409,6 +409,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 </div></section>
 </main>
 
+<!-- SSR_PRODUCT_DATA -->
 <footer class="site-footer"><div class="wrap flex justify-between flex-wrap gap-4"><span class="brand"><span class="brand-word">Wander<b>Wood</b></span></span><span>הופכים חומרי גלם לרגעים בלתי נשכחים. © 2026 WanderWood Studio</span></div></footer>
 
 <!-- ===== modals (IDs required by the app script) ===== -->
@@ -484,8 +485,6 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
             item.classList.toggle('open');
         });
     });
-
-    const PRODUCTS_JSON_URL = '/api/products';
 
     const productCatalog = [];
     const orderState = new Map();
@@ -608,19 +607,18 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 
     async function loadCatalog() {
         try {
-            const response = await fetch(PRODUCTS_JSON_URL, { cache: 'no-store' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const items = await response.json();
-            const grid = document.getElementById('product-grid');
-            grid.innerHTML = '';
-
+            const dataElement = document.getElementById('ssr-product-data');
+            if (!dataElement) throw new Error('SSR product data is missing');
+            const items = JSON.parse(dataElement.textContent || '[]');
             const normalizedItems = Array.isArray(items) ? items : [];
+
+            productCatalog.length = 0;
             normalizedItems.forEach((item, index) => {
                 const name = (item?.name || '').toString().trim();
                 if (!name) return;
 
                 const product = {
-                    id: (item?.id || `p-${index}`).toString(),
+                    id: (item?.id || ('p-' + index)).toString(),
                     name,
                     description: (item?.description || '').toString().trim().replace(/\s\s+/g, '\n'),
                     price: Number(item?.price) || 0,
@@ -629,51 +627,20 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
                     availabilityLabel: (item?.availability_label || 'זמין במלאי').toString().trim() || 'זמין במלאי'
                 };
                 product.slug = slugifyProductName(item?.slug || product.name) || product.id;
-
                 productCatalog.push(product);
             });
 
-            if (!productCatalog.length) {
-                grid.innerHTML = '<div class="col-span-full text-center text-gray-500">לא נמצאו מוצרים כרגע.</div>';
-                return;
-            }
+            dataElement.remove();
+            if (!productCatalog.length) return;
 
-            grid.innerHTML = productCatalog.map((product, index) => {
-                const imagesHtml = product.images
-                    .map((url, i) => `<img src="${escapeHtml(url)}" class="gallery-img ${i === 0 ? 'active' : ''}" data-index="${i}" alt="${escapeHtml(product.name)}">`)
-                    .join('');
-                const dotsHtml = product.images.length > 1
-                    ? product.images.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}"></div>`).join('')
-                    : '';
-
-                return `
-                    <div class="wood-card p-4 cursor-pointer" data-product-index="${index}">
-                        <div class="gallery-container mb-5 open-product-modal cursor-pointer" data-product-index="${index}">
-                            ${imagesHtml}
-                            ${product.isAvailableNow ? `<span class="availability-ribbon">${escapeHtml(product.availabilityLabel)}</span>` : ''}
-                            <div class="dots-container">${dotsHtml}</div>
-                        </div>
-                        <h4 class="text-xl font-bold mb-1">${escapeHtml(product.name)}</h4>
-                                                <div class="flex justify-between items-center gap-3">
-                            <div class="flex flex-col items-start gap-1">
-                                <span class="text-xl font-bold text-[#3d2b1f]">₪${product.price}</span>
-                            </div>
-                            <div class="flex gap-2">
-                                <button class="open-product-modal bg-white border border-gray-300 px-3 py-2 rounded-lg text-sm hover:bg-gray-50 transition" data-product-index="${index}">פרטים</button>
-                                <button class="add-to-order bg-black text-white px-4 py-2 rounded-lg text-sm hover:bg-[#bc986a] transition" data-product-index="${index}">הוסף</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
+            // Keep the server-rendered cards intact; only attach client behavior.
             bindProductEvents();
             startGalleries();
             syncCatalogSelectionState();
             AOS.refresh();
             openProductFromUrl();
         } catch (error) {
-            console.error('שגיאה בטעינת הקטלוג:', error);
+            console.error('שגיאה באתחול הקטלוג:', error);
         }
     }
 
