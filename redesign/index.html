@@ -146,6 +146,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .order-logo-stage{position:relative;display:grid;place-items:center;min-height:clamp(280px,32vw,390px);margin-top:2rem}
 .order-logo-canvas{position:relative;width:min(100%,min(30vw,390px));aspect-ratio:1;isolation:isolate}
 .order-logo-canvas .hero-logo-final{opacity:1}
+.order-logo-canvas .order-logo-drawing{opacity:.52;z-index:2}
 @media(max-width:800px){
   #home.hero-logo-scroll{grid-template-columns:1fr;min-height:190vh;padding:105px 0 60px;gap:24px}
   .hero-logo-scroll>.hero-copy{position:relative;top:auto;margin-top:0;grid-row:2}
@@ -194,6 +195,8 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 .wood-card:hover{transform:translateY(-4px)}
 .wood-card h4,.modal-product-title{font-family:'Eldarg',var(--head)}
+.wood-card .text-xl.font-bold,.modal-price-pill,#testimonials-grid article>div:first-child>p:first-child{font-family:'Eldarg',var(--head)}
+.site-number{font-family:'Eldarg',var(--head)!important;font-variant-numeric:lining-nums}
 .photo-toggle{position:absolute;z-index:30;bottom:8px;inset-inline-start:8px;background:var(--paper2);border:1px solid var(--ink);padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}
 @media(hover:hover) and (pointer:fine){.photo-toggle{display:none}}
 .gallery-container{position:relative;width:100%;height:18rem;overflow:visible;background:transparent;border:0;border-radius:0}
@@ -387,8 +390,9 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     <div class="eyebrow">CUSTOM WORK</div><h2>הזמנה אישית</h2>
     <p class="section-intro" style="max-width:none;margin:14px 0 24px">חולמים על מוצר שלא קיים? זקוקים לצבע או גודל מסוימים או לפתרון אחסון ספציפי? השאירו פרטים ונחזור אליכם עם כל מה שיהיה לנו בראש.</p>
     <p class="font-semibold">איסוף מנתיבות, בני ברק ובית שמש, משלוחים בתוספת תשלום</p>
-    <div id="order-logo" class="order-logo-stage mt-8" aria-label="לוגו WanderWood מצויר בהדרגה">
+    <div id="order-logo" class="order-logo-stage mt-8" aria-label="לוגו WanderWood עם שכבת סקיצה">
       <div class="order-logo-canvas">
+        <svg class="hero-logo-drawing order-logo-drawing" viewBox="0 0 128 128" role="img" aria-label="סקיצת הלוגו של WanderWood"></svg>
         <img class="hero-logo-final" src="/favicon.svg" alt="הלוגו של WanderWood">
       </div>
     </div>
@@ -1654,25 +1658,25 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   t.addEventListener('click',function(){var o=nav.classList.toggle('nav-open');t.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('nav-open');t.setAttribute('aria-expanded','false')})});
   /* touch devices: explicit button to reveal the photo (hover is not available) */
-  /* Fit FRAMEFORMS inner bounds (820x572 at 340,64) to each target element. */
+  /* Fit the outer frame edge to the image/form edge; the lighter inner margin stays inside. */
   (function(){
     var targets=[
       {id:'1',selector:'img'},
       {id:'2',selector:'form'},
       {id:'4',self:true}
     ];
-    var inner={x:340,y:64,width:820,height:572,svgWidth:1500,svgHeight:700};
+    var outer={x:340,y:42,width:820,height:593,svgWidth:1500,svgHeight:700};
     function fit(item){
       var host=document.querySelector('[data-fit-frame="'+item.id+'"]');
       var target=host&&(item.self?host:host.querySelector(item.selector));
       if(!host||!target)return;
       var w=target.offsetWidth,h=target.offsetHeight;
       if(!w||!h)return;
-      var sx=w/inner.width,sy=h/inner.height;
-      host.style.setProperty('--fit-frame-width',(inner.svgWidth*sx)+'px');
-      host.style.setProperty('--fit-frame-height',(inner.svgHeight*sy)+'px');
-      host.style.setProperty('--fit-frame-left',((item.self?0:target.offsetLeft)-inner.x*sx)+'px');
-      host.style.setProperty('--fit-frame-top',((item.self?0:target.offsetTop)-inner.y*sy)+'px');
+      var sx=w/outer.width,sy=h/outer.height;
+      host.style.setProperty('--fit-frame-width',(outer.svgWidth*sx)+'px');
+      host.style.setProperty('--fit-frame-height',(outer.svgHeight*sy)+'px');
+      host.style.setProperty('--fit-frame-left',((item.self?0:target.offsetLeft)-outer.x*sx)+'px');
+      host.style.setProperty('--fit-frame-top',((item.self?0:target.offsetTop)-outer.y*sy)+'px');
       host.style.setProperty('--fit-frame-image','url("assets/frames/FRAMEFORMS.svg")');
     }
     var observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(function(){targets.forEach(fit)}):null;
@@ -1898,7 +1902,68 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     }
   }
 
+  /* The order-section logo keeps the original sketch visible as a static underlay. */
+  const orderDrawing=document.querySelector('#order-logo .order-logo-drawing');
+  if(orderDrawing){
+    fetch(source).then(r=>{if(!r.ok)throw new Error('Sketch SVG unavailable');return r.text();})
+      .then(markup=>{
+        const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
+        const sourceSvg=doc.documentElement;
+        orderDrawing.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 128 128');
+        const style=sourceSvg.querySelector('style');
+        if(style)orderDrawing.appendChild(document.importNode(style,true));
+        sourceSvg.querySelectorAll('path').forEach(path=>{
+          const copy=document.importNode(path,true);
+          copy.removeAttribute('id');
+          copy.style.fill='none';
+          orderDrawing.appendChild(copy);
+        });
+      }).catch(error=>{
+        console.error('Order logo sketch:',error);
+        orderDrawing.style.display='none';
+      });
+  }
+
   bindLogo(document.getElementById('home'),document.querySelector('#home .hero-logo-drawing'),document.querySelector('#home .hero-logo-final'),false);
+})();
+</script>
+<script>
+/* Apply heading typography to visible numerals throughout the site, excluding technical forms. */
+(function(){
+  const digitPattern=/[0-9٠-٩۰-۹]+/g;
+  const excluded='form,script,style,textarea,select,option,[contenteditable="true"],.site-number';
+  function wrapText(node){
+    if(!node||node.nodeType!==Node.TEXT_NODE||!digitPattern.test(node.nodeValue))return;
+    digitPattern.lastIndex=0;
+    const parent=node.parentElement;
+    if(!parent||parent.closest(excluded))return;
+    const parts=node.nodeValue.split(digitPattern);
+    const matches=node.nodeValue.match(digitPattern)||[];
+    if(!matches.length)return;
+    const fragment=document.createDocumentFragment();
+    parts.forEach((part,index)=>{
+      if(part)fragment.appendChild(document.createTextNode(part));
+      if(matches[index]){
+        const span=document.createElement('span');
+        span.className='site-number';
+        span.textContent=matches[index];
+        fragment.appendChild(span);
+      }
+    });
+    node.parentNode.replaceChild(fragment,node);
+  }
+  function scan(root){
+    if(!root)return;
+    if(root.nodeType===Node.TEXT_NODE){wrapText(root);return;}
+    if(root.nodeType!==Node.ELEMENT_NODE||root.closest(excluded))return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(wrapText);
+  }
+  scan(document.body);
+  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan)))
+    .observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
