@@ -283,6 +283,26 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   background-image:url("assets/dividers/divider-double%202.svg");
 }
 /* #collection ו-#faq נשארים עם המפריד הבסיסי */
+
+/* Final mobile viewport safeguards: keep the fixed navigation tied to the viewport
+   and prevent page-level horizontal scrolling on narrow touch screens. */
+html,body{max-width:100%;overflow-x:clip}
+.top-nav{box-sizing:border-box;left:0;right:0;width:auto;max-width:none}
+@media(max-width:800px){
+  .top-nav{position:fixed!important;inset:0 0 auto 0!important;width:auto!important;max-width:none!important;box-sizing:border-box!important;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:10px!important;padding:0 12px!important;overflow:visible!important}
+  .top-nav .brand{display:flex!important;flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 54px)!important;white-space:nowrap!important}
+  .top-nav .nav-toggle{display:inline-flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;margin-inline-start:auto!important}
+  .top-nav>.btn{display:none!important}
+  .top-nav .links{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;box-sizing:border-box!important}
+  .top-nav.nav-open .links{display:flex!important}
+}
+@media(max-width:360px){
+  .top-nav{padding:0 9px!important;gap:8px!important}
+  .top-nav .brand{font-size:1.12rem!important;gap:5px!important}
+  .top-nav .logo-mark{width:30px!important;height:30px!important}
+  .top-nav .nav-toggle{flex-basis:40px!important;width:40px!important;height:40px!important}
+}
+
 </style>
 </head>
 <body>
