@@ -97,13 +97,13 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .rounded-3xl,.rounded-2xl,.rounded-xl,.rounded-lg{border-radius:2px!important}
 
 /* nav */
-.top-nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(24px,calc((100% - var(--max))/2));min-height:78px;background:rgba(247,243,235,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);color:var(--ink);transition:box-shadow .3s,background .3s}
-.top-nav.scrolled{background:rgba(247,243,235,.97);box-shadow:0 6px 24px rgba(36,35,31,.08)}
+.top-nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(24px,calc((100% - var(--max))/2));min-height:78px;background:#e8d7ba;backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);color:var(--ink);transition:box-shadow .3s}
+.top-nav.scrolled{background:#e8d7ba;box-shadow:0 6px 24px rgba(36,35,31,.08)}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.8rem;font-weight:800;letter-spacing:-.05em;direction:ltr}
 .logo-mark{position:relative;width:40px;height:40px;flex:none}.logo-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .logo-sketch{opacity:calc(1 - var(--p))}.logo-final{opacity:var(--p)}
-.brand-word{color:rgb(36 35 31 / var(--p));-webkit-text-stroke:calc(1px * (1 - var(--p))) var(--ink);text-shadow:1.5px 1px 0 rgb(36 35 31 / calc((1 - var(--p)) * .35))}
-.brand-word b{font:inherit;color:rgb(188 152 106 / var(--p))}
+.brand-word{color:var(--ink);-webkit-text-stroke:0 transparent;text-shadow:none}
+.brand-word b{font:inherit;color:var(--accent)}
 .site-footer .brand{--p:1}
 .links{display:flex;gap:28px;font-weight:600}.links a{padding:8px 0;border-bottom:1px solid transparent}.links a:hover{border-color:var(--accent)}
 .nav-toggle{display:none;border:1px solid var(--ink);width:44px;height:44px;background:none;align-items:center;justify-content:center}
@@ -145,6 +145,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .hero-logo-drawing path{fill:none;stroke:#24231f;stroke-linecap:round;stroke-linejoin:round}
 .order-logo-stage{position:relative;display:grid;place-items:center;min-height:clamp(280px,32vw,390px);margin-top:2rem}
 .order-logo-canvas{position:relative;width:min(100%,min(30vw,390px));aspect-ratio:1;isolation:isolate}
+.order-logo-canvas .hero-logo-final{opacity:1}
 @media(max-width:800px){
   #home.hero-logo-scroll{grid-template-columns:1fr;min-height:190vh;padding:105px 0 60px;gap:24px}
   .hero-logo-scroll>.hero-copy{position:relative;top:auto;margin-top:0;grid-row:2}
@@ -171,11 +172,20 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .value{border-top:1px solid var(--ink);padding:16px 0}.value b{display:block;margin-bottom:6px}.value span{color:var(--muted)}
 .contact-box{background:var(--paper2);padding:clamp(26px,4vw,44px);position:relative;isolation:isolate}
 .contact-box:before{background-image:url(assets/frames/card-frame-04.svg)}
+.contact-box.fit-frame:before{background-image:var(--fit-frame-image)}
 @media(max-width:800px){.features,.split,.values{grid-template-columns:1fr}.section-head{display:block}.section{padding:58px 0}}
 
 /* product cards (classes produced by the existing JS / SSR) */
-.wood-card{background-color:#f7efdf!important;border:0!important;border-radius:0!important;padding:24px 22px 22px!important;transition:transform .3s;position:relative;isolation:isolate}
-.wood-card:before{inset:auto;width:var(--card-frame-width,182.9268%);height:var(--card-frame-height,122.3776%);left:var(--card-frame-left,-41.4634%);top:var(--card-frame-top,-11.1888%);transform:none;z-index:20;pointer-events:none;background-image:var(--card-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.wood-card{background-color:transparent!important;border:0!important;border-radius:0!important;padding:0!important;transition:transform .3s;position:relative;isolation:isolate}
+.wood-card:before{display:none}
+.wood-card>.card-content-reveal{position:relative;z-index:1;min-height:100%;padding:24px 22px 22px;background:#f7efdf;clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+.wood-card>.card-frame-draw{position:absolute;left:var(--card-frame-left,-41.4634%);top:var(--card-frame-top,-11.1888%);width:var(--card-frame-width,182.9268%);height:var(--card-frame-height,122.3776%);z-index:20;overflow:visible;pointer-events:none}
+.wood-card.card-brush-in>.card-content-reveal{animation:card-brush-reveal .62s cubic-bezier(.2,.72,.25,1) forwards}
+@keyframes card-brush-reveal{
+  from{clip-path:polygon(0 0,1.4% 0,.3% 12%,1.8% 23%,.2% 35%,1.4% 48%,.1% 62%,1.6% 75%,.2% 88%,1.3% 100%,0 100%)}
+  to{clip-path:polygon(0 0,100% 0,98.7% 12%,100% 23%,98.8% 35%,100% 48%,98.6% 62%,100% 75%,98.8% 88%,100% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:reduce){.wood-card>.card-content-reveal{clip-path:none!important;animation:none!important}}
 .wood-card>*{position:relative;z-index:1}
 
 
@@ -183,7 +193,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 
 .wood-card:hover{transform:translateY(-4px)}
-.wood-card h4{font-family:var(--head)}
+.wood-card h4,.modal-product-title{font-family:'Eldarg',var(--head)}
 .photo-toggle{position:absolute;z-index:30;bottom:8px;inset-inline-start:8px;background:var(--paper2);border:1px solid var(--ink);padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}
 @media(hover:hover) and (pointer:fine){.photo-toggle{display:none}}
 .gallery-container{position:relative;width:100%;height:18rem;overflow:visible;background:transparent;border:0;border-radius:0}
@@ -379,8 +389,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     <p class="font-semibold">איסוף מנתיבות, בני ברק ובית שמש, משלוחים בתוספת תשלום</p>
     <div id="order-logo" class="order-logo-stage mt-8" aria-label="לוגו WanderWood מצויר בהדרגה">
       <div class="order-logo-canvas">
-        <svg class="hero-logo-drawing" viewBox="0 0 128 128" role="img" aria-label="סקיצת הלוגו של WanderWood"></svg>
-        <img class="hero-logo-final" src="/favicon.svg" alt="הלוגו הסופי של WanderWood">
+        <img class="hero-logo-final" src="/favicon.svg" alt="הלוגו של WanderWood">
       </div>
     </div>
   </div>
@@ -634,7 +643,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
                     : '';
 
                 return `
-                    <div class="wood-card p-4 cursor-pointer" data-aos="zoom-in" data-product-index="${index}">
+                    <div class="wood-card p-4 cursor-pointer" data-product-index="${index}">
                         <div class="gallery-container mb-5 open-product-modal cursor-pointer" data-product-index="${index}">
                             ${imagesHtml}
                             ${product.isAvailableNow ? `<span class="availability-ribbon">${escapeHtml(product.availabilityLabel)}</span>` : ''}
@@ -1693,6 +1702,98 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
     entries.forEach(function(entry){setCardFrame(entry.target)});
   }):null;
   var cardFrames=[1,2,3,4];
+  var cardFrameMarkup={};
+  var reducedCardMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loadCardFrame(frameNo){
+    if(!cardFrameMarkup[frameNo]){
+      cardFrameMarkup[frameNo]=fetch('assets/frames/FRAME'+frameNo+'.svg')
+        .then(function(response){if(!response.ok)throw new Error('Frame SVG unavailable');return response.text()});
+    }
+    return cardFrameMarkup[frameNo];
+  }
+  function drawCardFrame(card){
+    if(card.dataset.frameDrawn==='1')return;
+    card.dataset.frameDrawn='1';
+    var paths=card._cardFramePaths||[];
+    if(!paths.length){card.classList.add('card-brush-in');return}
+    if(reducedCardMotion){
+      paths.forEach(function(path){path.style.strokeDashoffset='0'});
+      card.classList.add('card-brush-in');
+      return;
+    }
+    var lengths=paths.map(function(path){return Number(path.dataset.drawLength)||0});
+    var total=lengths.reduce(function(a,b){return a+b},0);
+    if(!total){card.classList.add('card-brush-in');return}
+    var duration=480,start=performance.now();
+    function step(now){
+      var distance=Math.min(1,(now-start)/duration)*total,consumed=0;
+      paths.forEach(function(path,index){
+        var length=lengths[index];
+        var visible=Math.max(0,Math.min(1,(distance-consumed)/length));
+        path.style.strokeDashoffset=String(length*(1-visible));
+        consumed+=length;
+      });
+      if(distance<total)requestAnimationFrame(step);
+      else{
+        paths.forEach(function(path){path.style.strokeDashoffset='0'});
+        card.classList.add('card-brush-in');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  var cardRevealObserver=typeof IntersectionObserver!=='undefined'
+    ?new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          cardRevealObserver.unobserve(entry.target);
+          drawCardFrame(entry.target);
+        }
+      });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.04})
+    :null;
+  function prepareCardReveal(card,index){
+    if(card.dataset.cardRevealReady==='1')return;
+    card.dataset.cardRevealReady='1';
+    var content=document.createElement('div');
+    content.className='card-content-reveal';
+    while(card.firstChild)content.appendChild(card.firstChild);
+    card.appendChild(content);
+    var frameNo=cardFrames[index%cardFrames.length];
+    loadCardFrame(frameNo).then(function(markup){
+      if(!card.isConnected)return;
+      var doc=new DOMParser().parseFromString(markup,'image/svg+xml');
+      var source=doc.documentElement;
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox',source.getAttribute('viewBox')||'0 0 1500 700');
+      svg.setAttribute('preserveAspectRatio','none');
+      svg.setAttribute('class','card-frame-draw');
+      var style=source.querySelector('style');
+      if(style)svg.appendChild(document.importNode(style,true));
+      var layer=source.querySelector('g');
+      if(layer)svg.appendChild(document.importNode(layer,true));
+      else Array.from(source.children).forEach(function(node){
+        if(node.tagName.toLowerCase()!=='style')svg.appendChild(document.importNode(node,true));
+      });
+      var paths=Array.from(svg.querySelectorAll('path'));
+      paths.forEach(function(path){
+        try{
+          var length=path.getTotalLength();
+          path.style.fill='none';
+          path.style.strokeDasharray=length+' '+length;
+          path.style.strokeDashoffset=length;
+          path.dataset.drawLength=String(length);
+        }catch(error){path.dataset.drawLength='0'}
+      });
+      card._cardFramePaths=paths;
+      card.appendChild(svg);
+      setCardFrame(card);
+      if(cardRevealObserver)cardRevealObserver.observe(card);
+      else drawCardFrame(card);
+    }).catch(function(error){
+      console.warn('Card frame animation unavailable:',error);
+      card.classList.add('card-brush-in');
+    });
+  }
   function fitCardFrame(c,index){
     c.style.setProperty('--card-frame-image','url("assets/frames/FRAME'+cardFrames[index%cardFrames.length]+'.svg")');
     setCardFrame(c);
@@ -1701,6 +1802,7 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   if(!frameObserver)window.addEventListener('resize',function(){grid.querySelectorAll('.wood-card').forEach(setCardFrame)});
   function addToggles(){grid.querySelectorAll('.wood-card').forEach(function(c,index){
     fitCardFrame(c,index);
+    prepareCardReveal(c,index);
     if(c.querySelector('.photo-toggle'))return;var g=c.querySelector('.gallery-container');
     if(!g||g.querySelectorAll('.gallery-img').length<2)return;
     var b=document.createElement('button');b.type='button';b.className='photo-toggle';b.textContent='צילום';b.setAttribute('aria-pressed','false');
@@ -1797,7 +1899,6 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
   }
 
   bindLogo(document.getElementById('home'),document.querySelector('#home .hero-logo-drawing'),document.querySelector('#home .hero-logo-final'),false);
-  bindLogo(document.getElementById('order-form'),document.querySelector('#order-logo .hero-logo-drawing'),document.querySelector('#order-logo .hero-logo-final'),true);
 })();
 </script>
 </body>
