@@ -259,7 +259,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:1rem 1.1rem;text-align:right;font-weight:700}
 .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s}
 .faq-answer p{font-weight:300}
-.faq-item.open .faq-answer{max-height:180px}
+.faq-item.open .faq-answer{max-height:var(--faq-open-height,1200px)}
 .faq-plus{transition:transform .25s;color:var(--accent)}.faq-item.open .faq-plus{transform:rotate(45deg)}
 
 footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:var(--muted)}
@@ -303,6 +303,15 @@ html,body{max-width:100%;overflow-x:clip}
   .top-nav .nav-toggle{flex-basis:40px!important;width:40px!important;height:40px!important}
 }
 
+/* Mobile hero: show the finished logo immediately instead of waiting for scroll. */
+@media(max-width:800px){
+  #home.hero-logo-scroll{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;min-height:0!important;padding-top:88px!important;gap:18px!important}
+  #home .hero-logo-stage{display:grid!important;grid-row:1!important;position:relative!important;inset:auto!important;visibility:visible!important;opacity:1!important;margin:0 auto!important;width:100%!important}
+  #home .hero-logo-canvas{display:block!important;position:relative!important;width:min(72vw,280px)!important;max-width:100%!important;aspect-ratio:1!important;margin:0 auto!important}
+  #home .hero-logo-final{display:block!important;visibility:visible!important;opacity:1!important;z-index:1!important}
+  #home .hero-logo-drawing{display:block!important;visibility:visible!important;opacity:.52!important;z-index:2!important}
+  #home>.hero-copy{grid-row:2!important;position:relative!important;inset:auto!important;margin:0!important}
+}
 </style>
 </head>
 <body>
@@ -508,9 +517,18 @@ html,body{max-width:100%;overflow-x:clip}
 
     document.querySelectorAll('#faq-list .faq-item').forEach((item) => {
         const btn = item.querySelector('.faq-question');
-        btn?.addEventListener('click', () => {
+        const answer = item.querySelector('.faq-answer');
+        if (!btn || !answer) return;
+        const syncAnswerHeight = () => {
+            answer.style.maxHeight = item.classList.contains('open') ? answer.scrollHeight + 'px' : '0px';
+            btn.setAttribute('aria-expanded', String(item.classList.contains('open')));
+        };
+        btn.addEventListener('click', () => {
             item.classList.toggle('open');
+            syncAnswerHeight();
         });
+        window.addEventListener('resize', syncAnswerHeight, { passive: true });
+        syncAnswerHeight();
     });
 
     const productCatalog = [];
