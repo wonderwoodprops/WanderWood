@@ -49,7 +49,7 @@ function displayImages(raw, origin) {
 
 async function getProducts(env, origin) {
   const { results = [] } = await env.DB.prepare(
-    "SELECT id, slug, name, price, description, images_json, is_available_now, availability_label FROM products WHERE is_active = 1 ORDER BY sort_order ASC, name ASC"
+    "SELECT id, slug, name, price, description, images_json, illustration_image, realistic_image, is_available_now, availability_label FROM products WHERE is_active = 1 ORDER BY sort_order ASC, name ASC"
   ).all();
   return results.map((row) => ({
     id: row.id,
@@ -58,6 +58,8 @@ async function getProducts(env, origin) {
     price: Number(row.price) || 0,
     description: row.description || "",
     images: displayImages(row.images_json, origin),
+    illustration_image: row.illustration_image ? publicCatalogImageUrl(row.illustration_image, origin) : "",
+    realistic_image: row.realistic_image ? publicCatalogImageUrl(row.realistic_image, origin) : "",
     is_available_now: Boolean(row.is_available_now),
     availability_label: row.availability_label || "זמין במלאי"
   }));
@@ -77,19 +79,24 @@ async function getTestimonials(env, origin) {
 }
 
 function renderProductCard(product, index) {
-  const images = product.images.length ? product.images : ["https://placehold.co/600x400?text=WanderWood"];
-  const imageHtml = images.map((url, i) =>
-    `<img src="${escapeHtml(url)}" class="gallery-img ${i === 0 ? "active" : ""}" data-index="${i}" alt="${escapeHtml(product.name)}">`
-  ).join("");
-  const dots = images.length > 1
-    ? images.map((_, i) => `<div class="dot ${i === 0 ? "active" : ""}"></div>`).join("")
-    : "";
+  const illustration = product.illustration_image || "";
+  const realistic = product.realistic_image || "";
+  const placeholder = "https://placehold.co/600x400?text=WanderWood";
+  let imageHtml = "";
+  if (illustration && realistic) {
+    imageHtml = `<img src="${escapeHtml(illustration)}" class="card-art-image card-illustration" alt="${escapeHtml(product.name)} – איור"><img src="${escapeHtml(realistic)}" class="card-art-image card-realistic" alt="${escapeHtml(product.name)} – צילום">`;
+  } else if (realistic) {
+    imageHtml = `<img src="${escapeHtml(realistic)}" class="card-art-image card-realistic card-only-image" alt="${escapeHtml(product.name)}">`;
+  } else if (illustration) {
+    imageHtml = `<img src="${escapeHtml(illustration)}" class="card-art-image card-illustration card-only-image" alt="${escapeHtml(product.name)}">`;
+  } else {
+    imageHtml = `<img src="${placeholder}" class="card-art-image card-only-image" alt="${escapeHtml(product.name)}">`;
+  }
   return `
     <div class="wood-card p-4 cursor-pointer" data-aos="zoom-in" data-product-index="${index}">
-      <div class="gallery-container mb-5 open-product-modal cursor-pointer" data-product-index="${index}">
+      <div class="gallery-container mb-5 open-product-modal cursor-pointer ${illustration && realistic ? "dual-artwork" : ""}" data-product-index="${index}">
         ${imageHtml}
         ${product.is_available_now ? `<span class="availability-ribbon">${escapeHtml(product.availability_label || "זמין במלאי")}</span>` : ""}
-        <div class="dots-container">${dots}</div>
       </div>
       <h4 class="text-xl font-bold mb-1">${escapeHtml(product.name)}</h4>
       <div class="flex justify-between items-center gap-3">
@@ -366,8 +373,8 @@ function parseImageList(value) {
 }
 
 async function adminListProducts(env, origin) {
-  const { results = [] } = await env.DB.prepare("SELECT id, slug, name, price, description, images_json, sort_order, is_active, is_available_now, availability_label FROM products ORDER BY sort_order ASC, name ASC").all();
-  return results.map((row) => ({ ...row, price: Number(row.price) || 0, images: displayImages(row.images_json, origin), is_active: Boolean(row.is_active), is_available_now: Boolean(row.is_available_now), availability_label: row.availability_label || "זמין במלאי" }));
+  const { results = [] } = await env.DB.prepare("SELECT id, slug, name, price, description, images_json, illustration_image, realistic_image, sort_order, is_active, is_available_now, availability_label FROM products ORDER BY sort_order ASC, name ASC").all();
+  return results.map((row) => ({ ...row, price: Number(row.price) || 0, images: displayImages(row.images_json, origin), illustration_image: row.illustration_image ? publicCatalogImageUrl(row.illustration_image, origin) : "", realistic_image: row.realistic_image ? publicCatalogImageUrl(row.realistic_image, origin) : "", is_active: Boolean(row.is_active), is_available_now: Boolean(row.is_available_now), availability_label: row.availability_label || "זמין במלאי" }));
 }
 
 async function adminSaveProduct(request, env, id = null) {
@@ -376,6 +383,8 @@ async function adminSaveProduct(request, env, id = null) {
   const price = Number(data.price);
   if (!name || name.length > 180 || !Number.isFinite(price) || price < 0 || price > 10000000) return json({ ok: false, error: "יש להזין שם מוצר ומחיר תקין." }, 400);
   const images = parseImageList(data.images);
+  const illustrationImage = parseImageList([data.illustration_image])[0] || "";
+  const realisticImage = parseImageList([data.realistic_image])[0] || "";
   const description = String(data.description || "").trim().slice(0, 5000);
   const active = data.is_active === false || data.is_active === 0 ? 0 : 1;
   const availableNow = data.is_available_now === true || data.is_available_now === 1 ? 1 : 0;
@@ -384,13 +393,13 @@ async function adminSaveProduct(request, env, id = null) {
     const existing = await env.DB.prepare("SELECT id, name, slug FROM products WHERE id = ?").bind(id).first();
     if (!existing) return json({ ok: false, error: "המוצר לא נמצא." }, 404);
     const slug = existing.name === name ? existing.slug : adminSlug(name, id);
-    await env.DB.prepare("UPDATE products SET name=?, slug=?, price=?, description=?, images_json=?, is_active=?, is_available_now=?, availability_label=?, updated_at=CURRENT_TIMESTAMP WHERE id=?")
-      .bind(name, slug, Math.round(price), description, JSON.stringify(images), active, availableNow, availabilityLabel, id).run();
+    await env.DB.prepare("UPDATE products SET name=?, slug=?, price=?, description=?, images_json=?, illustration_image=?, realistic_image=?, is_active=?, is_available_now=?, availability_label=?, updated_at=CURRENT_TIMESTAMP WHERE id=?")
+      .bind(name, slug, Math.round(price), description, JSON.stringify(images), illustrationImage, realisticImage, active, availableNow, availabilityLabel, id).run();
   } else {
     const newId = crypto.randomUUID();
     const orderRow = await env.DB.prepare("SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM products").first();
-    await env.DB.prepare("INSERT INTO products (id, slug, name, price, description, images_json, sort_order, is_active, is_available_now, availability_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(newId, adminSlug(name, newId), name, Math.round(price), description, JSON.stringify(images), Number(orderRow?.next_order || 1), active, availableNow, availabilityLabel).run();
+    await env.DB.prepare("INSERT INTO products (id, slug, name, price, description, images_json, illustration_image, realistic_image, sort_order, is_active, is_available_now, availability_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(newId, adminSlug(name, newId), name, Math.round(price), description, JSON.stringify(images), illustrationImage, realisticImage, Number(orderRow?.next_order || 1), active, availableNow, availabilityLabel).run();
     id = newId;
   }
   return json({ ok: true, id });
