@@ -312,19 +312,21 @@ html,body{max-width:100%;overflow-x:clip}
   #home .hero-logo-drawing{display:block!important;visibility:visible!important;opacity:.52!important;z-index:2!important}
   #home>.hero-copy{grid-row:2!important;position:relative!important;inset:auto!important;margin:0!important}
 }
-/* Product card image pair: illustration by default, realistic photo fades in on hover. */
-.gallery-container .gallery-img.card-illustration,
-.gallery-container .gallery-img.card-realistic{
-  opacity:0!important;clip-path:none!important;transition:opacity .22s ease!important;z-index:2!important;
+/* Product card artwork: illustration by default, realistic photo fades in on hover.
+   The server renders these as card-art-image (not the legacy gallery-img class). */
+.gallery-container .card-art-image{
+  position:absolute;inset:13% 11%;width:78%;height:74%;object-fit:contain;
+  display:block;opacity:1;transition:opacity .22s ease;z-index:1;
 }
-.gallery-container .gallery-img.card-illustration{opacity:1!important;z-index:1!important}
-.gallery-container .gallery-img.card-realistic{z-index:2!important}
+.gallery-container .card-art-image.card-illustration{opacity:1;z-index:1}
+.gallery-container .card-art-image.card-realistic{opacity:0;z-index:2}
+.gallery-container .card-art-image.card-only-image{opacity:1;z-index:1}
 @media(hover:hover) and (pointer:fine){
-  .wood-card:hover .gallery-container .gallery-img.card-realistic{opacity:1!important}
-  .wood-card:hover .gallery-container .gallery-img.card-illustration{opacity:0!important}
+  .wood-card:hover .gallery-container .card-art-image.card-realistic:not(.card-only-image){opacity:1}
+  .wood-card:hover .gallery-container .card-art-image.card-illustration:not(.card-only-image){opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .gallery-container .gallery-img.card-illustration,.gallery-container .gallery-img.card-realistic{transition:none!important}
+  .gallery-container .card-art-image{transition:none}
 }
 </style>
 </head>
