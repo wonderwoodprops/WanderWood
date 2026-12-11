@@ -312,6 +312,20 @@ html,body{max-width:100%;overflow-x:clip}
   #home .hero-logo-drawing{display:block!important;visibility:visible!important;opacity:.52!important;z-index:2!important}
   #home>.hero-copy{grid-row:2!important;position:relative!important;inset:auto!important;margin:0!important}
 }
+/* Product card image pair: illustration by default, realistic photo fades in on hover. */
+.gallery-container .gallery-img.card-illustration,
+.gallery-container .gallery-img.card-realistic{
+  opacity:0!important;clip-path:none!important;transition:opacity .22s ease!important;z-index:2!important;
+}
+.gallery-container .gallery-img.card-illustration{opacity:1!important;z-index:1!important}
+.gallery-container .gallery-img.card-realistic{z-index:2!important}
+@media(hover:hover) and (pointer:fine){
+  .wood-card:hover .gallery-container .gallery-img.card-realistic{opacity:1!important}
+  .wood-card:hover .gallery-container .gallery-img.card-illustration{opacity:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery-container .gallery-img.card-illustration,.gallery-container .gallery-img.card-realistic{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -1830,7 +1844,7 @@ html,body{max-width:100%;overflow-x:clip}
     fitCardFrame(c,index);
     prepareCardReveal(c,index);
     if(c.querySelector('.photo-toggle'))return;var g=c.querySelector('.gallery-container');
-    if(!g||g.querySelectorAll('.gallery-img').length<2)return;
+    if(!g||g.querySelector('.card-illustration, .card-realistic')||g.querySelectorAll('.gallery-img').length<2)return;
     var b=document.createElement('button');b.type='button';b.className='photo-toggle';b.textContent='צילום';b.setAttribute('aria-pressed','false');
     b.addEventListener('click',function(e){e.stopPropagation();var on=c.classList.toggle('show-photo');b.setAttribute('aria-pressed',on);b.textContent=on?'איור':'צילום'});
     g.appendChild(b)})}
