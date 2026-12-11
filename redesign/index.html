@@ -67,8 +67,8 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
         #testimonials-grid article > p,
         #testimonials-grid article > p span {
             font-family: 'FtPilKahol', 'IBM Plex Sans Hebrew', sans-serif;
-            font-size: 1.9435rem;
-            font-weight: 600;
+            font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+            font-weight: 400;
             line-height: 1.75;
             letter-spacing: 0.011em;
         }
@@ -76,15 +76,15 @@ function __ph(img,name){var f=img.closest('.sketch-frame');if(document.querySele
         /* המלצות: טקסט הלקוחה קטן וקל יותר מהטקסטים התיאוריים באתר. */
         #testimonials-grid article > p,
         #testimonials-grid article > p span {
-            font-size: 1.36045rem;
-            font-weight: 300;
+            font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+            font-weight: 400;
         }
         .modal-description {
-            font-size: 1.36045rem;
-            font-weight: 300;
+            font-size: clamp(1.15rem, 1.35vw, 1.35rem);
+            font-weight: 400;
         }
 
-:root{--paper:#f2e8d8;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:#8a653f;--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
+:root{--paper:#f2e8d8;--paper2:#fffdf8;--ink:#24231f;--muted:#6b675e;--accent:#a57d4d;--accent-ink:var(--accent);--hair:rgba(44,41,35,.28);--max:1240px;--head:"IBM Plex Sans Hebrew",Assistant,Arial,sans-serif;--p:1}
 html.js .top-nav{--p:0}
 h1,h2,h3,h4,h5,h6{font-family:'Eldarg',var(--head);letter-spacing:.01em}
 .brand{font-family:var(--head)}
@@ -2006,3 +2006,30 @@ html,body{max-width:100%;overflow-x:clip}
 </script>
 </body>
 </html>
+
+
+/* Unified visual palette and typography */
+:root{
+  --paper:#f2e8d8;
+  --paper2:#fffdf8;
+  --ink:#24231f;
+  --muted:#6b675e;
+  --accent:#a57d4d;
+  --accent-ink:var(--accent);
+}
+.top-nav,.top-nav.scrolled{background:var(--paper)}
+.wood-card>.card-content-reveal{background:var(--paper2)}
+/* Older utility colors are mapped to the same small palette without changing markup behavior. */
+.text-\\[\\#8a653f\\],.text-\\[\\#bc986a\\]{color:var(--accent)!important}
+.text-\\[\\#3d2b1f\\],.text-\\[\\#5a4331\\]{color:var(--ink)!important}
+.bg-\\[\\#bc986a\\]{background-color:var(--accent)!important}
+.border-\\[\\#efe2d3\\],.border-\\[\\#eee2d4\\],.border-\\[\\#ecdcc8\\]{border-color:var(--hair)!important}
+.text-red-700,.text-red-600,.remove-btn{color:var(--accent)!important}
+.remove-btn{border-color:var(--accent)!important}
+/* Handwriting is always rendered at its natural thin weight and one consistent size. */
+.lead,.section-intro,.modal-description,.faq-answer p,.story-card p,.feature-card p,
+.about-copy p,#testimonials-grid article>p,#testimonials-grid article>p span{
+  font-family:'FtPilKahol','IBM Plex Sans Hebrew',sans-serif;
+  font-size:clamp(1.15rem,1.35vw,1.35rem)!important;
+  font-weight:400!important;
+}
