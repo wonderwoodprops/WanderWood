@@ -1,13 +1,14 @@
 <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 80" width="1000" height="80">
 	<style>
-		.s0 { opacity: .72;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.1 } 
-		.s1 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.1 } 
-		.s2 { opacity: .55;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
-		.s3 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7;stroke-dasharray: 8,5,2,5.999999999999999 } 
-		.s4 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
-		.s5 { opacity: .45;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: .8 } 
-		.s6 { opacity: .28;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.2 } 
-		.s7 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1.2 } 
+		* { vector-effect: non-scaling-stroke; stroke-width: 1; }
+		.s0 { opacity: .72;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s1 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s2 { opacity: .55;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s3 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1;stroke-dasharray: 8,5,2,5.999999999999999 } 
+		.s4 { opacity: .58;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s5 { opacity: .45;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s6 { opacity: .28;fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
+		.s7 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round;stroke-width: 1} 
 		.s8 { fill: none;stroke: #171614;stroke-linecap: round;stroke-linejoin: round } 
 	</style>
 	<g>
