@@ -136,11 +136,11 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .about-image-stack{position:relative;width:100%;line-height:0;overflow:visible;--wipe-duration:950ms}
 .about-image-stack .about-photo{position:relative;z-index:1;display:block;width:100%;height:auto;clip-path:inset(0 0 0 100%);transition:clip-path var(--wipe-duration) cubic-bezier(.22,.7,.2,1)}
 .about-image-stack .about-sketch{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:fill;opacity:1;pointer-events:none;transition:opacity 180ms linear}
-.about-image-stack:after{content:"";position:absolute;z-index:3;top:-3%;bottom:-3%;right:100%;width:4px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 35%,#24231f 65%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.35));transform:translateX(50%);transition:right var(--wipe-duration) cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
+.about-image-stack:after{content:"";position:absolute;z-index:3;top:-3%;bottom:-3%;right:0;width:4px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 35%,#24231f 65%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.35));transform:translateX(50%);transition:right var(--wipe-duration) cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
 .about-image-stack.photo-revealed .about-photo{clip-path:inset(0 0 0 0)}
 .about-image-stack.photo-revealed .about-sketch{opacity:0}
-.about-image-stack.photo-revealed:after{right:0;opacity:1}
-@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo,.about-image-stack .about-sketch,.about-image-stack:after{transition:none}.about-image-stack .about-photo{clip-path:none}.about-image-stack .about-sketch{opacity:1}.about-image-stack:after{display:none}}
+.about-image-stack.photo-revealed:after{right:100%;opacity:1}
+@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo,.about-image-stack .about-sketch,.about-image-stack:after{transition:none}.about-image-stack:after{display:none}}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
 
 /* Scroll-driven hero logo: drawing and final mark share one fixed SVG coordinate system. */
@@ -2039,21 +2039,22 @@ html,body{max-width:100%;overflow-x:clip}
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let returnTimer=null,lastScroll=window.scrollY||0,scrollDistance=0,resetScrollTimer=null;
   const HOLD_MS=3000;
+  function hide(){
+    clearTimeout(returnTimer);
+    returnTimer=null;
+    stack.classList.remove('photo-revealed');
+  }
+  function scheduleHide(){
+    clearTimeout(returnTimer);
+    returnTimer=setTimeout(hide,HOLD_MS);
+  }
   function reveal(){
     if(reduceMotion)return;
     stack.classList.add('photo-revealed');
-    clearTimeout(returnTimer);
-    returnTimer=setTimeout(hide,HOLD_MS);
-  }
-  function hide(){
-    clearTimeout(returnTimer);
-    stack.classList.remove('photo-revealed');
+    scheduleHide();
   }
   stack.addEventListener('mouseenter',reveal);
-  stack.addEventListener('mouseleave',function(){
-    clearTimeout(returnTimer);
-    returnTimer=setTimeout(hide,HOLD_MS);
-  });
+  stack.addEventListener('mouseleave',scheduleHide);
   window.addEventListener('scroll',function(){
     const current=window.scrollY||0;
     scrollDistance+=Math.abs(current-lastScroll);
@@ -2067,6 +2068,8 @@ html,body{max-width:100%;overflow-x:clip}
     clearTimeout(resetScrollTimer);
     resetScrollTimer=setTimeout(function(){scrollDistance=0},180);
   },{passive:true});
+  /* Start from the sketch even if the page was restored from a previous state. */
+  hide();
 })();
 </script>
 </body>
