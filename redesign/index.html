@@ -133,6 +133,11 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .fit-frame:before{content:"";position:absolute;inset:auto;width:var(--fit-frame-width,100%);height:var(--fit-frame-height,100%);left:var(--fit-frame-left,0);top:var(--fit-frame-top,0);z-index:-1;pointer-events:none;background-image:var(--fit-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none}
 .fit-frame{position:relative;isolation:isolate}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
+.about-image-stack{position:relative;width:100%;line-height:0}
+.about-image-stack .about-photo{position:relative;width:100%;height:auto}
+.about-image-stack .about-sketch{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;pointer-events:none;animation:about-sketch-crossfade 8s ease-in-out infinite}
+@keyframes about-sketch-crossfade{0%,100%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.about-image-stack .about-sketch{animation:none;opacity:0}}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
 
 /* Scroll-driven hero logo: drawing and final mark share one fixed SVG coordinate system. */
@@ -397,7 +402,7 @@ html,body{max-width:100%;overflow-x:clip}
 </div></section>
 
 <section id="work" class="section"><div class="wrap split">
-  <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><img src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"></div>
+  <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><div class="about-image-stack"><img class="about-photo" src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"><img class="about-sketch" src="assets/%D7%A1%D7%A7%D7%99%D7%A6%D7%94%20%D7%A6%D7%A2%D7%A6%D7%95%D7%A2.webp" alt="" aria-hidden="true"></div></div>
   <div>
     <div class="eyebrow">MADE FOR YOUR WORK</div><h2>יותר נוח לעבוד. קל יותר ליצור.</h2>
     <p class="font-semibold" style="color:var(--accent-ink);font-size:1.2rem;margin-top:12px">אביזרים שמתאימים לאופן שבו את מצלמת, מפיקה ומשכירה.</p>
