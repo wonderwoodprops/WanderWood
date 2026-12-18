@@ -133,12 +133,14 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .fit-frame:before{content:"";position:absolute;inset:auto;width:var(--fit-frame-width,100%);height:var(--fit-frame-height,100%);left:var(--fit-frame-left,0);top:var(--fit-frame-top,0);z-index:-1;pointer-events:none;background-image:var(--fit-frame-image);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:none}
 .fit-frame{position:relative;isolation:isolate}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
-.about-image-stack{position:relative;width:100%;line-height:0}
-.about-image-stack .about-photo{position:relative;width:100%;height:auto;animation:about-photo-crossfade 10s linear infinite}
-.about-image-stack .about-sketch{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;pointer-events:none;animation:about-sketch-crossfade 10s linear infinite}
-@keyframes about-photo-crossfade{0%,25%,100%{opacity:1}40%,80%{opacity:.5}50%,65%{opacity:0}}
-@keyframes about-sketch-crossfade{0%,25%,100%{opacity:0}40%,80%{opacity:.5}50%,65%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo,.about-image-stack .about-sketch{animation:none}.about-image-stack .about-photo{opacity:1}.about-image-stack .about-sketch{opacity:0}}
+.about-image-stack{position:relative;width:100%;line-height:0;overflow:visible;--wipe-duration:950ms}
+.about-image-stack .about-photo{position:relative;z-index:1;display:block;width:100%;height:auto;clip-path:inset(0 0 0 100%);transition:clip-path var(--wipe-duration) cubic-bezier(.22,.7,.2,1)}
+.about-image-stack .about-sketch{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:fill;opacity:1;pointer-events:none;transition:opacity 180ms linear}
+.about-image-stack:after{content:"";position:absolute;z-index:3;top:-3%;bottom:-3%;right:100%;width:4px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 35%,#24231f 65%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.35));transform:translateX(50%);transition:right var(--wipe-duration) cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
+.about-image-stack.photo-revealed .about-photo{clip-path:inset(0 0 0 0)}
+.about-image-stack.photo-revealed .about-sketch{opacity:0}
+.about-image-stack.photo-revealed:after{right:0;opacity:1}
+@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo,.about-image-stack .about-sketch,.about-image-stack:after{transition:none}.about-image-stack .about-photo{clip-path:none}.about-image-stack .about-sketch{opacity:1}.about-image-stack:after{display:none}}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
 
 /* Scroll-driven hero logo: drawing and final mark share one fixed SVG coordinate system. */
@@ -2027,6 +2029,44 @@ html,body{max-width:100%;overflow-x:clip}
   scan(document.body);
   new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan)))
     .observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* Interactive sketch-to-photo wipe for the studio image. */
+(function(){
+  const stack=document.querySelector('#work .about-image-stack');
+  if(!stack)return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let returnTimer=null,lastScroll=window.scrollY||0,scrollDistance=0,resetScrollTimer=null;
+  const HOLD_MS=3000;
+  function reveal(){
+    if(reduceMotion)return;
+    stack.classList.add('photo-revealed');
+    clearTimeout(returnTimer);
+    returnTimer=setTimeout(hide,HOLD_MS);
+  }
+  function hide(){
+    clearTimeout(returnTimer);
+    stack.classList.remove('photo-revealed');
+  }
+  stack.addEventListener('mouseenter',reveal);
+  stack.addEventListener('mouseleave',function(){
+    clearTimeout(returnTimer);
+    returnTimer=setTimeout(hide,HOLD_MS);
+  });
+  window.addEventListener('scroll',function(){
+    const current=window.scrollY||0;
+    scrollDistance+=Math.abs(current-lastScroll);
+    lastScroll=current;
+    const bounds=stack.getBoundingClientRect();
+    const visible=bounds.bottom>0&&bounds.top<window.innerHeight;
+    if(visible&&scrollDistance>=28){
+      reveal();
+      scrollDistance=0;
+    }
+    clearTimeout(resetScrollTimer);
+    resetScrollTimer=setTimeout(function(){scrollDistance=0},180);
+  },{passive:true});
 })();
 </script>
 </body>
