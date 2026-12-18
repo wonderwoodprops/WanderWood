@@ -134,13 +134,13 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .fit-frame{position:relative;isolation:isolate}
 .sketch-frame img{position:relative;z-index:1;display:block;width:100%;mix-blend-mode:multiply}
 .about-image-stack{position:relative;width:100%;line-height:0;overflow:visible;--wipe-duration:950ms}
-.about-image-stack .about-photo{position:relative;z-index:1;display:block;width:100%;height:auto;clip-path:inset(0 0 0 100%);transition:clip-path var(--wipe-duration) cubic-bezier(.22,.7,.2,1)}
-.about-image-stack .about-sketch{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:fill;opacity:1;pointer-events:none;transition:opacity 180ms linear}
-.about-image-stack:after{content:"";position:absolute;z-index:3;top:-3%;bottom:-3%;right:0;width:4px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 35%,#24231f 65%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.35));transform:translateX(50%);transition:right var(--wipe-duration) cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
+.about-image-stack .about-photo-layer{position:relative;z-index:1;width:100%;line-height:0;overflow:visible}
+.about-image-stack .about-photo{display:block;width:100%;height:auto;clip-path:inset(0 0 0 100%);transition:clip-path var(--wipe-duration) cubic-bezier(.22,.7,.2,1)}
+.about-image-stack .about-photo-layer:after{content:"";position:absolute;top:-3%;bottom:-3%;right:0;width:4px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 35%,#24231f 65%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.35));transform:translateX(50%);transition:right var(--wipe-duration) cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
+.about-image-stack .about-sketch{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:fill;opacity:1;pointer-events:none}
 .about-image-stack.photo-revealed .about-photo{clip-path:inset(0 0 0 0)}
-.about-image-stack.photo-revealed .about-sketch{opacity:0}
-.about-image-stack.photo-revealed:after{right:100%;opacity:1}
-@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo,.about-image-stack .about-sketch,.about-image-stack:after{transition:none}.about-image-stack:after{display:none}}
+.about-image-stack.photo-revealed .about-photo-layer:after{right:100%;opacity:1}
+@media(prefers-reduced-motion:reduce){.about-image-stack .about-photo{transition:none}.about-image-stack .about-photo-layer:after{display:none}}
 .sketch-frame .ph{display:grid;place-items:center;aspect-ratio:1.15/1;color:var(--muted);text-align:center;padding:24px}
 
 /* Scroll-driven hero logo: drawing and final mark share one fixed SVG coordinate system. */
@@ -405,7 +405,7 @@ html,body{max-width:100%;overflow-x:clip}
 </div></section>
 
 <section id="work" class="section"><div class="wrap split">
-  <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><div class="about-image-stack"><img class="about-photo" src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"><img class="about-sketch" src="assets/%D7%A1%D7%A7%D7%99%D7%A6%D7%94%20%D7%A6%D7%A2%D7%A6%D7%95%D7%A2.webp" alt="" aria-hidden="true"></div></div>
+  <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><div class="about-image-stack"><div class="about-photo-layer"><img class="about-photo" src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"></div><img class="about-sketch" src="assets/%D7%A1%D7%A7%D7%99%D7%A6%D7%94%20%D7%A6%D7%A2%D7%A6%D7%95%D7%A2.webp" alt="" aria-hidden="true"></div></div>
   <div>
     <div class="eyebrow">MADE FOR YOUR WORK</div><h2>יותר נוח לעבוד. קל יותר ליצור.</h2>
     <p class="font-semibold" style="color:var(--accent-ink);font-size:1.2rem;margin-top:12px">אביזרים שמתאימים לאופן שבו את מצלמת, מפיקה ומשכירה.</p>
