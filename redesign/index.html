@@ -216,14 +216,20 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .dots-container{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:7}
 .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid var(--ink);transition:.3s}
 .dot.active{background:var(--ink);width:18px;border-radius:4px}
-/* מוצר עם 2 תמונות ומעלה: תמונה ראשונה = איור סקיצה, תמונה שנייה = הצילום האמיתי.
-   בריחוף (או מגע/מיקוד) הצילום נחשף מימין לשמאל מעל האיור */
-.gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img{opacity:1!important;transition:clip-path .9s ease}
+/* מוצר עם 2 תמונות ומעלה: האיור נשאר קבוע; הצילום נחשף בניגוב מימין לשמאל רק בזמן ריחוף.
+   במכשירי מגע נשמר כפתור הצילום הקיים, ובניווט מקלדת נשמרת תמיכה במיקוד. */
+.gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img{opacity:1!important;transition:clip-path .9s cubic-bezier(.22,.7,.2,1)}
 .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(1){z-index:1}
 .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(n+2){z-index:2;clip-path:inset(0 0 0 100%)}
-.wood-card:focus-within .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2){clip-path:inset(0)}
+.gallery-container:has(.gallery-img:nth-of-type(2)):after{content:"";position:absolute;top:13%;bottom:13%;right:11%;width:4px;z-index:3;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#24231f 30%,#24231f 70%,transparent);filter:drop-shadow(0 0 2px rgba(36,35,31,.4));transform:translateX(50%);transition:right .9s cubic-bezier(.22,.7,.2,1),opacity 120ms linear}
+.wood-card:hover .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2),
+.wood-card:focus-within .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2),
 .wood-card.show-photo .gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img:nth-of-type(2){clip-path:inset(0)}
+.wood-card:hover .gallery-container:has(.gallery-img:nth-of-type(2)):after,
+.wood-card:focus-within .gallery-container:has(.gallery-img:nth-of-type(2)):after,
+.wood-card.show-photo .gallery-container:has(.gallery-img:nth-of-type(2)):after{right:89%;opacity:1}
 .gallery-container:has(.gallery-img:nth-of-type(2)) .dots-container{display:none}
+@media(prefers-reduced-motion:reduce){.gallery-container:has(.gallery-img:nth-of-type(2)) .gallery-img,.gallery-container:has(.gallery-img:nth-of-type(2)):after{transition:none}}
 .gallery-container .availability-ribbon{position:absolute;top:15%;right:12%;z-index:8;padding:6px 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper2);color:var(--ink);box-shadow:none;font-size:.78rem;font-weight:700;pointer-events:none}
 .wood-card .add-to-order{background:var(--ink)!important;border-radius:0!important}
 .wood-card .add-to-order.bg-\[\#bc986a\]{background:var(--accent)!important}
