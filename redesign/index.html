@@ -326,21 +326,29 @@ html,body{max-width:100%;overflow-x:clip}
   #home .hero-logo-drawing{display:block!important;visibility:visible!important;opacity:.52!important;z-index:2!important}
   #home>.hero-copy{grid-row:2!important;position:relative!important;inset:auto!important;margin:0!important}
 }
-/* Product card artwork: illustration by default, realistic photo fades in on hover.
-   The server renders these as card-art-image (not the legacy gallery-img class). */
+/* Product card artwork: illustration stays visible; the photo beneath it is revealed by a right-to-left squeegee wipe on hover. */
 .gallery-container .card-art-image{
   position:absolute;inset:13% 11%;width:78%;height:74%;object-fit:cover;
-  display:block;opacity:1;transition:opacity .22s ease;z-index:1;
+  display:block;z-index:1;
 }
 .gallery-container .card-art-image.card-illustration{opacity:1;z-index:1;mix-blend-mode:multiply}
-.gallery-container .card-art-image.card-realistic{opacity:0;z-index:2}
-.gallery-container .card-art-image.card-only-image{opacity:1;z-index:1}
-@media(hover:hover) and (pointer:fine){
-  .wood-card:hover .gallery-container .card-art-image.card-realistic:not(.card-only-image){opacity:1}
-  .wood-card:hover .gallery-container .card-art-image.card-illustration:not(.card-only-image){opacity:0}
+.gallery-container .card-art-image.card-realistic{opacity:1;z-index:2;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.22,.7,.2,1)}
+.gallery-container .card-art-image.card-only-image{opacity:1;z-index:1;clip-path:none}
+.gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)):after{
+  content:"";position:absolute;top:13%;bottom:13%;right:11%;width:4px;z-index:3;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#24231f 30%,#24231f 70%,transparent);
+  filter:drop-shadow(0 0 2px rgba(36,35,31,.4));transform:translateX(50%);
+  transition:right .9s cubic-bezier(.22,.7,.2,1),opacity 120ms linear;
 }
+.wood-card:hover .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)) .card-art-image.card-realistic,
+.wood-card:focus-within .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)) .card-art-image.card-realistic,
+.wood-card.show-photo .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)) .card-art-image.card-realistic{clip-path:inset(0)}
+.wood-card:hover .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)):after,
+.wood-card:focus-within .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)):after,
+.wood-card.show-photo .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)):after{right:89%;opacity:1}
 @media(prefers-reduced-motion:reduce){
-  .gallery-container .card-art-image{transition:none}
+  .gallery-container .card-art-image.card-realistic{transition:none}
+  .gallery-container:has(.card-art-image.card-realistic:not(.card-only-image)):after{transition:none}
 }
 
 /* Unified visual palette and typography */
