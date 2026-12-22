@@ -24,7 +24,7 @@ form{display:grid;gap:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:
 label{display:grid;gap:5px;font-weight:600}input,textarea{width:100%;border:1px solid var(--ink);padding:11px;font:16px Assistant;color:var(--ink);background:white}textarea{min-height:100px;resize:vertical}
 .check{display:flex;align-items:center;gap:8px}.check input{width:auto}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
 #notice{position:fixed;bottom:18px;left:18px;z-index:10;background:var(--ink);color:white;padding:12px 18px;display:none;max-width:90vw}
-.empty{padding:35px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+.empty{padding:35px;text-align:center;color:var(--muted)}.hidden{display:none!important}.catalog-preview{width:100%;height:min(72vh,850px);border:1px solid var(--hair);background:white}.catalog-status{padding:12px;border:1px solid var(--hair);background:var(--paper);margin:12px 0}
 a{color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:650px){header{padding:14px 16px}h1{font-size:20px}.item{grid-template-columns:60px 1fr}.item img{width:60px;height:60px}.actions{grid-column:1/-1}.grid{grid-template-columns:1fr}.panel,.editor{padding:14px}}
 </style></head><body>
@@ -36,9 +36,10 @@ a{color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset
 <div id="admin-content" class="hidden">
 <header><div><h1>WanderWood · ניהול</h1><div class="sub" id="identity">ממשק ניהול</div></div><div class="actions"><button id="logout" class="hidden">יציאה</button><a href="/" style="color:var(--brown)">מעבר לאתר</a></div></header>
 <main>
-<div class="tabs"><button class="tab active" data-tab="products">מוצרים</button><button class="tab" data-tab="testimonials">המלצות</button><button class="tab" data-tab="images">ספריית תמונות</button></div>
+<div class="tabs"><button class="tab active" data-tab="products">מוצרים</button><button class="tab" data-tab="testimonials">המלצות</button><button class="tab" data-tab="images">ספריית תמונות</button><button class="tab" data-tab="catalog">קטלוג PDF</button></div>
 <section id="products-panel" class="panel"><div class="toolbar"><div><h2>מוצרים</h2><div class="sub">השינויים נשמרים מיד באתר הפיתוח.</div></div><button class="primary" id="add-product">+ מוצר חדש</button></div><div id="products-list" class="items"><div class="empty">טוען מוצרים…</div></div></section>
 <section id="images-panel" class="panel hidden"><div class="toolbar"><div><h2>ספריית תמונות</h2><div class="sub">כל התמונות המאוחסנות, כולל תמונות שאינן משויכות כרגע למוצר או להמלצה.</div></div><button class="primary" id="refresh-images">רענון</button></div><div id="library-images" class="image-grid"><div class="empty">טוען תמונות…</div></div></section>
+<section id="catalog-panel" class="panel hidden"><div class="toolbar"><div><h2>קטלוג להורדה</h2><div class="sub">העלאת PDF חדש מחליפה את הקובץ הקיים. אין צורך לעדכן קישורים באתר.</div></div><button class="primary" id="refresh-catalog">רענון</button></div><div id="catalog-status" class="catalog-status">טוען פרטי קטלוג…</div><form id="catalog-upload-form"><label>העלאת קובץ קטלוג (PDF)<input id="catalog-file" type="file" accept="application/pdf,.pdf" required></label><div class="form-actions"><button class="primary" id="catalog-upload-button" type="submit">העלאה והחלפת הקובץ</button></div></form><label class="check" style="margin:18px 0"><input id="catalog-visible" type="checkbox" disabled> הצגת כפתור הורדת הקטלוג באתר</label><div class="sub" style="margin-bottom:12px">כשהאפשרות כבויה, כפתור ההורדה מוסתר והקובץ אינו זמין לציבור. התצוגה המקדימה נשארת זמינה כאן.</div><div id="catalog-preview-wrap" class="hidden"><h3>תצוגה מקדימה</h3><iframe id="catalog-preview" class="catalog-preview" title="תצוגה מקדימה של קטלוג WanderWood"></iframe></div></section>
 <section id="testimonials-panel" class="panel hidden"><div class="toolbar"><div><h2>המלצות לקוחות</h2><div class="sub">אפשר להוסיף, לערוך ולהסתיר המלצות.</div></div><button class="primary" id="add-testimonial">+ המלצה חדשה</button></div><div id="testimonials-list" class="items"><div class="empty">טוען המלצות…</div></div></section>
 <section id="editor" class="editor hidden" style="margin-top:20px"><div class="toolbar"><h2 id="editor-title">עריכת פריט</h2><button id="close-editor">סגירה</button></div>
 <form id="edit-form">
@@ -56,14 +57,14 @@ a{color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset
 <div class="form-actions"><button class="primary" type="submit">שמירת שינויים</button><button type="button" id="cancel-edit">ביטול</button></div></form></section>
 </main></div><div id="notice" role="status"></div>
 <script>
-const $=s=>document.querySelector(s);let products=[],testimonials=[],libraryImages=[],mode='products',editingId=null,currentImages=[],illustrationImage='',realisticImage='';
+const $=s=>document.querySelector(s);let products=[],testimonials=[],libraryImages=[],mode='products',editingId=null,currentImages=[],illustrationImage='',realisticImage='';let catalogState={exists:false,visible:false};
 function notice(m){const n=$('#notice');n.textContent=m;n.style.display='block';clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.style.display='none',3500)}
 async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'הפעולה נכשלה');return d}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTab(tab){mode=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('#products-panel').classList.toggle('hidden',tab!=='products');$('#testimonials-panel').classList.toggle('hidden',tab!=='testimonials');$('#images-panel').classList.toggle('hidden',tab!=='images');closeEditor();if(tab==='images')loadImages()}
+function showTab(tab){mode=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('#products-panel').classList.toggle('hidden',tab!=='products');$('#testimonials-panel').classList.toggle('hidden',tab!=='testimonials');$('#images-panel').classList.toggle('hidden',tab!=='images');$('#catalog-panel').classList.toggle('hidden',tab!=='catalog');closeEditor();if(tab==='images')loadImages();if(tab==='catalog')loadCatalog()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 async function load(){[products,testimonials]=await Promise.all([api('/api/admin/products'),api('/api/admin/testimonials')]);render()}
-async function startAdmin(){await api('/api/admin/session');$('#login-screen').classList.add('hidden');$('#admin-content').classList.remove('hidden');$('#logout').classList.remove('hidden');$('#identity').textContent='מחובר/ת כמנהל';await load()}
+async function startAdmin(){await api('/api/admin/session');$('#login-screen').classList.add('hidden');$('#admin-content').classList.remove('hidden');$('#logout').classList.remove('hidden');$('#identity').textContent='מחובר/ת כמנהל';await load();await loadCatalog()}
 function render(){renderList('products',products);renderList('testimonials',testimonials)}
 function renderList(kind,items){const host=$('#'+kind+'-list');if(!items.length){host.innerHTML='<div class="empty">אין פריטים להצגה.</div>';return}
 host.innerHTML=items.map(x=>'<article class="item"><img src="'+esc((x.images||[])[0]||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><h3>'+esc(x.name)+'</h3><p>'+(kind==='products'?'₪'+Number(x.price||0):esc(x.contact||''))+' · '+(x.is_active?'מוצג באתר':'מוסתר')+'</p></div><div class="actions"><button data-edit="'+esc(x.id)+'">עריכה</button><button class="'+(x.is_active?'danger':'gold')+'" data-toggle="'+esc(x.id)+'">'+(x.is_active?'הסתרה':'הצגה')+'</button></div></article>').join('');
@@ -101,5 +102,44 @@ $('#edit-form').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget;co
 async function toggleItem(kind,id){const item=(kind==='products'?products:testimonials).find(x=>x.id===id);try{await api('/api/admin/'+kind+'/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({...item,is_active:!item.is_active})});await load();notice(item.is_active?'הפריט הוסתר':'הפריט הוצג באתר')}catch(e){notice(e.message)}}
 $('#login-form').onsubmit=async e=>{e.preventDefault();$('#login-error').textContent='';const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('#admin-password').value})});$('#admin-password').value='';await startAdmin()}catch(err){$('#login-error').textContent=err.message}finally{button.disabled=false}};
 $('#logout').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}catch{}$('#admin-content').classList.add('hidden');$('#login-screen').classList.remove('hidden');$('#logout').classList.add('hidden');$('#identity').textContent='ממשק ניהול'};
+async function loadCatalog(){
+  try{
+    catalogState=await api('/api/admin/catalog');
+    const status=$('#catalog-status');
+    if(catalogState.exists){
+      const size=(catalogState.size/1024/1024).toFixed(2);
+      const date=catalogState.uploaded?new Date(catalogState.uploaded).toLocaleString('he-IL'):'לא ידוע';
+      status.textContent='קובץ קיים · '+size+'MB · עודכן: '+date;
+      $('#catalog-preview-wrap').classList.remove('hidden');
+      $('#catalog-preview').src='/api/admin/catalog/preview?v='+encodeURIComponent(catalogState.uploaded||Date.now());
+    }else{
+      status.textContent='עדיין לא הועלה קובץ קטלוג.';
+      $('#catalog-preview-wrap').classList.add('hidden');
+      $('#catalog-preview').removeAttribute('src');
+    }
+    $('#catalog-visible').disabled=!catalogState.exists;
+    $('#catalog-visible').checked=Boolean(catalogState.visible);
+  }catch(e){$('#catalog-status').textContent=e.message}
+}
+$('#refresh-catalog').onclick=loadCatalog;
+$('#catalog-visible').onchange=async e=>{
+  const checkbox=e.target;checkbox.disabled=true;
+  try{catalogState=await api('/api/admin/catalog',{method:'PUT',body:JSON.stringify({visible:checkbox.checked})});notice(checkbox.checked?'כפתור ההורדה הוצג באתר':'כפתור ההורדה הוסתר באתר');await loadCatalog()}
+  catch(err){checkbox.checked=Boolean(catalogState.visible);notice(err.message)}
+  finally{checkbox.disabled=!catalogState.exists}
+};
+$('#catalog-upload-form').onsubmit=async e=>{
+  e.preventDefault();const file=$('#catalog-file').files[0];if(!file)return;
+  const button=$('#catalog-upload-button');button.disabled=true;button.textContent='מעלה קובץ…';
+  try{
+    const form=new FormData();form.append('catalog',file);
+    const response=await fetch('/api/admin/catalog/upload',{method:'POST',body:form});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'העלאת הקובץ נכשלה');
+    $('#catalog-file').value='';notice('הקטלוג הועלה והקובץ הקודם הוחלף');await loadCatalog();
+  }catch(err){notice(err.message)}
+  finally{button.disabled=false;button.textContent='העלאה והחלפת הקובץ'}
+};
+
 startAdmin().catch(e=>{if(e.message!=='נדרשת התחברות.'&&!e.message.includes('ההתחברות פגה'))notice(e.message)});
 </script></body></html>
