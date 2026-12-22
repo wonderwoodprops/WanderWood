@@ -79,7 +79,9 @@ $('#choose-illustration').onclick=()=>openLibraryPicker('illustration');$('#choo
 $('#refresh-images').onclick=loadImages;
 function closeEditor(){$('#editor').classList.add('hidden');editingId=null}
 $('#add-product').onclick=()=>openEditor('products');$('#add-testimonial').onclick=()=>openEditor('testimonials');$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;
-async function uploadOne(file){const fd=new FormData();fd.append('image',file);const r=await fetch('/api/admin/uploads',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||'העלאה נכשלה');return d.url}
+function showUploadProgress(label,percent,detail=''){let box=$('#upload-progress');if(!box){box=document.createElement('div');box.id='upload-progress';box.style.cssText='position:sticky;top:8px;z-index:50;background:#fff;padding:10px;border:1px solid #b99a70;margin:10px 0';box.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px"><strong class="upload-progress-label"></strong><strong class="upload-progress-percent">0%</strong></div><div style="height:8px;background:#eee;margin-top:7px"><div class="upload-progress-fill" style="height:100%;width:0;background:#8b6a43"></div></div><small class="upload-progress-detail"></small>';document.querySelector('main')?.prepend(box)||document.body.prepend(box)}box.querySelector('.upload-progress-label').textContent=label;box.querySelector('.upload-progress-percent').textContent=Math.round(percent)+'%';box.querySelector('.upload-progress-fill').style.width=Math.max(0,Math.min(100,percent))+'%';box.querySelector('.upload-progress-detail').textContent=detail;box.hidden=false;if(percent>=100) setTimeout(()=>{if(box)box.hidden=true},1800)}
+function xhrUpload(url,options,onProgress){return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open(options.method||'POST',url);if(options.headers)Object.entries(options.headers).forEach(([k,v])=>x.setRequestHeader(k,v));x.upload.onprogress=e=>{if(e.lengthComputable)onProgress?.(e.loaded,e.total)};x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{};if(x.status>=200&&x.status<300)resolve(d);else reject(new Error(d.error||'העלאה נכשלה'))};x.onerror=()=>reject(new Error('שגיאת רשת בזמן ההעלאה'));x.onabort=()=>reject(new Error('ההעלאה בוטלה'));x.send(options.body)})}
+async function uploadOne(file){const fd=new FormData();fd.append('image',file);const d=await xhrUpload('/api/admin/uploads',{body:fd},(loaded,total)=>showUploadProgress('מעלה תמונה',loaded/total*100,(loaded/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB'));return d.url}
 function renderCardImagePreviews(){
   const set=(kind,url)=>{const host=$('#'+kind+'-preview');host.innerHTML=url?'<img src="'+esc(url)+'" alt="" style="width:100%;max-height:150px;object-fit:contain;background:white">':'<span>לא נבחרה תמונה</span>';};
   set('illustration',illustrationImage);set('realistic',realisticImage);
@@ -131,13 +133,18 @@ $('#catalog-visible').onchange=async e=>{
 $('#catalog-upload-form').onsubmit=async e=>{
   e.preventDefault();const file=$('#catalog-file').files[0];if(!file)return;
   const button=$('#catalog-upload-button');button.disabled=true;button.textContent='מעלה קובץ…';
+  let uploadId='';
   try{
-    const form=new FormData();form.append('catalog',file);
-    const response=await fetch('/api/admin/catalog/upload',{method:'POST',body:form});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'העלאת הקובץ נכשלה');
-    $('#catalog-file').value='';notice('הקטלוג הועלה והקובץ הקודם הוחלף');await loadCatalog();
-  }catch(err){notice(err.message)}
+    const start=await api('/api/admin/catalog/upload/start',{method:'POST',body:JSON.stringify({name:file.name,size:file.size,type:file.type})});
+    uploadId=start.uploadId;const partSize=start.partSize||8*1024*1024;const parts=[];let sent=0;const count=Math.ceil(file.size/partSize);
+    for(let i=0;i<count;i++){
+      const chunk=file.slice(i*partSize,Math.min(file.size,(i+1)*partSize));
+      const part=await xhrUpload('/api/admin/catalog/upload/part?uploadId='+encodeURIComponent(uploadId)+'&partNumber='+(i+1),{method:'PUT',headers:{'Content-Type':'application/octet-stream','X-File-Size':String(file.size)},body:chunk},(loaded)=>showUploadProgress('מעלה קטלוג',((sent+loaded)/file.size)*100,((sent+loaded)/1048576).toFixed(1)+' / '+(file.size/1048576).toFixed(1)+' MB · חלק '+(i+1)+' מתוך '+count));
+      parts.push({partNumber:i+1,etag:part.etag});sent+=chunk.size;showUploadProgress('מעלה קטלוג',sent/file.size*100,(sent/1048576).toFixed(1)+' / '+(file.size/1048576).toFixed(1)+' MB');
+    }
+    await api('/api/admin/catalog/upload/complete',{method:'POST',body:JSON.stringify({uploadId,parts})});
+    uploadId='';$('#catalog-file').value='';showUploadProgress('ההעלאה הושלמה',100,'');notice('הקטלוג הועלה והקובץ הקודם הוחלף');await loadCatalog();
+  }catch(err){if(uploadId)try{await api('/api/admin/catalog/upload/abort?uploadId='+encodeURIComponent(uploadId),{method:'POST'})}catch{};notice(err.message)}
   finally{button.disabled=false;button.textContent='העלאה והחלפת הקובץ'}
 };
 
