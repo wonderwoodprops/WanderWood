@@ -175,6 +175,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .section:before,.site-footer:before{content:"";position:absolute;top:0;inset-inline:0;margin-inline:auto;width:min(calc(100% - 48px),var(--max));aspect-ratio:1000/80;transform:translateY(-46%);background:url(assets/dividers/divider-double.svg) center/100% 100% no-repeat;pointer-events:none}
 .section h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;font-weight:700}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.gallery-title-row{display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap}.gallery-title-row #catalog-download-slot{margin-top:0!important}.gallery-title-row #catalog-download-slot .btn{white-space:nowrap;font-size:.95rem;padding:10px 16px}
 .section-intro{max-width:430px;color:var(--muted);line-height:1.7}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .feature{border-top:1px solid var(--ink);padding-top:18px}.feature b{display:block;font-size:1.3rem;margin:6px 0}.feature span{color:var(--muted);line-height:1.7}
@@ -434,7 +435,7 @@ html,body{max-width:100%;overflow-x:clip}
 </div></section>
 
 <section id="collection" class="section"><div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">THE COLLECTION</div><h2>גלריה</h2></div><div><p class="section-intro">המחירים באתר הם אינדיקציה כללית בלבד. המחיר הסופי גמיש ומושפע מפרמטרים טכניים משתנים וממורכבות העבודה.</p><div id="catalog-download-slot" class="actions" style="margin-top:14px"><!-- SSR_CATALOG_DOWNLOAD --></div></div></div>
+  <div class="section-head"><div class="gallery-heading-group"><div class="eyebrow">THE COLLECTION</div><div class="gallery-title-row"><h2>גלריה</h2><div id="catalog-download-slot" class="actions"><!-- SSR_CATALOG_DOWNLOAD --></div></div></div><p class="section-intro">המחירים באתר הם אינדיקציה כללית בלבד. המחיר הסופי גמיש ומושפע מפרמטרים טכניים משתנים וממורכבות העבודה.</p></div>
   <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[400px]">
     <!-- SSR_PRODUCTS -->
     <div class="col-span-full text-center"><span class="loader"></span><p class="mt-4" style="color:var(--muted)">טוען מוצרים...</p></div>
