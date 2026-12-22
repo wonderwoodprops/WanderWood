@@ -319,18 +319,57 @@ async function saveCatalogSettings(env, visible) {
   return json({ ok: true, ...(await getCatalogSettings(env)) });
 }
 
-async function adminUploadCatalog(request, env) {
+const MAX_CATALOG_SIZE = 500 * 1024 * 1024;
+const CATALOG_PART_SIZE = 8 * 1024 * 1024;
+
+async function adminStartCatalogUpload(request, env) {
   if (!env.UPLOADS) return json({ ok: false, error: "אחסון הקבצים לא הוגדר." }, 503);
-  const form = await request.formData();
-  const file = form.get("catalog");
-  if (!(file instanceof File)) return json({ ok: false, error: "לא נבחר קובץ PDF." }, 400);
-  if (file.type !== "application/pdf" || file.size > 50 * 1024 * 1024) return json({ ok: false, error: "אפשר להעלות קובץ PDF בלבד, עד 50MB." }, 415);
-  const header = new Uint8Array(await file.slice(0, 5).arrayBuffer());
-  if (String.fromCharCode(...header) !== "%PDF-") return json({ ok: false, error: "תוכן הקובץ אינו קובץ PDF תקין." }, 415);
-  await env.UPLOADS.put(CATALOG_OBJECT_KEY, file.stream(), { httpMetadata: { contentType: "application/pdf", cacheControl: "no-store" } });
+  const data = await request.json().catch(() => ({}));
+  const size = Number(data.size);
+  if (!Number.isSafeInteger(size) || size < 5 || size > MAX_CATALOG_SIZE || data.type !== "application/pdf") {
+    return json({ ok: false, error: "אפשר להעלות קובץ PDF עד 500MB." }, 415);
+  }
+  const upload = await env.UPLOADS.createMultipartUpload(CATALOG_OBJECT_KEY, {
+    httpMetadata: { contentType: "application/pdf", cacheControl: "no-store" }
+  });
+  return json({ ok: true, uploadId: upload.uploadId, partSize: CATALOG_PART_SIZE });
+}
+
+async function adminUploadCatalogPart(request, env, url) {
+  const uploadId = url.searchParams.get("uploadId") || "";
+  const partNumber = Number(url.searchParams.get("partNumber"));
+  const size = Number(request.headers.get("X-File-Size"));
+  if (!uploadId || !Number.isInteger(partNumber) || partNumber < 1 || partNumber > 10000 ||
+      !Number.isSafeInteger(size) || size < 5 || size > MAX_CATALOG_SIZE) {
+    return json({ ok: false, error: "פרטי מקטע ההעלאה אינם תקינים." }, 400);
+  }
+  const bytes = await request.arrayBuffer();
+  if (!bytes.byteLength || bytes.byteLength > CATALOG_PART_SIZE) return json({ ok: false, error: "גודל מקטע לא תקין." }, 400);
+  if (partNumber === 1 && String.fromCharCode(...new Uint8Array(bytes.slice(0, 5))) !== "%PDF-") {
+    return json({ ok: false, error: "תוכן הקובץ אינו קובץ PDF תקין." }, 415);
+  }
+  const upload = env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, uploadId);
+  const part = await upload.uploadPart(partNumber, bytes);
+  return json({ ok: true, partNumber, etag: part.etag });
+}
+
+async function adminCompleteCatalogUpload(request, env) {
+  const data = await request.json().catch(() => ({}));
+  if (!data.uploadId || !Array.isArray(data.parts) || !data.parts.length ||
+      data.parts.some(p => !Number.isInteger(p.partNumber) || typeof p.etag !== "string")) {
+    return json({ ok: false, error: "רשימת חלקי הקובץ אינה תקינה." }, 400);
+  }
+  const upload = env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, data.uploadId);
+  await upload.complete(data.parts.sort((a,b) => a.partNumber - b.partNumber));
   const settings = await env.UPLOADS.get(CATALOG_SETTINGS_KEY);
-  if (!settings) await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: false, updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json', cacheControl: 'no-store' } });
+  if (!settings) await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: false, updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
   return json({ ok: true, ...(await getCatalogSettings(env)) });
+}
+
+async function adminAbortCatalogUpload(url, env) {
+  const uploadId = url.searchParams.get("uploadId") || "";
+  if (uploadId) await env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, uploadId).abort();
+  return json({ ok: true });
 }
 
 async function serveCatalog(env, attachment = true) {
@@ -599,7 +638,10 @@ export default {
           if (typeof data.visible !== "boolean") return json({ ok: false, error: "ערך תצוגת הקטלוג אינו תקין." }, 400);
           return await saveCatalogSettings(env, data.visible);
         }
-        if (url.pathname === "/api/admin/catalog/upload" && request.method === "POST") return await adminUploadCatalog(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/start" && request.method === "POST") return await adminStartCatalogUpload(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/part" && request.method === "PUT") return await adminUploadCatalogPart(request, env, url);
+        if (url.pathname === "/api/admin/catalog/upload/complete" && request.method === "POST") return await adminCompleteCatalogUpload(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/abort" && request.method === "POST") return await adminAbortCatalogUpload(url, env);
         if (url.pathname === "/api/admin/catalog/preview" && request.method === "GET") return await serveCatalog(env, false);
         if (url.pathname === "/api/admin/products" && request.method === "GET") return json(await adminListProducts(env, url.origin));
         if (url.pathname === "/api/admin/products" && request.method === "POST") return await adminSaveProduct(request, env);
