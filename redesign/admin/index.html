@@ -24,7 +24,7 @@ form{display:grid;gap:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:
 label{display:grid;gap:5px;font-weight:600}input,textarea{width:100%;border:1px solid var(--ink);padding:11px;font:16px Assistant;color:var(--ink);background:white}textarea{min-height:100px;resize:vertical}
 .check{display:flex;align-items:center;gap:8px}.check input{width:auto}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
 #notice{position:fixed;bottom:18px;left:18px;z-index:10;background:var(--ink);color:white;padding:12px 18px;display:none;max-width:90vw}
-.empty{padding:35px;text-align:center;color:var(--muted)}.hidden{display:none!important}.catalog-preview{width:100%;height:min(72vh,850px);border:1px solid var(--hair);background:white}.catalog-status{padding:12px;border:1px solid var(--hair);background:var(--paper);margin:12px 0}
+.empty{padding:35px;text-align:center;color:var(--muted)}.hidden{display:none!important}.upload-progress{display:none;margin:14px 0;padding:12px;border:1px solid var(--hair);background:var(--paper2)}.upload-progress.active{display:block}.upload-progress-track{height:10px;background:#e5dfd4;overflow:hidden;margin-top:8px}.upload-progress-fill{height:100%;width:0;background:var(--accent);transition:width .12s linear}.upload-progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-top:6px}.catalog-preview{width:100%;height:min(72vh,850px);border:1px solid var(--hair);background:white}.catalog-status{padding:12px;border:1px solid var(--hair);background:var(--paper);margin:12px 0}
 a{color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:650px){header{padding:14px 16px}h1{font-size:20px}.item{grid-template-columns:60px 1fr}.item img{width:60px;height:60px}.actions{grid-column:1/-1}.grid{grid-template-columns:1fr}.panel,.editor{padding:14px}}
 </style></head><body>
@@ -34,6 +34,7 @@ a{color:var(--ink)}:focus-visible{outline:2px solid var(--accent);outline-offset
 <div id="login-error" class="login-error" role="alert"></div><button class="primary" type="submit">כניסה</button></form>
 </section>
 <div id="admin-content" class="hidden">
+<div id="admin-upload-progress" class="upload-progress" style="position:sticky;top:0;z-index:8;margin:0;border-width:0 0 1px"><div id="admin-upload-label">מעלה קובץ…</div><div class="upload-progress-track"><div id="admin-upload-fill" class="upload-progress-fill"></div></div><div class="upload-progress-meta"><span id="admin-upload-detail">מתחיל…</span><strong id="admin-upload-percent">0%</strong></div></div>
 <header><div><h1>WanderWood · ניהול</h1><div class="sub" id="identity">ממשק ניהול</div></div><div class="actions"><button id="logout" class="hidden">יציאה</button><a href="/" style="color:var(--brown)">מעבר לאתר</a></div></header>
 <main>
 <div class="tabs"><button class="tab active" data-tab="products">מוצרים</button><button class="tab" data-tab="testimonials">המלצות</button><button class="tab" data-tab="images">ספריית תמונות</button><button class="tab" data-tab="catalog">קטלוג PDF</button></div>
@@ -79,7 +80,35 @@ $('#choose-illustration').onclick=()=>openLibraryPicker('illustration');$('#choo
 $('#refresh-images').onclick=loadImages;
 function closeEditor(){$('#editor').classList.add('hidden');editingId=null}
 $('#add-product').onclick=()=>openEditor('products');$('#add-testimonial').onclick=()=>openEditor('testimonials');$('#close-editor').onclick=closeEditor;$('#cancel-edit').onclick=closeEditor;
-async function uploadOne(file){const fd=new FormData();fd.append('image',file);const r=await fetch('/api/admin/uploads',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||'העלאה נכשלה');return d.url}
+function updateUploadProgress(label,percent,detail){
+  const box=$('#admin-upload-progress');box.classList.add('active');
+  $('#admin-upload-label').textContent=label;
+  const value=Math.max(0,Math.min(100,Math.round(percent)));
+  $('#admin-upload-fill').style.width=value+'%';
+  $('#admin-upload-percent').textContent=value+'%';
+  $('#admin-upload-detail').textContent=detail||'';
+}
+function hideUploadProgress(){ $('#admin-upload-progress').classList.remove('active'); }
+function xhrUpload(url,body,options={}){
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();xhr.open(options.method||'POST',url);xhr.withCredentials=true;
+    if(options.contentType)xhr.setRequestHeader('Content-Type',options.contentType);
+    xhr.upload.onprogress=e=>{if(e.lengthComputable&&options.onProgress)options.onProgress(e.loaded,e.total)};
+    xhr.onload=()=>{
+      let data={};try{data=JSON.parse(xhr.responseText||'{}')}catch{}
+      if(xhr.status>=200&&xhr.status<300)resolve(data);
+      else reject(new Error(data.error||'העלאת הקובץ נכשלה ('+xhr.status+')'));
+    };
+    xhr.onerror=()=>reject(new Error('החיבור נקטע במהלך ההעלאה.'));
+    xhr.onabort=()=>reject(new Error('ההעלאה בוטלה.'));
+    xhr.send(body);
+  });
+}
+async function uploadOne(file){
+  const fd=new FormData();fd.append('image',file);
+  const d=await xhrUpload('/api/admin/uploads',fd,{onProgress:(loaded,total)=>updateUploadProgress('מעלה תמונה: '+file.name,loaded/total*100,Math.round(loaded/1024)+' מתוך '+Math.round(total/1024)+' KB')});
+  updateUploadProgress('התמונה הועלתה',100,file.name);setTimeout(hideUploadProgress,1200);return d.url;
+}
 function renderCardImagePreviews(){
   const set=(kind,url)=>{const host=$('#'+kind+'-preview');host.innerHTML=url?'<img src="'+esc(url)+'" alt="" style="width:100%;max-height:150px;object-fit:contain;background:white">':'<span>לא נבחרה תמונה</span>';};
   set('illustration',illustrationImage);set('realistic',realisticImage);
@@ -130,15 +159,34 @@ $('#catalog-visible').onchange=async e=>{
 };
 $('#catalog-upload-form').onsubmit=async e=>{
   e.preventDefault();const file=$('#catalog-file').files[0];if(!file)return;
+  if(file.type!=='application/pdf'||file.size>500*1024*1024){notice('אפשר להעלות קובץ PDF עד 500MB.');return}
   const button=$('#catalog-upload-button');button.disabled=true;button.textContent='מעלה קובץ…';
+  let uploadId='';
   try{
-    const form=new FormData();form.append('catalog',file);
-    const response=await fetch('/api/admin/catalog/upload',{method:'POST',body:form});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'העלאת הקובץ נכשלה');
+    updateUploadProgress('מכין העלאת קטלוג: '+file.name,0,'בודק קובץ · '+(file.size/1024/1024).toFixed(1)+'MB');
+    const start=await xhrUpload('/api/admin/catalog/upload/start',JSON.stringify({size:file.size,type:file.type}),{contentType:'application/json'});
+    uploadId=start.uploadId;
+    const partSize=8*1024*1024,partCount=Math.ceil(file.size/partSize),parts=[];
+    for(let i=0;i<partCount;i++){
+      const begin=i*partSize,end=Math.min(begin+partSize,file.size),chunk=file.slice(begin,end);
+      const part=await xhrUpload('/api/admin/catalog/upload/part?uploadId='+encodeURIComponent(uploadId)+'&partNumber='+(i+1),chunk,{
+        method:'PUT',contentType:'application/octet-stream',
+        onProgress:(loaded,total)=>{
+          const overall=(begin+loaded)/file.size*100;
+          updateUploadProgress('מעלה קטלוג · חלק '+(i+1)+' מתוך '+partCount,overall,(Math.round((begin+loaded)/1024/1024*10)/10)+' מתוך '+(file.size/1024/1024).toFixed(1)+'MB');
+        }
+      });
+      parts.push({partNumber:part.part.partNumber,etag:part.part.etag});
+    }
+    updateUploadProgress('שומר את הקטלוג באחסון',99,'מסיים ומאמת את הקובץ…');
+    await xhrUpload('/api/admin/catalog/upload/complete',JSON.stringify({uploadId,parts}),{contentType:'application/json'});
+    updateUploadProgress('הקטלוג הועלה בהצלחה',100,'הקובץ הישן הוחלף');
     $('#catalog-file').value='';notice('הקטלוג הועלה והקובץ הקודם הוחלף');await loadCatalog();
-  }catch(err){notice(err.message)}
-  finally{button.disabled=false;button.textContent='העלאה והחלפת הקובץ'}
+    setTimeout(hideUploadProgress,1800);
+  }catch(err){
+    if(uploadId)try{await xhrUpload('/api/admin/catalog/upload/abort?uploadId='+encodeURIComponent(uploadId),JSON.stringify({}),{contentType:'application/json'})}catch{}
+    updateUploadProgress('ההעלאה נכשלה',0,err.message);notice(err.message);
+  }finally{button.disabled=false;button.textContent='העלאה והחלפת הקובץ'}
 };
 
 startAdmin().catch(e=>{if(e.message!=='נדרשת התחברות.'&&!e.message.includes('ההתחברות פגה'))notice(e.message)});
