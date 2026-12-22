@@ -343,7 +343,16 @@ async function uploadCatalogPart(request, env, url) {
   }
   try {
     const upload = env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, uploadId);
-    const part = await upload.uploadPart(partNumber, request.body);
+    let body = request.body;
+    if (partNumber === 1) {
+      const bytes = new Uint8Array(await request.arrayBuffer());
+      if (String.fromCharCode(...bytes.slice(0, 5)) !== "%PDF-") {
+        await upload.abort();
+        return json({ ok: false, error: "תוכן הקובץ אינו PDF תקין." }, 415);
+      }
+      body = bytes;
+    }
+    const part = await upload.uploadPart(partNumber, body);
     return json({ ok: true, part });
   } catch (error) {
     console.error("catalog multipart part failed", error);
