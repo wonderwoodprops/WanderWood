@@ -297,6 +297,53 @@ async function renderPage(request, env) {
 }
 
 
+// --- Downloadable PDF catalog ---
+const CATALOG_OBJECT_KEY = "documents/wanderwood-catalog.pdf";
+const CATALOG_SETTINGS_KEY = "documents/catalog-settings.json";
+
+async function getCatalogSettings(env) {
+  if (!env.UPLOADS) return { exists: false, visible: false, size: 0, uploaded: null };
+  const [object, settingsObject] = await Promise.all([env.UPLOADS.head(CATALOG_OBJECT_KEY), env.UPLOADS.get(CATALOG_SETTINGS_KEY)]);
+  let settings = {};
+  if (settingsObject) { try { settings = await settingsObject.json(); } catch { settings = {}; } }
+  return { exists: Boolean(object), visible: Boolean(object && settings.visible === true), size: object?.size || 0, uploaded: object?.uploaded?.toISOString?.() || null };
+}
+
+async function saveCatalogSettings(env, visible) {
+  const object = await env.UPLOADS.head(CATALOG_OBJECT_KEY);
+  if (!object) return json({ ok: false, error: "עדיין לא הועלה קובץ קטלוג." }, 404);
+  await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: Boolean(visible), updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
+  return json({ ok: true, ...(await getCatalogSettings(env)) });
+}
+
+async function adminUploadCatalog(request, env) {
+  if (!env.UPLOADS) return json({ ok: false, error: "אחסון הקבצים לא הוגדר." }, 503);
+  const form = await request.formData();
+  const file = form.get("catalog");
+  if (!(file instanceof File)) return json({ ok: false, error: "לא נבחר קובץ PDF." }, 400);
+  if (file.type !== "application/pdf" || file.size > 50 * 1024 * 1024) return json({ ok: false, error: "אפשר להעלות קובץ PDF בלבד, עד 50MB." }, 415);
+  const header = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  if (String.fromCharCode(...header) !== "%PDF-") return json({ ok: false, error: "תוכן הקובץ אינו קובץ PDF תקין." }, 415);
+  await env.UPLOADS.put(CATALOG_OBJECT_KEY, file.stream(), { httpMetadata: { contentType: "application/pdf", cacheControl: "no-store" } });
+  const settings = await env.UPLOADS.get(CATALOG_SETTINGS_KEY);
+  if (!settings) await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: false, updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json', cacheControl: 'no-store' } });
+  return json({ ok: true, ...(await getCatalogSettings(env)) });
+}
+
+async function serveCatalog(env, attachment = true) {
+  if (!env.UPLOADS) return new Response("Not found", { status: 404 });
+  const settings = await getCatalogSettings(env);
+  if (!settings.exists || (attachment && !settings.visible)) return new Response('Not found', { status: 404 });
+  const object = await env.UPLOADS.get(CATALOG_OBJECT_KEY);
+  if (!object) return new Response('Not found', { status: 404 });
+  const headers = new Headers({
+    "content-type": "application/pdf",
+    "content-disposition": attachment ? 'attachment; filename="WanderWood-Catalog.pdf"' : 'inline; filename="WanderWood-Catalog.pdf"',
+    "cache-control": attachment ? "public, max-age=300" : "private, no-store",
+    "x-content-type-options": "nosniff"
+  });
+  return new Response(object.body, { headers });
+}
 // --- Admin authentication and catalog management ---
 function toBase64Url(bytes) {
   let binary = "";
