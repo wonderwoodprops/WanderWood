@@ -237,6 +237,9 @@ async function renderPage(request, env) {
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
+  const catalogSettings = await getCatalogSettings(env);
+  const catalogButton = catalogSettings.visible ? '<a class="btn" href="/catalog.pdf">הורדת הקטלוג (PDF)</a>' : "";
+  html = html.replace("<!-- SSR_CATALOG_DOWNLOAD -->", catalogButton);
   html = html.replace(/<!-- SSR_PRODUCTS -->[\s\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
   html = html.replace("<!-- SSR_PRODUCT_DATA -->", `<script id="ssr-product-data" type="application/json">${productData}</script>`);
   html = html.replace(/<!-- SSR_TESTIMONIALS -->[\s\S]*?<!-- \/SSR_TESTIMONIALS -->/, testimonialCards);
@@ -590,6 +593,14 @@ export default {
         if (auth.error) return auth.error;
         if (request.method !== "GET" && request.headers.get("Origin") !== url.origin) return json({ ok: false, error: "הבקשה נדחתה." }, 403);
         if (request.method === "GET" && url.pathname === "/api/admin/session") return json({ ok: true, email: auth.email });
+        if (url.pathname === "/api/admin/catalog" && request.method === "GET") return json(await getCatalogSettings(env));
+        if (url.pathname === "/api/admin/catalog" && request.method === "PUT") {
+          const data = await request.json().catch(() => ({}));
+          if (typeof data.visible !== "boolean") return json({ ok: false, error: "ערך תצוגת הקטלוג אינו תקין." }, 400);
+          return await saveCatalogSettings(env, data.visible);
+        }
+        if (url.pathname === "/api/admin/catalog/upload" && request.method === "POST") return await adminUploadCatalog(request, env);
+        if (url.pathname === "/api/admin/catalog/preview" && request.method === "GET") return await serveCatalog(env, false);
         if (url.pathname === "/api/admin/products" && request.method === "GET") return json(await adminListProducts(env, url.origin));
         if (url.pathname === "/api/admin/products" && request.method === "POST") return await adminSaveProduct(request, env);
         if (url.pathname.startsWith("/api/admin/products/")) {
@@ -616,6 +627,8 @@ export default {
         }
         return json({ ok: false, error: "הנתיב לא נמצא." }, 404);
       }
+      if (request.method === "GET" && url.pathname === "/catalog.pdf") return await serveCatalog(env, true);
+      if (request.method === "GET" && url.pathname === "/api/catalog/status") return json({ visible: (await getCatalogSettings(env)).visible });
       if (request.method === "GET" && url.pathname === "/api/products") {
         return json(await getProducts(env, url.origin), 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
       }
