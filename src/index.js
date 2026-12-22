@@ -319,18 +319,64 @@ async function saveCatalogSettings(env, visible) {
   return json({ ok: true, ...(await getCatalogSettings(env)) });
 }
 
-async function adminUploadCatalog(request, env) {
+const MAX_CATALOG_SIZE = 500 * 1024 * 1024;
+
+async function beginCatalogMultipart(request, env) {
   if (!env.UPLOADS) return json({ ok: false, error: "אחסון הקבצים לא הוגדר." }, 503);
-  const form = await request.formData();
-  const file = form.get("catalog");
-  if (!(file instanceof File)) return json({ ok: false, error: "לא נבחר קובץ PDF." }, 400);
-  if (file.type !== "application/pdf" || file.size > 50 * 1024 * 1024) return json({ ok: false, error: "אפשר להעלות קובץ PDF בלבד, עד 50MB." }, 415);
-  const header = new Uint8Array(await file.slice(0, 5).arrayBuffer());
-  if (String.fromCharCode(...header) !== "%PDF-") return json({ ok: false, error: "תוכן הקובץ אינו קובץ PDF תקין." }, 415);
-  await env.UPLOADS.put(CATALOG_OBJECT_KEY, file.stream(), { httpMetadata: { contentType: "application/pdf", cacheControl: "no-store" } });
-  const settings = await env.UPLOADS.get(CATALOG_SETTINGS_KEY);
-  if (!settings) await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: false, updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: 'application/json', cacheControl: 'no-store' } });
-  return json({ ok: true, ...(await getCatalogSettings(env)) });
+  const data = await request.json().catch(() => ({}));
+  const size = Number(data.size);
+  if (!Number.isSafeInteger(size) || size < 5 || size > MAX_CATALOG_SIZE) {
+    return json({ ok: false, error: "אפשר להעלות PDF בגודל של עד 500MB." }, 413);
+  }
+  if (data.type !== "application/pdf") return json({ ok: false, error: "אפשר להעלות קובץ PDF בלבד." }, 415);
+  const upload = await env.UPLOADS.createMultipartUpload(CATALOG_OBJECT_KEY, {
+    httpMetadata: { contentType: "application/pdf", cacheControl: "no-store" }
+  });
+  return json({ ok: true, key: upload.key, uploadId: upload.uploadId, size });
+}
+
+async function uploadCatalogPart(request, env, url) {
+  const uploadId = url.searchParams.get("uploadId") || "";
+  const partNumber = Number(url.searchParams.get("partNumber"));
+  if (!uploadId || !Number.isInteger(partNumber) || partNumber < 1 || partNumber > 10000 || !request.body) {
+    return json({ ok: false, error: "פרטי חלק ההעלאה אינם תקינים." }, 400);
+  }
+  try {
+    const upload = env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, uploadId);
+    const part = await upload.uploadPart(partNumber, request.body);
+    return json({ ok: true, part });
+  } catch (error) {
+    console.error("catalog multipart part failed", error);
+    return json({ ok: false, error: "העלאת חלק מהקטלוג נכשלה." }, 400);
+  }
+}
+
+async function completeCatalogMultipart(request, env) {
+  const data = await request.json().catch(() => ({}));
+  if (!data.uploadId || !Array.isArray(data.parts) || !data.parts.length || data.parts.length > 10000) {
+    return json({ ok: false, error: "רשימת חלקי הקובץ אינה תקינה." }, 400);
+  }
+  try {
+    const upload = env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, String(data.uploadId));
+    await upload.complete(data.parts.map(part => ({ partNumber: Number(part.partNumber), etag: String(part.etag) })));
+    const settings = await env.UPLOADS.get(CATALOG_SETTINGS_KEY);
+    if (!settings) await env.UPLOADS.put(CATALOG_SETTINGS_KEY, JSON.stringify({ visible: false, updatedAt: new Date().toISOString() }), { httpMetadata: { contentType: "application/json", cacheControl: "no-store" } });
+    return json({ ok: true, ...(await getCatalogSettings(env)) });
+  } catch (error) {
+    console.error("catalog multipart completion failed", error);
+    return json({ ok: false, error: "לא ניתן היה להשלים את שמירת הקטלוג. אפשר לנסות שוב." }, 400);
+  }
+}
+
+async function abortCatalogMultipart(request, env, url) {
+  const uploadId = url.searchParams.get("uploadId") || "";
+  if (!uploadId) return json({ ok: false, error: "חסר מזהה העלאה." }, 400);
+  try {
+    await env.UPLOADS.resumeMultipartUpload(CATALOG_OBJECT_KEY, uploadId).abort();
+    return json({ ok: true });
+  } catch {
+    return json({ ok: false }, 400);
+  }
 }
 
 async function serveCatalog(env, attachment = true) {
@@ -599,7 +645,10 @@ export default {
           if (typeof data.visible !== "boolean") return json({ ok: false, error: "ערך תצוגת הקטלוג אינו תקין." }, 400);
           return await saveCatalogSettings(env, data.visible);
         }
-        if (url.pathname === "/api/admin/catalog/upload" && request.method === "POST") return await adminUploadCatalog(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/start" && request.method === "POST") return await beginCatalogMultipart(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/part" && request.method === "PUT") return await uploadCatalogPart(request, env, url);
+        if (url.pathname === "/api/admin/catalog/upload/complete" && request.method === "POST") return await completeCatalogMultipart(request, env);
+        if (url.pathname === "/api/admin/catalog/upload/abort" && request.method === "POST") return await abortCatalogMultipart(request, env, url);
         if (url.pathname === "/api/admin/catalog/preview" && request.method === "GET") return await serveCatalog(env, false);
         if (url.pathname === "/api/admin/products" && request.method === "GET") return json(await adminListProducts(env, url.origin));
         if (url.pathname === "/api/admin/products" && request.method === "POST") return await adminSaveProduct(request, env);
