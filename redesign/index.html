@@ -543,7 +543,7 @@ html,body{max-width:100%;overflow-x:clip}
     <div class="flex items-center justify-between mb-4"><h3 class="text-2xl font-bold">הוספת מוצר מותאם אישית</h3><button id="close-custom-product-modal" type="button" class="modal-close-btn" aria-label="סגור">&times;</button></div>
     <div class="mb-3"><label class="block text-sm font-bold mb-2">סוג המוצר</label><input type="text" id="custom-modal-product-type" class="form-input" placeholder="לדוגמה: רקע לצילום מוצרים"><p id="custom-modal-type-error" class="hidden text-xs text-red-600">שדה חובה</p></div>
     <div class="mb-3"><label class="block text-sm font-bold mb-2">תיאור וייעוד</label><textarea id="custom-modal-description" rows="3" class="form-input" placeholder="מה המוצר צריך לעשות, מידות, שימושים וכו׳"></textarea><p id="custom-modal-description-error" class="hidden text-xs text-red-600">שדה חובה</p></div>
-    <div class="mb-3"><label class="block text-sm font-bold mb-2">תמונות השראה</label><input type="file" id="custom-modal-reference-files" class="form-input" accept="image/jpeg,image/png,image/webp" multiple><p class="text-xs mb-2" style="color:var(--muted)">קבצי תמונה בלבד (JPG / PNG / WEBP), עד 32MB לקובץ.</p><div id="custom-modal-image-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div></div>
+    <div class="mb-3"><label class="block text-sm font-bold mb-2">תמונות השראה</label><input type="file" id="custom-modal-reference-files" class="form-input" accept="image/jpeg,image/png,image/webp" multiple><div id="custom-upload-progress" class="hidden mb-3" aria-live="polite"><div class="flex justify-between text-sm"><strong id="custom-upload-label">מעלה תמונות</strong><strong id="custom-upload-percent">0%</strong></div><div style="height:8px;background:#e7dfd3;margin-top:6px"><div id="custom-upload-fill" style="height:100%;width:0;background:#8b6a43;transition:width .1s"></div></div><p id="custom-upload-detail" class="text-xs mt-1" style="color:var(--muted)"></p></div><p class="text-xs mb-2" style="color:var(--muted)">קבצי תמונה בלבד (JPG / PNG / WEBP), עד 32MB לקובץ.</p><div id="custom-modal-image-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div></div>
     <div class="mb-5"><label class="block text-sm font-bold mb-2">ציפיית מחיר (אופציונלי)</label><input type="number" min="0" id="custom-modal-price" class="form-input" placeholder="0"></div>
     <div class="flex flex-col sm:flex-row gap-3"><button id="save-custom-product" type="button" class="flex-1 btn-gold py-3 font-bold">הוספה להזמנה</button><button id="cancel-custom-product" type="button" class="flex-1 btn py-3">ביטול</button></div>
   </div>
@@ -1241,27 +1241,34 @@ html,body{max-width:100%;overflow-x:clip}
         observer.observe(collectionSection);
     }
 
+    function uploadCustomImageWithProgress(file,onProgress) {
+        return new Promise((resolve,reject)=>{
+            const payload=new FormData();payload.append('image',file);
+            const xhr=new XMLHttpRequest();xhr.open('POST','/api/uploads');
+            xhr.upload.onprogress=event=>{if(event.lengthComputable)onProgress(event.loaded,event.total)};
+            xhr.onload=()=>{let result={};try{result=JSON.parse(xhr.responseText)}catch{};if(xhr.status>=200&&xhr.status<300&&result.url)resolve(result);else reject(new Error(result.error||'העלאת התמונה נכשלה'))};
+            xhr.onerror=()=>reject(new Error('שגיאת רשת בזמן העלאת התמונות'));xhr.send(payload);
+        });
+    }
+
     async function uploadAllCustomImages() {
         const uploadedUrls = [];
+        const images=customOrderItems.flatMap(item=>item.images).filter(image=>!image.uploadedUrl);
+        const total=images.reduce((sum,image)=>sum+image.file.size,0);
+        let completed=0;
+        const progress=document.getElementById('custom-upload-progress');
+        const update=(label,percent,detail)=>{if(!progress)return;progress.classList.remove('hidden');document.getElementById('custom-upload-label').textContent=label;document.getElementById('custom-upload-percent').textContent=Math.round(percent)+'%';document.getElementById('custom-upload-fill').style.width=Math.max(0,Math.min(100,percent))+'%';document.getElementById('custom-upload-detail').textContent=detail};
         uploadInProgress = true;
         try {
             for (const customItem of customOrderItems) {
                 for (const image of customItem.images) {
-                    if (image.uploadedUrl) {
-                        uploadedUrls.push(image.uploadedUrl);
-                        continue;
-                    }
-                    const payload = new FormData();
-                    payload.append('image', image.file);
-                    const response = await fetch('/api/uploads', { method: 'POST', body: payload });
-                    const result = await response.json().catch(() => ({}));
-                    if (!response.ok || !result?.url) {
-                        throw new Error(result?.error || 'Image upload failed');
-                    }
-                    image.uploadedUrl = result.url;
-                    uploadedUrls.push(result.url);
+                    if (image.uploadedUrl) { uploadedUrls.push(image.uploadedUrl); continue; }
+                    const result=await uploadCustomImageWithProgress(image.file,(loaded,size)=>update('מעלה תמונות',total?((completed+loaded)/total)*100:100,((completed+loaded)/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB'));
+                    image.uploadedUrl=result.url;uploadedUrls.push(result.url);completed+=image.file.size;
+                    update('מעלה תמונות',total?completed/total*100:100,(completed/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB');
                 }
             }
+            update('העלאת התמונות הושלמה',100,'');
             return uploadedUrls;
         } finally {
             uploadInProgress = false;
