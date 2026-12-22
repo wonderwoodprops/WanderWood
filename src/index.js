@@ -238,7 +238,7 @@ async function renderPage(request, env) {
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
   const catalogSettings = await getCatalogSettings(env);
-  const catalogButton = catalogSettings.visible ? '<a class="btn" href="/catalog.pdf">הורדת הקטלוג (PDF)</a>' : "";
+  const catalogButton = catalogSettings.visible ? '<a class="btn" href="/catalog.pdf" download>הורדת קטלוג מוצרים למחשב</a>' : "";
   html = html.replace("<!-- SSR_CATALOG_DOWNLOAD -->", catalogButton);
   html = html.replace(/<!-- SSR_PRODUCTS -->[\s\S]*?<!-- \/SSR_PRODUCTS -->/, productCards);
   html = html.replace("<!-- SSR_PRODUCT_DATA -->", `<script id="ssr-product-data" type="application/json">${productData}</script>`);
