@@ -475,6 +475,7 @@ html,body{max-width:100%;overflow-x:clip}
         </div>
       </div>
       <div class="mb-5"><label class="block text-sm font-bold mb-2">הערות נוספות</label><textarea name="message" rows="3" class="form-input" placeholder="מידות מיוחדות, צבע מועדף וכו'..."></textarea><p class="hidden mt-1 text-xs text-red-600"></p></div>
+      <div id="order-upload-progress" class="hidden mb-4 p-3 border" style="border-color:var(--hair);background:var(--paper2)" role="status" aria-live="polite"><div class="flex justify-between gap-3 text-sm"><span id="order-upload-label">מעלה תמונות…</span><strong id="order-upload-percent">0%</strong></div><div class="h-2 mt-2 overflow-hidden" style="background:#e5dfd4"><div id="order-upload-fill" class="h-full" style="width:0%;background:var(--accent);transition:width .12s linear"></div></div><p id="order-upload-detail" class="text-xs mt-1" style="color:var(--muted)">ממתין להתחלה</p></div>
       <p id="form-general-error" class="hidden mb-3 text-sm font-semibold text-red-600">נא לתקן את השדות המסומנים</p>
       <button type="submit" class="w-full btn-gold py-4 font-bold text-lg">שלח בקשת הזמנה</button>
     </form>
@@ -1240,25 +1241,63 @@ html,body{max-width:100%;overflow-x:clip}
         observer.observe(collectionSection);
     }
 
+    function setOrderUploadProgress(label, percent, detail) {
+        const box = document.getElementById('order-upload-progress');
+        box.classList.remove('hidden');
+        const value = Math.max(0, Math.min(100, Math.round(percent)));
+        document.getElementById('order-upload-label').textContent = label;
+        document.getElementById('order-upload-percent').textContent = value + '%';
+        document.getElementById('order-upload-fill').style.width = value + '%';
+        document.getElementById('order-upload-detail').textContent = detail || '';
+    }
+
+    function uploadOrderImage(file, onProgress) {
+        return new Promise((resolve, reject) => {
+            const payload = new FormData();
+            payload.append('image', file);
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/uploads');
+            xhr.withCredentials = true;
+            xhr.upload.onprogress = event => {
+                if (event.lengthComputable) onProgress(event.loaded, event.total);
+            };
+            xhr.onload = () => {
+                let result = {};
+                try { result = JSON.parse(xhr.responseText || '{}'); } catch (_) {}
+                if (xhr.status >= 200 && xhr.status < 300 && result.url) resolve(result);
+                else reject(new Error(result.error || 'העלאת תמונת השראה נכשלה.'));
+            };
+            xhr.onerror = () => reject(new Error('החיבור נקטע במהלך העלאת תמונת השראה.'));
+            xhr.onabort = () => reject(new Error('העלאת תמונת השראה בוטלה.'));
+            xhr.send(payload);
+        });
+    }
+
     async function uploadAllCustomImages() {
         const uploadedUrls = [];
+        const pending = customOrderItems.flatMap(item => item.images.filter(image => !image.uploadedUrl));
+        const totalBytes = pending.reduce((sum, image) => sum + image.file.size, 0);
+        let completedBytes = 0;
         uploadInProgress = true;
         try {
+            if (totalBytes > 0) setOrderUploadProgress('מעלה תמונות השראה', 0, '0 מתוך ' + (totalBytes / 1024 / 1024).toFixed(1) + 'MB');
             for (const customItem of customOrderItems) {
                 for (const image of customItem.images) {
                     if (image.uploadedUrl) {
                         uploadedUrls.push(image.uploadedUrl);
                         continue;
                     }
-                    const payload = new FormData();
-                    payload.append('image', image.file);
-                    const response = await fetch('/api/uploads', { method: 'POST', body: payload });
-                    const result = await response.json().catch(() => ({}));
-                    if (!response.ok || !result?.url) {
-                        throw new Error(result?.error || 'Image upload failed');
-                    }
+                    const result = await uploadOrderImage(image.file, (loaded, total) => {
+                        const percent = totalBytes ? (completedBytes + Math.min(loaded, image.file.size)) / totalBytes * 100 : 100;
+                        const transferred = completedBytes + Math.min(loaded, image.file.size);
+                        setOrderUploadProgress('מעלה תמונת השראה', percent,
+                            (transferred / 1024 / 1024).toFixed(1) + ' מתוך ' + (totalBytes / 1024 / 1024).toFixed(1) + 'MB · ' + image.file.name);
+                    });
                     image.uploadedUrl = result.url;
+                    completedBytes += image.file.size;
                     uploadedUrls.push(result.url);
+                    setOrderUploadProgress('מעלה תמונות השראה', totalBytes ? completedBytes / totalBytes * 100 : 100,
+                        (completedBytes / 1024 / 1024).toFixed(1) + ' מתוך ' + (totalBytes / 1024 / 1024).toFixed(1) + 'MB');
                 }
             }
             return uploadedUrls;
@@ -1388,6 +1427,10 @@ html,body{max-width:100%;overflow-x:clip}
                     throw new Error(result?.error || 'Order submission failed');
                 }
 
+                const uploadBox = document.getElementById('order-upload-progress');
+                if (uploadBox && !uploadBox.classList.contains('hidden')) {
+                    setOrderUploadProgress('התמונות הועלו ונשלחו', 100, 'בקשת ההזמנה התקבלה');
+                }
                 showSuccessModal();
                 const leadPayload = buildLeadEventPayload();
                 const transactionId = `lead-${Date.now()}`;
@@ -1406,6 +1449,10 @@ html,body{max-width:100%;overflow-x:clip}
             } catch (error) {
                 console.error('שגיאה בשליחת הטופס:', error);
                 const generalError = document.getElementById('form-general-error');
+                const uploadBox = document.getElementById('order-upload-progress');
+                if (uploadBox && !uploadBox.classList.contains('hidden')) {
+                    document.getElementById('order-upload-detail').textContent = error.message || 'ההעלאה נכשלה';
+                }
                 generalError.textContent = 'שליחת ההזמנה נכשלה, נסי שוב בעוד רגע.';
                 generalError.classList.remove('hidden');
                 trackEvent('exception', {
