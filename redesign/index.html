@@ -91,7 +91,7 @@ h1,h2,h3,h4,h5,h6{font-family:'Eldarg',var(--head);letter-spacing:.01em}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(188,152,106,.45)}
 .skip-link{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper2);padding:10px 16px;z-index:200}.skip-link:focus{top:12px}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);color:var(--ink);font-family:'Eldarg',var(--head),Arial,sans-serif}
+body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);color:var(--ink);font-family:'Eldarg',var(--head),Arial,sans-serif;font-size:1.35rem}
 .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
 .eyebrow{font-size:.82rem;letter-spacing:.13em;color:var(--accent);font-weight:700}
 .rounded-3xl,.rounded-2xl,.rounded-xl,.rounded-lg{border-radius:2px!important}
@@ -106,7 +106,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .brand-word b{font:inherit;color:var(--accent)}
 .site-footer .brand{--p:1}
 .links{display:flex;gap:28px;font-weight:600}
-.top-nav .links{font-family:'Eldarg',var(--head);font-size:1.3rem;line-height:1.2}.top-nav>.btn{font-family:'Eldarg',var(--head);font-size:1.25rem;line-height:1.2}.links a{padding:8px 0;border-bottom:1px solid transparent}.links a:hover{border-color:var(--accent)}
+.top-nav .links{font-family:'Eldarg',var(--head);font-size:1.755rem;line-height:1.2}.top-nav>.btn{font-family:'Eldarg',var(--head);font-size:1.6875rem;line-height:1.2}.links a{padding:8px 0;border-bottom:1px solid transparent}.links a:hover{border-color:var(--accent)}
 .nav-toggle{display:none;border:1px solid var(--ink);width:44px;height:44px;background:none;align-items:center;justify-content:center}
 .nav-toggle i,.nav-toggle i:before,.nav-toggle i:after{display:block;width:20px;height:2px;background:var(--ink);position:relative;content:""}
 .nav-toggle i:before{position:absolute;top:-6px}.nav-toggle i:after{position:absolute;top:6px}
@@ -125,8 +125,8 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 /* hero */
 .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:130px 0 90px}
-.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.02;letter-spacing:-.035em;margin:18px 0 24px;font-weight:700}
-.hero p.lead{font-size:1.25rem;line-height:1.8;color:var(--muted);max-width:490px}
+.hero h1{font-size:clamp(3.78rem,8.1vw,7.425rem);line-height:1.02;letter-spacing:-.035em;margin:18px 0 24px;font-weight:700}
+.hero p.lead{font-size:1.6875rem;line-height:1.8;color:var(--muted);max-width:490px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .sketch-frame{position:relative;isolation:isolate;background:rgba(255,253,248,.55);padding:clamp(18px,3vw,30px)}
 .sketch-frame:before,.contact-box:before,.wood-card:before{content:"";position:absolute;inset:-2.5%;z-index:-1;pointer-events:none;background:url(assets/frames/card-frame-03.svg) 0 0/100% 100% no-repeat}
@@ -174,7 +174,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 /* sections */
 .section{position:relative;padding:92px 0}
 .section:before,.site-footer:before{content:"";position:absolute;top:0;inset-inline:0;margin-inline:auto;width:min(calc(100% - 48px),var(--max));aspect-ratio:1000/80;transform:translateY(-46%);background:url(assets/dividers/divider-double.svg) center/100% 100% no-repeat;pointer-events:none}
-.section h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;font-weight:700}
+.section h2{font-size:clamp(2.7rem,5.4vw,4.59rem);line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;font-weight:700}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
 .gallery-title-row{display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap}.gallery-title-row #catalog-download-slot{margin-top:0!important}.gallery-title-row #catalog-download-slot .btn{white-space:nowrap;font-size:.95rem;padding:10px 16px}
 .section-intro{max-width:430px;color:var(--muted);line-height:1.7}
@@ -207,7 +207,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 
 .wood-card:hover{transform:none}
 .wood-card h4,.modal-product-title{font-family:'Eldarg',var(--head)}
-.wood-card .text-xl.font-bold,.modal-price-pill,#testimonials-grid article>div:first-child>p:first-child{font-family:'Eldarg',var(--head)}
+.wood-card .text-xl.font-bold,.modal-price-pill,#testimonials-grid article>div:first-child>p:first-child{font-family:'Eldarg',var(--head)}.wood-card .text-xl.font-bold{font-size:1.6875rem}
 .site-number{font-family:'Eldarg',var(--head)!important;font-variant-numeric:lining-nums}
 .photo-toggle{position:absolute;z-index:30;bottom:8px;inset-inline-start:8px;background:var(--paper2);border:1px solid var(--ink);padding:5px 12px;font-size:.82rem;font-weight:700;min-height:34px}
 @media(hover:hover) and (pointer:fine){.photo-toggle{display:none}}
@@ -242,7 +242,7 @@ body{margin:0;background:var(--paper) url(assets/backgrounds/paper-texture.svg);
 .modal-panel{max-height:92vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 rgba(36,35,31,.35);overflow:hidden;border-radius:0!important}
 .modal-panel.fit-frame{overflow:visible}
 .modal-content-grid{min-height:0;overflow-y:auto}
-.modal-product-title{font-size:clamp(1.35rem,2vw,2rem);font-weight:800}
+.modal-product-title{font-size:clamp(1.8225rem,2.7vw,2.7rem);font-weight:800}
 .modal-image-frame{position:relative;width:100%;aspect-ratio:1/1;background:var(--paper2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:.8rem}
 .modal-image{width:100%;height:100%;object-fit:cover}
 .modal-side-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid var(--ink);background:var(--paper2);color:var(--ink);font-size:1.25rem;font-weight:700;cursor:pointer}
@@ -400,7 +400,7 @@ html,body{max-width:100%;overflow-x:clip}
   <div class="hero-copy">
     <div class="eyebrow">WOODEN PHOTOGRAPHY PROPS · HANDMADE</div>
     <h1>כל פריט מתחיל<br>ברעיון ובקו.</h1>
-    <p class="lead" style="font-size:2.5rem">אביזרי עץ לצילום, בתכנון מוקפד ובעבודת יד. פריטים מוכנים לצד פתרונות שנבנים במיוחד לפי הצורך.</p>
+    <p class="lead" style="font-size:3.375rem">אביזרי עץ לצילום, בתכנון מוקפד ובעבודת יד. פריטים מוכנים לצד פתרונות שנבנים במיוחד לפי הצורך.</p>
     <div class="actions"><a class="btn primary smooth-link" href="#collection">לצפייה במוצרים</a><a class="btn smooth-link" href="#order-form">הזמנה לפי מידה</a></div>
   </div>
   <div class="hero-logo-stage" aria-label="לוגו WanderWood מצויר בהדרגה">
@@ -412,7 +412,7 @@ html,body{max-width:100%;overflow-x:clip}
 </section>
 
 <section id="about" class="section"><div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">ABOUT WANDERWOOD</div><h2>קצת עליי</h2></div><p class="section-intro" style="font-size:1.725rem;line-height:1.95;font-weight:450">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — עם איזון מדויק בין אסתטיקה, פונקציונליות ועמידות. כל פריט מתוכנן לעבודה אמיתית בשטח: קל לנשיאה, נוח לתפעול ומותאם לסגנון הצילום שלך.</p></div>
+  <div class="section-head"><div><div class="eyebrow">ABOUT WANDERWOOD</div><h2>קצת עליי</h2></div><p class="section-intro" style="font-size:2.32875rem;line-height:1.95;font-weight:450">ב-WanderWood (וונדרווד) אנחנו יוצרים אביזרי עץ בהתאמה אישית לצלמות חוץ, ילדים וסטודיו — עם איזון מדויק בין אסתטיקה, פונקציונליות ועמידות. כל פריט מתוכנן לעבודה אמיתית בשטח: קל לנשיאה, נוח לתפעול ומותאם לסגנון הצילום שלך.</p></div>
   <div class="features">
     <div class="feature" data-aos="fade-up"><div class="eyebrow">01</div><b>עץ מלא נבחר</b><span>אנחנו בונים את המוצרים שלנו מעץ אורן איכותי וחזק וצובעים אותם בצבע עמיד ואיכותי.</span></div>
     <div class="feature" data-aos="fade-up" data-aos-delay="120"><div class="eyebrow">02</div><b>התאמה אישית</b><span>יש לכם משהו בראש? אנחנו נגשים לכם את החלום עם הסטנדרטים של WanderWood.</span></div>
@@ -424,8 +424,8 @@ html,body{max-width:100%;overflow-x:clip}
   <div class="sketch-frame fit-frame" data-fit-frame="1" style="transform:rotate(1deg)"><div class="about-image-stack"><div class="about-photo-layer"><img class="about-photo" src="assets/about-studio.jpg" alt="תמונת הסטודיו של WanderWood" onerror="__ph(this,'assets/about-studio.jpg')"></div><img class="about-sketch" src="assets/%D7%A1%D7%A7%D7%99%D7%A6%D7%94%20%D7%A6%D7%A2%D7%A6%D7%95%D7%A2.webp" alt="" aria-hidden="true"></div></div>
   <div>
     <div class="eyebrow">MADE FOR YOUR WORK</div><h2>יותר נוח לעבוד. קל יותר ליצור.</h2>
-    <p class="font-semibold" style="color:var(--accent-ink);font-size:1.2rem;margin-top:12px">אביזרים שמתאימים לאופן שבו את מצלמת, מפיקה ומשכירה.</p>
-    <p class="section-intro" style="max-width:none;margin-top:14px;font-size:1.5548rem;font-weight:450">בין אם את יוצאת לצילומי חוץ, מצלמת ילדים וניו בורן בסטודיו או מנהלת עסק להשכרת אביזרים — המטרה היא לתת לך פריטים שנראים טוב בפריים, נוחים להתנהלות וחוסכים התעסקות מיותרת. אפשר לבחור פריט מוכן או להתאים את המידות, המבנה והגימור לצורת העבודה שלך.</p>
+    <p class="font-semibold" style="color:var(--accent-ink);font-size:1.62rem;margin-top:12px">אביזרים שמתאימים לאופן שבו את מצלמת, מפיקה ומשכירה.</p>
+    <p class="section-intro" style="max-width:none;margin-top:14px;font-size:2.099rem;font-weight:450">בין אם את יוצאת לצילומי חוץ, מצלמת ילדים וניו בורן בסטודיו או מנהלת עסק להשכרת אביזרים — המטרה היא לתת לך פריטים שנראים טוב בפריים, נוחים להתנהלות וחוסכים התעסקות מיותרת. אפשר לבחור פריט מוכן או להתאים את המידות, המבנה והגימור לצורת העבודה שלך.</p>
     <div class="values">
       <div class="value"><b>הקמה ותפעול נוחים</b><span>מבנים שימושיים, פתרונות קיפול ותכנון שמתחשבים בזמן העבודה שלך.</span></div>
       <div class="value"><b>ניידות בשטח</b><span>חשיבה על משקל, אחסון ונשיאה בין לוקיישנים.</span></div>
