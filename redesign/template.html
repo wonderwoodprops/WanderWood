@@ -235,6 +235,38 @@ footer.site-footer{position:relative;padding:56px 0 40px;margin-top:40px;color:v
 }
 /* #collection ו-#faq נשארים עם המפריד הבסיסי */
 
+/* Handwriting: +20% size and +10% weight; testimonial copy remains intentionally unchanged. */
+.lead,.section-intro,.modal-description,.faq-answer p,.story-card p,.feature-card p,.about-copy p{
+  font-family:'FtPilKahol','IBM Plex Sans Hebrew',sans-serif;
+  font-size:clamp(1.38rem,1.62vw,1.62rem)!important;
+  font-weight:440!important;
+}
+/* Testimonial cards use the light-wood field with coordinated palette typography. */
+#testimonials-grid article{
+  background:#E8DCC5!important;
+  border-color:rgba(181,139,84,.72)!important;
+  color:var(--deep-green)!important;
+  box-shadow:0 12px 26px rgba(52,75,67,.10)!important;
+}
+#testimonials-grid article>div:first-child{
+  border-color:rgba(102,116,90,.48)!important;
+}
+#testimonials-grid article>div:first-child>p:first-child{
+  color:var(--terracotta-dark)!important;
+}
+#testimonials-grid article>div:first-child>p:nth-child(2){
+  color:var(--olive-dark)!important;
+}
+#testimonials-grid article>p{
+  color:var(--deep-green)!important;
+}
+#testimonials-grid article>p span{
+  color:var(--terracotta)!important;
+}
+#testimonials-grid article .testimonial-thumb{
+  border-color:rgba(181,139,84,.85)!important;
+}
+
 /* WanderWood earthy palette: terracotta, olive, light wood, and restrained deep green. */
 :root{
   --terracotta:#A65F3E;
