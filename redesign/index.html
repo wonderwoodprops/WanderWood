@@ -378,6 +378,56 @@ html,body{max-width:100%;overflow-x:clip}
   font-size:clamp(1.15rem,1.35vw,1.35rem)!important;
   font-weight:400!important;
 }
+
+/* WanderWood earthy palette: terracotta, olive, light wood, and restrained deep green. */
+:root{
+  --terracotta:#A65F3E;
+  --terracotta-dark:#87472F;
+  --olive:#66745A;
+  --olive-dark:#4F6046;
+  --light-wood:#B58B54;
+  --deep-green:#344B43;
+  --accent:var(--terracotta);
+  --accent-ink:var(--terracotta-dark);
+  --action:var(--olive);
+  --action-hover:var(--olive-dark);
+  --wood-wash:rgba(181,139,84,.12);
+  --olive-wash:rgba(102,116,90,.10);
+  --terracotta-wash:rgba(166,95,62,.09);
+}
+.eyebrow,.faq-plus{color:var(--terracotta)}
+.links a:hover{border-color:var(--olive)}
+.btn.primary,.btn-gold,.wood-card .add-to-order,.modal-add-cta{
+  background:var(--olive)!important;
+  border-color:var(--olive)!important;
+  color:var(--paper2)!important;
+}
+.btn.primary:hover,.btn-gold:hover,.wood-card .add-to-order:hover,.modal-add-cta:hover{
+  background:var(--olive-dark)!important;
+  border-color:var(--olive-dark)!important;
+}
+.btn:hover{box-shadow:3px 3px 0 var(--light-wood)}
+.form-input:focus{box-shadow:3px 3px 0 var(--terracotta)}
+:focus-visible{outline-color:var(--olive);box-shadow:0 0 0 5px rgba(102,116,90,.22)}
+.feature{border-top-color:rgba(102,116,90,.65)}
+.value{border-top-color:rgba(181,139,84,.8)}
+.wood-card{background-color:#F4E9D5!important}
+.wood-card .add-to-order.bg-\\[\\#bc986a\\]{background:var(--terracotta)!important;border-color:var(--terracotta)!important}
+.gallery-container{border-color:rgba(181,139,84,.55)}
+.gallery-container .availability-ribbon{border-color:var(--olive);color:var(--deep-green)}
+.photo-toggle{border-color:var(--olive);color:var(--deep-green)}
+.modal-price-pill{border-color:var(--terracotta);color:var(--terracotta-dark);background:var(--terracotta-wash)}
+.modal-share-btn:hover,.modal-close-btn:hover,.modal-side-nav:hover,.qty-btn:hover{background:var(--olive);border-color:var(--olive);color:var(--paper2)}
+.order-chip{border-color:rgba(181,139,84,.55)}
+.faq-item{border-color:rgba(102,116,90,.35)}
+.faq-question:hover{color:var(--olive-dark)}
+.remove-btn{border-color:var(--terracotta);color:var(--terracotta-dark)}
+.site-footer .brand-word b{color:var(--terracotta)}
+.brand-word b{color:var(--terracotta)}
+/* Small wood-toned details add warmth without tinting whole sections. */
+.section-intro,.feature span,.value span{color:var(--muted)}
+.contact-box{box-shadow:inset 4px 0 0 rgba(181,139,84,.28)}
+
 </style>
 </head>
 <body>
